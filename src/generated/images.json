@@ -1,0 +1,38 @@
+{
+  "basmati-rice": {
+    "hash": "0fb4623bad",
+    "width": 1536,
+    "height": 1024,
+    "avif": "/images/basmati-rice.0fb4623bad-480.avif 480w, /images/basmati-rice.0fb4623bad-768.avif 768w, /images/basmati-rice.0fb4623bad-1080.avif 1080w, /images/basmati-rice.0fb4623bad-1440.avif 1440w, /images/basmati-rice.0fb4623bad-1536.avif 1536w",
+    "webp": "/images/basmati-rice.0fb4623bad-480.webp 480w, /images/basmati-rice.0fb4623bad-768.webp 768w, /images/basmati-rice.0fb4623bad-1080.webp 1080w, /images/basmati-rice.0fb4623bad-1440.webp 1440w, /images/basmati-rice.0fb4623bad-1536.webp 1536w",
+    "fallback": "/images/basmati-rice.0fb4623bad-1080.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAwAgCdASoQAAsAA4BaJQBOgMXD7Ydny3cAAAD+6zZoIOPH+C4Pq2HNXclhVQZ0pWSpaPnOymRrow6636E9dACdSL8i+IiTAPSxa3sb/+p5HAtevFFpcDvWwAA="
+  },
+  "hero-container": {
+    "hash": "20adf1eeb7",
+    "width": 1536,
+    "height": 1024,
+    "avif": "/images/hero-container.20adf1eeb7-480.avif 480w, /images/hero-container.20adf1eeb7-768.avif 768w, /images/hero-container.20adf1eeb7-1080.avif 1080w, /images/hero-container.20adf1eeb7-1440.avif 1440w, /images/hero-container.20adf1eeb7-1536.avif 1536w",
+    "webp": "/images/hero-container.20adf1eeb7-480.webp 480w, /images/hero-container.20adf1eeb7-768.webp 768w, /images/hero-container.20adf1eeb7-1080.webp 1080w, /images/hero-container.20adf1eeb7-1440.webp 1440w, /images/hero-container.20adf1eeb7-1536.webp 1536w",
+    "fallback": "/images/hero-container.20adf1eeb7-1080.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQAgCdASoQAAsAA4BaJQBOgCKpjWiUxvgAAP7wjxwuaZwUP9TlQSw3OhEJ8gC/qJsiXU7Uk8LG8TpDSzKHAqlVIcHO9qeymZ6a+bjHcW7mGT/T2PyuAuju1YWHAAAA"
+  },
+  "other-agriculture": {
+    "hash": "4868330062",
+    "width": 1536,
+    "height": 1024,
+    "avif": "/images/other-agriculture.4868330062-480.avif 480w, /images/other-agriculture.4868330062-768.avif 768w, /images/other-agriculture.4868330062-1080.avif 1080w, /images/other-agriculture.4868330062-1440.avif 1440w, /images/other-agriculture.4868330062-1536.avif 1536w",
+    "webp": "/images/other-agriculture.4868330062-480.webp 480w, /images/other-agriculture.4868330062-768.webp 768w, /images/other-agriculture.4868330062-1080.webp 1080w, /images/other-agriculture.4868330062-1440.webp 1440w, /images/other-agriculture.4868330062-1536.webp 1536w",
+    "fallback": "/images/other-agriculture.4868330062-1080.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAABQAgCdASoQAAsAA4BaJaACdAYvNuVP6UUNEAAA/vJyHqxeneAC8SKjabYxMaWX+1Y+aCFuy1B9wPVBMR5y/uAU8MqBi2vnB3t83EUJD/dXxbBWApZztG1KoXzOXREogZtnmnY1KKAAAA=="
+  },
+  "vegetables": {
+    "hash": "e6684408ec",
+    "width": 1536,
+    "height": 1024,
+    "avif": "/images/vegetables.e6684408ec-480.avif 480w, /images/vegetables.e6684408ec-768.avif 768w, /images/vegetables.e6684408ec-1080.avif 1080w, /images/vegetables.e6684408ec-1440.avif 1440w, /images/vegetables.e6684408ec-1536.avif 1536w",
+    "webp": "/images/vegetables.e6684408ec-480.webp 480w, /images/vegetables.e6684408ec-768.webp 768w, /images/vegetables.e6684408ec-1080.webp 1080w, /images/vegetables.e6684408ec-1440.webp 1440w, /images/vegetables.e6684408ec-1536.webp 1536w",
+    "fallback": "/images/vegetables.e6684408ec-1080.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABQAgCdASoQAAsAA4BaJbACdAYulgLVXWresxAA/vJwgoy4BdJJzmb07htitfe2SbscsjTWqzU5rPirgsejY6+Q1Vv8wOnDSyI8+7398KrXAzIAFO3I5ORXpByVMg2mYIc0GFbt7QHA4X4AAAA="
+  }
+}

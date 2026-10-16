@@ -1,0 +1,27 @@
+# Netlify / Cloudflare Pages headers for the static export.
+# The script CSP (with per-page hashes) is injected into each HTML file by
+# scripts/csp.mjs; the header below adds directives a <meta> CSP can't carry.
+# If you connect a form backend, add its origin to connect-src/form-action.
+
+/*
+  Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'self'
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=(), browsing-topics=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  X-DNS-Prefetch-Control: on
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/images/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.svg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/opengraph-image.jpg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

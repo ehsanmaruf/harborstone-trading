@@ -1,0 +1,37 @@
+{
+  "name": "harborstone-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "images": "node scripts/optimize-images.mjs",
+    "predev": "node scripts/optimize-images.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/optimize-images.mjs",
+    "build": "next build",
+    "postbuild": "node scripts/fix-segments.mjs && node scripts/csp.mjs",
+    "start": "serve out -l 3000 -c ../serve.json",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.4.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10.13.0",
+    "eslint-config-next": "16.4.2",
+    "serve": "^14.2.4",
+    "sharp": "0.35.5",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/* Design tokens from harborstone/design-tokens.json */
+@theme {
+  --color-forest: #173e32;
+  --color-ivory: #f5f3ea;
+  --color-lime: #d7ea94;
+  --color-muted: #56675e;
+  --color-line: #d5dace;
+  --color-error: #a3261b;
+  --color-error-bg: #fbecea;
+
+  --font-sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
+
+  /* Fluid type scale: mobile → 1440 px desktop */
+  --text-display: clamp(3rem, 1.6rem + 6.4vw, 7rem);
+  --text-display--line-height: 1;
+  --text-h1: clamp(2.5rem, 1.5rem + 4.4vw, 5.5rem);
+  --text-h1--line-height: 1.05;
+  --text-h2: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+  --text-h2--line-height: 1.12;
+  --text-h3: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --text-h3--line-height: 1.25;
+  --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+  --text-lead--line-height: 1.55;
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1rem;
+
+  --tracking-label: 0.145em;
+  --radius-btn: 3px;
+  --container-page: 82rem; /* 1312 px content */
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-ivory font-sans text-forest antialiased;
+  }
+
+  ::selection {
+    @apply bg-lime text-forest;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-lime);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: calc(var(--container-page) + 2 * 1.25rem);
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    max-width: calc(var(--container-page) + 2 * 4rem);
+    padding-inline: 2.5rem;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 4rem;
+  }
+}
+
+@utility eyebrow {
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
