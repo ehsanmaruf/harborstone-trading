@@ -1,7 +1,7 @@
 /**
  * Build-time image pipeline for the static export.
  *
- * Reads full-resolution PNGs from assets/source and writes responsive
+ * Reads full-resolution PNG/JPEG images from assets/source and writes responsive
  * AVIF + WebP variants into public/images with a content hash in the file
  * name (so they can be cached forever as immutable). A manifest with
  * dimensions, srcsets and a tiny blur placeholder is written to
@@ -24,13 +24,13 @@ const manifestPath = path.join(root, "src/generated/images.json");
 const WIDTHS = [480, 768, 1080, 1440, 1920];
 const PIPELINE_VERSION = "3";
 
-const files = (await readdir(srcDir)).filter((f) => f.endsWith(".png")).sort();
+const files = (await readdir(srcDir)).filter((f) => /\.(png|jpe?g)$/i.test(f)).sort();
 
 const sources = await Promise.all(
   files.map(async (file) => {
     const buf = await readFile(path.join(srcDir, file));
     const hash = createHash("sha256").update(buf).update(PIPELINE_VERSION).digest("hex").slice(0, 10);
-    return { file, buf, hash, name: path.basename(file, ".png") };
+    return { file, buf, hash, name: path.basename(file, path.extname(file)) };
   }),
 );
 

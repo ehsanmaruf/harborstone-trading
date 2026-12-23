@@ -2,13 +2,15 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { Motion } from "@/components/Motion";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { site } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Fresh produce, basmati rice & agricultural sourcing`,
+    default: `${site.name} — Retail, supply & export from Bangladesh`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -39,6 +41,12 @@ const organizationJsonLd = {
   url: site.url,
   logo: `${site.url}/logo-mark-forest.svg`,
   description: site.description,
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: `+${site.contact.whatsapp}`,
+    contactType: "sales",
+    availableLanguage: ["en", "bn"],
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -56,6 +64,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
         <SiteFooter />
+        <WhatsAppButton />
+        <Motion />
         <script
           type="application/ld+json"
           // JSON-LD is built from trusted constants; "<" is escaped so it can never close the tag.

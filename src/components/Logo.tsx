@@ -11,10 +11,10 @@ export function LogoMark({ className }: { className?: string }) {
 
 export function Logo({ className = "" }: { className?: string }) {
   return (
-    <Link href="/" className={`inline-flex items-center gap-3 ${className}`} aria-label="Harborstone Trading — home">
+    <Link href="/" className={`inline-flex items-center gap-3 ${className}`} aria-label="Harbourstone Trading — home">
       <LogoMark className="h-9 w-9 shrink-0" />
       <span className="flex flex-col leading-none" aria-hidden="true">
-        <span className="text-[1.0625rem] font-bold tracking-[0.06em]">HARBORSTONE</span>
+        <span className="text-[1.0625rem] font-bold tracking-[0.06em]">HARBOURSTONE</span>
         <span className="mt-1.5 text-[0.5625rem] tracking-[0.5em]">TRADING</span>
       </span>
     </Link>

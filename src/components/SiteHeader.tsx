@@ -6,19 +6,22 @@ import { NavLinks } from "./NavLinks";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 bg-ivory/95 backdrop-blur supports-[backdrop-filter]:bg-ivory/85">
+    <header id="site-header" className="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md supports-[backdrop-filter]:bg-ivory/80">
       <div className="container-page">
-        <div className="flex h-[72px] items-center justify-between border-b border-line md:h-[88px]">
+        <div className="flex h-[72px] items-center justify-between border-b border-line lg:h-[88px]">
           <Logo />
-          <nav aria-label="Main" className="hidden md:block">
+          <nav aria-label="Main" className="hidden lg:block">
             <NavLinks />
           </nav>
-          <div className="hidden md:block">
-            <ButtonLink href={quoteHref}>Request a quote</ButtonLink>
+          <div className="hidden lg:block">
+            <ButtonLink href={quoteHref} size="sm">
+              Request a quote
+            </ButtonLink>
           </div>
           <MobileMenu />
         </div>
       </div>
+      <div id="scroll-progress" aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[2px] bg-forest" />
     </header>
   );
 }

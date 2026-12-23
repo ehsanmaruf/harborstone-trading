@@ -10,7 +10,7 @@ import { ProductFilter, ProductFilterFallback } from "./ProductFilter";
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "Fresh vegetables, basmati rice and other agricultural products. Explore categories, then tell us the variety, quantity and destination you have in mind.",
+    "Rice, pulses, sugar, food powders, grains, oilseeds, edible nuts, feed and fertilisers, cotton and jute products. Explore the range and request a quote.",
   alternates: { canonical: "/products/" },
   openGraph: { url: "/products/" },
 };
@@ -19,15 +19,15 @@ export default function ProductsPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Our collection"
+        eyebrow="Our products"
         title={
           <>
-            Find the right fit <br className="hidden sm:block" />
-            for your market.
+            From the shelf <br className="hidden sm:block" />
+            to the shipload.
           </>
         }
       >
-        <p>Explore categories, then tell us the variety, quantity and destination you have in mind.</p>
+        <p>Food staples for retail and corporate orders, agri-commodities in bulk, and Bangladesh jute and food powders for export.</p>
       </PageIntro>
 
       {/* The prerendered HTML shows "All products"; the URL's ?category= is applied on the client. */}
@@ -43,9 +43,9 @@ export default function ProductsPage() {
             <div className="md:col-span-6">
               <Picture
                 name="basmati-rice"
-                alt="Bowl of long-grain basmati rice with rice stalks"
+                alt="Close-up of long, slender grains of uncooked basmati rice"
                 sizes="(min-width: 1440px) 620px, (min-width: 768px) 46vw, 100vw"
-                imgClassName="aspect-[4/3] h-auto w-full object-cover"
+                imgClassName="aspect-[4/3] h-auto w-full rounded-3xl object-cover"
               />
             </div>
             <div className="md:col-span-6 md:pl-[10%]">
@@ -64,7 +64,7 @@ export default function ProductsPage() {
                   </div>
                 ))}
               </dl>
-              <ButtonLink href={`${quoteHref}?category=rice`} className="mt-10 w-full sm:w-auto sm:min-w-[244px]">
+              <ButtonLink href={`${quoteHref}?category=rice`} className="mt-10 w-full sm:w-auto">
                 Enquire about rice
               </ButtonLink>
             </div>
@@ -81,7 +81,7 @@ export default function ProductsPage() {
         </p>
       </section>
 
-      <CtaBand title="Looking for something else?" action="Tell us what you need" href={`${quoteHref}?category=other`} />
+      <CtaBand title="Can’t see your product?" action="Send us your list" href={`${quoteHref}?category=other`} />
     </>
   );
 }

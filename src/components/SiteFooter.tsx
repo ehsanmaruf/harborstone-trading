@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { contactItems, site } from "@/lib/site";
+import { contactItems, nav, quoteHref, site } from "@/lib/site";
 import { Logo } from "./Logo";
+
+const footerLinks = [...nav, { href: quoteHref, label: "Request a quote" }];
 
 export function SiteFooter() {
   return (
     <footer className="on-dark bg-forest text-ivory">
-      <div className="container-page pb-8 pt-12 md:pt-16">
+      <div className="container-page pb-24 pt-12 md:pb-8 md:pt-16">
         <div className="grid gap-10 md:grid-cols-12 md:gap-6">
           <div className="md:col-span-5">
             <Logo />
@@ -17,7 +19,11 @@ export function SiteFooter() {
                 <dt className="eyebrow text-lime">{item.label}</dt>
                 <dd className="mt-3 text-[0.9375rem]">
                   {item.href ? (
-                    <a href={item.href} className="underline-offset-4 hover:underline">
+                    <a
+                      href={item.href}
+                      className="underline-offset-4 hover:underline"
+                      {...(item.href.startsWith("https:") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    >
                       {item.value}
                     </a>
                   ) : (
@@ -28,7 +34,18 @@ export function SiteFooter() {
             ))}
           </dl>
         </div>
-        <div className="mt-14 flex flex-col gap-3 border-t border-ivory/15 pt-6 text-xs text-ivory/80 sm:flex-row sm:items-center sm:justify-between">
+        <nav aria-label="Footer" className="mt-12">
+          <ul className="flex flex-wrap gap-x-8 gap-y-3 text-[0.9375rem]">
+            {footerLinks.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="underline-offset-4 hover:underline">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="mt-10 flex flex-col gap-3 border-t border-ivory/15 pt-6 text-xs text-ivory/80 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {site.name}
           </p>
@@ -36,7 +53,10 @@ export function SiteFooter() {
             <Link href="/privacy/" className="underline-offset-4 hover:underline">
               Privacy
             </Link>
-            <span>Food &amp; agricultural trade</span>
+            <Link href="/credits/" className="underline-offset-4 hover:underline">
+              Image credits
+            </Link>
+            <span>Retail · Market-ready · Supply · Export</span>
           </div>
         </div>
       </div>

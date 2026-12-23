@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import { Eyebrow, PageIntro } from "@/components/Sections";
-import { contactItems } from "@/lib/site";
-import { QuoteForm, QuoteFormFallback } from "./QuoteForm";
+import { FormSection } from "@/components/FormSection";
+import { AudienceCards, Eyebrow, PageIntro } from "@/components/Sections";
 
 export const metadata: Metadata = {
   title: "Request a quote",
   description:
-    "Share the essentials — product, quantity and destination — and we’ll discuss product fit, availability and the next steps.",
+    "Corporate order quotes, retailer applications and export quotations for jute products and food powders. Choose the form that fits, or send a general enquiry.",
   alternates: { canonical: "/quote/" },
   openGraph: { url: "/quote/" },
 };
-
-const checklist = ["Product and specification", "Quantity and packaging", "Destination and timing"];
 
 export default function QuotePage() {
   return (
@@ -21,55 +17,33 @@ export default function QuotePage() {
         eyebrow="Start an enquiry"
         title={
           <>
-            What are you <br className="hidden sm:block" />
-            looking to source?
+            How can we <br className="hidden sm:block" />
+            help you?
           </>
         }
       >
-        <p className="max-w-md">Share the essentials. We’ll use them to discuss product fit, availability and the next steps.</p>
+        <p className="max-w-xl">Choose the form that fits your business. Each one asks only for what we need to reply properly.</p>
       </PageIntro>
 
-      <section className="container-page pb-16 md:pb-24">
-        <div className="grid gap-10 md:grid-cols-12 md:gap-6">
-          <aside className="on-dark self-start bg-forest p-8 text-ivory md:col-span-5 md:p-9 lg:col-span-4" aria-labelledby="guide-title">
-            <Eyebrow className="text-lime">
-              <span id="guide-title">A useful starting point</span>
-            </Eyebrow>
-            <ol className="mt-7 space-y-6 text-[1.25rem]">
-              {checklist.map((item, i) => (
-                <li key={item}>
-                  0{i + 1} {item}
-                </li>
-              ))}
-            </ol>
-            <p className="mt-14 text-[1.0625rem] leading-relaxed text-ivory/80">
-              Have a specification sheet?
-              <br />
-              Mention it in your enquiry.
-            </p>
-            <ul className="mt-12 space-y-3 text-[0.9375rem]">
-              {contactItems().map((c) => (
-                <li key={c.label}>
-                  {c.label === "Phone / WhatsApp" ? "WhatsApp" : c.label}:{" "}
-                  {c.href ? (
-                    <a className="underline-offset-4 hover:underline" href={c.href}>
-                      {c.value}
-                    </a>
-                  ) : (
-                    c.value
-                  )}
-                </li>
-              ))}
-            </ul>
-          </aside>
+      <section className="container-page pb-16 md:pb-24" aria-label="Choose an enquiry type">
+        <AudienceCards />
+      </section>
 
-          <div className="md:col-span-7 lg:col-span-8 lg:pl-[8%]">
-            <Suspense fallback={<QuoteFormFallback />}>
-              <QuoteForm />
-            </Suspense>
-          </div>
+      <section className="container-page" aria-labelledby="general-title">
+        <div className="border-t border-line pb-10 pt-14 md:pt-16">
+          <Eyebrow>Something else?</Eyebrow>
+          <h2 id="general-title" className="mt-4 text-h2 font-medium tracking-[-0.015em]">
+            General enquiry
+          </h2>
         </div>
       </section>
+      <FormSection
+        formId="general"
+        guideTitle="A useful starting point"
+        checklist={["Product and specification", "Quantity and packaging", "Destination and timing"]}
+        note="Have a specification sheet? Mention it in your enquiry and we’ll ask for it."
+        whatsappText="Hello Harbourstone, I have a product enquiry."
+      />
     </>
   );
 }

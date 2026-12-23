@@ -1,38 +1,110 @@
 {
   "basmati-rice": {
-    "hash": "0fb4623bad",
-    "width": 1536,
-    "height": 1024,
-    "avif": "/images/basmati-rice.0fb4623bad-480.avif 480w, /images/basmati-rice.0fb4623bad-768.avif 768w, /images/basmati-rice.0fb4623bad-1080.avif 1080w, /images/basmati-rice.0fb4623bad-1440.avif 1440w, /images/basmati-rice.0fb4623bad-1536.avif 1536w",
-    "webp": "/images/basmati-rice.0fb4623bad-480.webp 480w, /images/basmati-rice.0fb4623bad-768.webp 768w, /images/basmati-rice.0fb4623bad-1080.webp 1080w, /images/basmati-rice.0fb4623bad-1440.webp 1440w, /images/basmati-rice.0fb4623bad-1536.webp 1536w",
-    "fallback": "/images/basmati-rice.0fb4623bad-1080.webp",
-    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAwAgCdASoQAAsAA4BaJQBOgMXD7Ydny3cAAAD+6zZoIOPH+C4Pq2HNXclhVQZ0pWSpaPnOymRrow6636E9dACdSL8i+IiTAPSxa3sb/+p5HAtevFFpcDvWwAA="
+    "hash": "a9459c05b5",
+    "width": 1620,
+    "height": 1080,
+    "avif": "/images/basmati-rice.a9459c05b5-480.avif 480w, /images/basmati-rice.a9459c05b5-768.avif 768w, /images/basmati-rice.a9459c05b5-1080.avif 1080w, /images/basmati-rice.a9459c05b5-1440.avif 1440w, /images/basmati-rice.a9459c05b5-1620.avif 1620w",
+    "webp": "/images/basmati-rice.a9459c05b5-480.webp 480w, /images/basmati-rice.a9459c05b5-768.webp 768w, /images/basmati-rice.a9459c05b5-1080.webp 1080w, /images/basmati-rice.a9459c05b5-1440.webp 1440w, /images/basmati-rice.a9459c05b5-1620.webp 1620w",
+    "fallback": "/images/basmati-rice.a9459c05b5-1080.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAwAgCdASoQAAsAA4BaJZQCdAED/x9EFt5gAAD+jxRATm0tYkzz9XYkoXPUH7ZR2gjaTVoRzan9QDbtupW0LyWCeytL0KIySwAAAA=="
+  },
+  "cotton": {
+    "hash": "58e1188085",
+    "width": 1920,
+    "height": 1280,
+    "avif": "/images/cotton.58e1188085-480.avif 480w, /images/cotton.58e1188085-768.avif 768w, /images/cotton.58e1188085-1080.avif 1080w, /images/cotton.58e1188085-1440.avif 1440w, /images/cotton.58e1188085-1920.avif 1920w",
+    "webp": "/images/cotton.58e1188085-480.webp 480w, /images/cotton.58e1188085-768.webp 768w, /images/cotton.58e1188085-1080.webp 1080w, /images/cotton.58e1188085-1440.webp 1440w, /images/cotton.58e1188085-1920.webp 1920w",
+    "fallback": "/images/cotton.58e1188085-1080.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABwAgCdASoQAAsAA4BaJQBOgMWbymjYLmXAidFAAP7pnJurW72mBzXmlFht7zjVwX+ISL8kFTXIG0sUsPIRpUxS3eOptYNXOrgP8zR+kQNNDKaFj10v0n6tBkestMXLdGWUDBTKNgIDN0CvCEAAAA=="
+  },
+  "edible-nuts": {
+    "hash": "1fd7832ab9",
+    "width": 1920,
+    "height": 1280,
+    "avif": "/images/edible-nuts.1fd7832ab9-480.avif 480w, /images/edible-nuts.1fd7832ab9-768.avif 768w, /images/edible-nuts.1fd7832ab9-1080.avif 1080w, /images/edible-nuts.1fd7832ab9-1440.avif 1440w, /images/edible-nuts.1fd7832ab9-1920.avif 1920w",
+    "webp": "/images/edible-nuts.1fd7832ab9-480.webp 480w, /images/edible-nuts.1fd7832ab9-768.webp 768w, /images/edible-nuts.1fd7832ab9-1080.webp 1080w, /images/edible-nuts.1fd7832ab9-1440.webp 1440w, /images/edible-nuts.1fd7832ab9-1920.webp 1920w",
+    "fallback": "/images/edible-nuts.1fd7832ab9-1080.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABQAgCdASoQAAsAA4BaJbACdLoAEJANk6wBOGAA/rUaxHHRGQ1sB/ECigIf6drsE6a6fsaZOhSkYPu83VMv0ATmKnm9IBC0isRFlPxE2l5pZ6VCfWtoiRZlvwAAAA=="
+  },
+  "feed-fertilisers": {
+    "hash": "97b5a9abc2",
+    "width": 1920,
+    "height": 1280,
+    "avif": "/images/feed-fertilisers.97b5a9abc2-480.avif 480w, /images/feed-fertilisers.97b5a9abc2-768.avif 768w, /images/feed-fertilisers.97b5a9abc2-1080.avif 1080w, /images/feed-fertilisers.97b5a9abc2-1440.avif 1440w, /images/feed-fertilisers.97b5a9abc2-1920.avif 1920w",
+    "webp": "/images/feed-fertilisers.97b5a9abc2-480.webp 480w, /images/feed-fertilisers.97b5a9abc2-768.webp 768w, /images/feed-fertilisers.97b5a9abc2-1080.webp 1080w, /images/feed-fertilisers.97b5a9abc2-1440.webp 1440w, /images/feed-fertilisers.97b5a9abc2-1920.webp 1920w",
+    "fallback": "/images/feed-fertilisers.97b5a9abc2-1080.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAwAgCdASoQAAsAA4BaJZgCdAYrxzKJc5iiAAD+7Fts1kVt+PleNytXkRjP5rI196hTORqU+fw65Lt3kr59onkTW7WkuhKhK/snJ1g+3NI6ngGaBFj3XnUPoGs2AHG/xsmqPqtR5n+UVuw32AAAAA=="
+  },
+  "food-powders": {
+    "hash": "dc343522bc",
+    "width": 1920,
+    "height": 1280,
+    "avif": "/images/food-powders.dc343522bc-480.avif 480w, /images/food-powders.dc343522bc-768.avif 768w, /images/food-powders.dc343522bc-1080.avif 1080w, /images/food-powders.dc343522bc-1440.avif 1440w, /images/food-powders.dc343522bc-1920.avif 1920w",
+    "webp": "/images/food-powders.dc343522bc-480.webp 480w, /images/food-powders.dc343522bc-768.webp 768w, /images/food-powders.dc343522bc-1080.webp 1080w, /images/food-powders.dc343522bc-1440.webp 1440w, /images/food-powders.dc343522bc-1920.webp 1920w",
+    "fallback": "/images/food-powders.dc343522bc-1080.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAABwAgCdASoQAAsAA4BaJbACdDiM94zBDTa7NYkAAP72iofJhUQeHNoh7Nnpxgs3W9Uzk9bvDXzJaBpPTSBCAeZ0QuXBunct0EzzBcgZuAUgMO+0xJttX9GPWKA9jS6qA/n6F/VVWZAAAA=="
+  },
+  "grains": {
+    "hash": "a9f6ca1037",
+    "width": 1920,
+    "height": 1280,
+    "avif": "/images/grains.a9f6ca1037-480.avif 480w, /images/grains.a9f6ca1037-768.avif 768w, /images/grains.a9f6ca1037-1080.avif 1080w, /images/grains.a9f6ca1037-1440.avif 1440w, /images/grains.a9f6ca1037-1920.avif 1920w",
+    "webp": "/images/grains.a9f6ca1037-480.webp 480w, /images/grains.a9f6ca1037-768.webp 768w, /images/grains.a9f6ca1037-1080.webp 1080w, /images/grains.a9f6ca1037-1440.webp 1440w, /images/grains.a9f6ca1037-1920.webp 1920w",
+    "fallback": "/images/grains.a9f6ca1037-1080.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoQAAsAA4BaJbACdAYsPyuDGM/cAP2Y3Kr0c8GHO8C8JX1vvJ3yaO5P7oMLp0xEReP679SfYG9NkoT8tqB3arQx0cOTtU0lsi20AAAA"
   },
   "hero-container": {
-    "hash": "20adf1eeb7",
-    "width": 1536,
-    "height": 1024,
-    "avif": "/images/hero-container.20adf1eeb7-480.avif 480w, /images/hero-container.20adf1eeb7-768.avif 768w, /images/hero-container.20adf1eeb7-1080.avif 1080w, /images/hero-container.20adf1eeb7-1440.avif 1440w, /images/hero-container.20adf1eeb7-1536.avif 1536w",
-    "webp": "/images/hero-container.20adf1eeb7-480.webp 480w, /images/hero-container.20adf1eeb7-768.webp 768w, /images/hero-container.20adf1eeb7-1080.webp 1080w, /images/hero-container.20adf1eeb7-1440.webp 1440w, /images/hero-container.20adf1eeb7-1536.webp 1536w",
-    "fallback": "/images/hero-container.20adf1eeb7-1080.webp",
-    "blurDataURL": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQAgCdASoQAAsAA4BaJQBOgCKpjWiUxvgAAP7wjxwuaZwUP9TlQSw3OhEJ8gC/qJsiXU7Uk8LG8TpDSzKHAqlVIcHO9qeymZ6a+bjHcW7mGT/T2PyuAuju1YWHAAAA"
+    "hash": "8b4ac960c6",
+    "width": 1920,
+    "height": 1080,
+    "avif": "/images/hero-container.8b4ac960c6-480.avif 480w, /images/hero-container.8b4ac960c6-768.avif 768w, /images/hero-container.8b4ac960c6-1080.avif 1080w, /images/hero-container.8b4ac960c6-1440.avif 1440w, /images/hero-container.8b4ac960c6-1920.avif 1920w",
+    "webp": "/images/hero-container.8b4ac960c6-480.webp 480w, /images/hero-container.8b4ac960c6-768.webp 768w, /images/hero-container.8b4ac960c6-1080.webp 1080w, /images/hero-container.8b4ac960c6-1440.webp 1440w, /images/hero-container.8b4ac960c6-1920.webp 1920w",
+    "fallback": "/images/hero-container.8b4ac960c6-1080.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAQCdASoQAAkAA4BaJQBWACHwe274AAD+6FH2eU2Y0UMYzX4iv5PLVA60jvY5hj3lZaCj3OG04XuJ4e1sW9pjYvK5/ZVnRWDwAAAA"
+  },
+  "jute-products": {
+    "hash": "61e3d8c644",
+    "width": 1920,
+    "height": 1280,
+    "avif": "/images/jute-products.61e3d8c644-480.avif 480w, /images/jute-products.61e3d8c644-768.avif 768w, /images/jute-products.61e3d8c644-1080.avif 1080w, /images/jute-products.61e3d8c644-1440.avif 1440w, /images/jute-products.61e3d8c644-1920.avif 1920w",
+    "webp": "/images/jute-products.61e3d8c644-480.webp 480w, /images/jute-products.61e3d8c644-768.webp 768w, /images/jute-products.61e3d8c644-1080.webp 1080w, /images/jute-products.61e3d8c644-1440.webp 1440w, /images/jute-products.61e3d8c644-1920.webp 1920w",
+    "fallback": "/images/jute-products.61e3d8c644-1080.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAgCdASoQAAsAA4BaJQBOgCPwVVHuV5oAAP6JRxHcLW4iPDNUDVnhYxBoau0JE9PvLCKTIXkBj7hsP+RJjKmaPHw2IFHZAGpHH5SAAAA="
+  },
+  "oilseeds": {
+    "hash": "2169b8d50a",
+    "width": 1920,
+    "height": 1280,
+    "avif": "/images/oilseeds.2169b8d50a-480.avif 480w, /images/oilseeds.2169b8d50a-768.avif 768w, /images/oilseeds.2169b8d50a-1080.avif 1080w, /images/oilseeds.2169b8d50a-1440.avif 1440w, /images/oilseeds.2169b8d50a-1920.avif 1920w",
+    "webp": "/images/oilseeds.2169b8d50a-480.webp 480w, /images/oilseeds.2169b8d50a-768.webp 768w, /images/oilseeds.2169b8d50a-1080.webp 1080w, /images/oilseeds.2169b8d50a-1440.webp 1440w, /images/oilseeds.2169b8d50a-1920.webp 1920w",
+    "fallback": "/images/oilseeds.2169b8d50a-1080.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAwAgCdASoQAAsAA4BaJYgC7AEf7/7obusRQAD+9OgJsktZsaj1OsDWKQlQhZRdWNjv0csKDWL4TfFaGw49IiCSqRfjSMaJQAA="
   },
   "other-agriculture": {
-    "hash": "4868330062",
-    "width": 1536,
-    "height": 1024,
-    "avif": "/images/other-agriculture.4868330062-480.avif 480w, /images/other-agriculture.4868330062-768.avif 768w, /images/other-agriculture.4868330062-1080.avif 1080w, /images/other-agriculture.4868330062-1440.avif 1440w, /images/other-agriculture.4868330062-1536.avif 1536w",
-    "webp": "/images/other-agriculture.4868330062-480.webp 480w, /images/other-agriculture.4868330062-768.webp 768w, /images/other-agriculture.4868330062-1080.webp 1080w, /images/other-agriculture.4868330062-1440.webp 1440w, /images/other-agriculture.4868330062-1536.webp 1536w",
-    "fallback": "/images/other-agriculture.4868330062-1080.webp",
-    "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAABQAgCdASoQAAsAA4BaJaACdAYvNuVP6UUNEAAA/vJyHqxeneAC8SKjabYxMaWX+1Y+aCFuy1B9wPVBMR5y/uAU8MqBi2vnB3t83EUJD/dXxbBWApZztG1KoXzOXREogZtnmnY1KKAAAA=="
+    "hash": "25dfacf8e1",
+    "width": 1920,
+    "height": 1280,
+    "avif": "/images/other-agriculture.25dfacf8e1-480.avif 480w, /images/other-agriculture.25dfacf8e1-768.avif 768w, /images/other-agriculture.25dfacf8e1-1080.avif 1080w, /images/other-agriculture.25dfacf8e1-1440.avif 1440w, /images/other-agriculture.25dfacf8e1-1920.avif 1920w",
+    "webp": "/images/other-agriculture.25dfacf8e1-480.webp 480w, /images/other-agriculture.25dfacf8e1-768.webp 768w, /images/other-agriculture.25dfacf8e1-1080.webp 1080w, /images/other-agriculture.25dfacf8e1-1440.webp 1440w, /images/other-agriculture.25dfacf8e1-1920.webp 1920w",
+    "fallback": "/images/other-agriculture.25dfacf8e1-1080.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABwAgCdASoQAAsAA4BaJaACdAYuR21GWEtj5NQAAN4sZeXDUolAvL4yocgDklWS+Un+vK2xNKQHCrm9YRihx4oSW8RP12X/3FosLuP6N7fdcY8GlB4mVq0TXMSHjIMOGB3CT1QJAAA="
+  },
+  "sugar": {
+    "hash": "f26e3afad0",
+    "width": 1920,
+    "height": 1280,
+    "avif": "/images/sugar.f26e3afad0-480.avif 480w, /images/sugar.f26e3afad0-768.avif 768w, /images/sugar.f26e3afad0-1080.avif 1080w, /images/sugar.f26e3afad0-1440.avif 1440w, /images/sugar.f26e3afad0-1920.avif 1920w",
+    "webp": "/images/sugar.f26e3afad0-480.webp 480w, /images/sugar.f26e3afad0-768.webp 768w, /images/sugar.f26e3afad0-1080.webp 1080w, /images/sugar.f26e3afad0-1440.webp 1440w, /images/sugar.f26e3afad0-1920.webp 1920w",
+    "fallback": "/images/sugar.f26e3afad0-1080.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABQAgCdASoQAAsAA4BaJbACdAEfmq5NKTbO2wAA/quneWX56W7YSZhvXvmN1sJYnColYtTiR83lWKJuHcdoj1n8kG/nE0EqG9y1O5EgeSk4hRREguDMNbBa/PEgAA=="
   },
   "vegetables": {
-    "hash": "e6684408ec",
-    "width": 1536,
-    "height": 1024,
-    "avif": "/images/vegetables.e6684408ec-480.avif 480w, /images/vegetables.e6684408ec-768.avif 768w, /images/vegetables.e6684408ec-1080.avif 1080w, /images/vegetables.e6684408ec-1440.avif 1440w, /images/vegetables.e6684408ec-1536.avif 1536w",
-    "webp": "/images/vegetables.e6684408ec-480.webp 480w, /images/vegetables.e6684408ec-768.webp 768w, /images/vegetables.e6684408ec-1080.webp 1080w, /images/vegetables.e6684408ec-1440.webp 1440w, /images/vegetables.e6684408ec-1536.webp 1536w",
-    "fallback": "/images/vegetables.e6684408ec-1080.webp",
-    "blurDataURL": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABQAgCdASoQAAsAA4BaJbACdAYulgLVXWresxAA/vJwgoy4BdJJzmb07htitfe2SbscsjTWqzU5rPirgsejY6+Q1Vv8wOnDSyI8+7398KrXAzIAFO3I5ORXpByVMg2mYIc0GFbt7QHA4X4AAAA="
+    "hash": "ce468e243a",
+    "width": 1920,
+    "height": 1280,
+    "avif": "/images/vegetables.ce468e243a-480.avif 480w, /images/vegetables.ce468e243a-768.avif 768w, /images/vegetables.ce468e243a-1080.avif 1080w, /images/vegetables.ce468e243a-1440.avif 1440w, /images/vegetables.ce468e243a-1920.avif 1920w",
+    "webp": "/images/vegetables.ce468e243a-480.webp 480w, /images/vegetables.ce468e243a-768.webp 768w, /images/vegetables.ce468e243a-1080.webp 1080w, /images/vegetables.ce468e243a-1440.webp 1440w, /images/vegetables.ce468e243a-1920.webp 1920w",
+    "fallback": "/images/vegetables.ce468e243a-1080.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACQAgCdASoQAAsAA4BaJbACdH8AgnTFAl4+D8LeAAD+8jV4llbYvu2KsM3Gk/95obNvvffFs9hU1CNVXEkuYKhGzXuqSfM3fiWKKZGqW5M+dPqdx1CYp+jnjgafR8AHSN8MPjiUkegwVjE8R1lU5UuIAAA="
   }
 }

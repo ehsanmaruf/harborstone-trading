@@ -7,7 +7,7 @@ import { nav, quoteHref } from "@/lib/site";
 import { ArrowIcon } from "./ButtonLink";
 import { isActive } from "./NavLinks";
 
-const items = [...nav, { href: quoteHref, label: "Request a quote" }];
+const items = [{ href: "/", label: "Home" }, ...nav, { href: quoteHref, label: "Request a quote" }];
 
 /**
  * Accessible mobile navigation: native <dialog> gives a focus trap, inert
@@ -46,7 +46,7 @@ export function MobileMenu() {
       <button
         ref={toggleRef}
         type="button"
-        className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-btn md:hidden"
+        className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-btn lg:hidden"
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={() => setOpen(true)}
@@ -60,6 +60,7 @@ export function MobileMenu() {
       <dialog
         ref={dialogRef}
         aria-labelledby={titleId}
+        data-lenis-prevent
         onClose={() => {
           setOpen(false);
           document.documentElement.style.overflow = "";
@@ -68,9 +69,9 @@ export function MobileMenu() {
         onClick={(e) => {
           if (e.target === e.currentTarget) close();
         }}
-        className="on-dark m-0 ml-auto h-dvh max-h-none w-full max-w-sm bg-forest p-0 text-ivory backdrop:bg-forest/40 md:hidden"
+        className="on-dark m-0 ml-auto h-dvh max-h-none w-full max-w-sm bg-forest p-0 text-ivory backdrop:bg-forest/40 lg:hidden"
       >
-        <div className="flex h-full flex-col px-5 pb-8 pt-4">
+        <div className="flex h-full flex-col overflow-y-auto px-5 pb-8 pt-4">
           <div className="flex items-center justify-between">
             <h2 id={titleId} className="eyebrow text-lime">
               Menu
@@ -82,7 +83,7 @@ export function MobileMenu() {
               </svg>
             </button>
           </div>
-          <nav aria-label="Mobile" className="mt-10">
+          <nav aria-label="Mobile" className="mt-6">
             <ul className="divide-y divide-ivory/15 border-y border-ivory/15">
               {items.map((item) => {
                 const active = isActive(pathname, item.href);
@@ -92,7 +93,7 @@ export function MobileMenu() {
                       href={item.href}
                       onClick={close}
                       aria-current={active ? "page" : undefined}
-                      className="flex items-center justify-between py-5 text-3xl"
+                      className="flex items-center justify-between py-4 text-[1.75rem]"
                     >
                       <span className={active ? "underline decoration-lime decoration-2 underline-offset-8" : ""}>{item.label}</span>
                       <ArrowIcon className="h-5 w-5 text-lime" />
@@ -102,7 +103,7 @@ export function MobileMenu() {
               })}
             </ul>
           </nav>
-          <p className="mt-auto text-sm text-ivory/70">Vegetables, basmati rice and other agricultural enquiries.</p>
+          <p className="mt-auto text-sm text-ivory/70">Retail, market-ready products, supply and export.</p>
         </div>
       </dialog>
     </>
