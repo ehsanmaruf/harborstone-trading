@@ -72,7 +72,7 @@ export default function AboutPage() {
           <div className="overflow-hidden rounded-3xl md:col-span-7">
             <Picture
               name="hero-container"
-              alt="Stacked shipping containers and a reach stacker at a port container terminal"
+              alt="Harbourstone-branded shipping container suspended in the air with vegetables spilling from its doors"
               sizes="(min-width: 1440px) 760px, (min-width: 768px) 58vw, 100vw"
               imgClassName="h-full w-full object-cover md:aspect-auto aspect-[4/3]"
             />

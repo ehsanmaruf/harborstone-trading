@@ -1,5 +1,5 @@
 /**
- * Sources and licences for the photos in assets/source. All are real photographs
+ * Sources and licences for the photos in assets/source. The product photos are
  * from Wikimedia Commons, cropped and resized for the site. When you replace a
  * photo, update its entry here so the /credits/ page stays accurate.
  */
@@ -15,14 +15,6 @@ export type Credit = {
 const CC0 = "https://creativecommons.org/publicdomain/zero/1.0/";
 
 export const credits: Credit[] = [
-  {
-    image: "hero-container",
-    subject: "Port container terminal",
-    author: "Jan Pešula",
-    license: "CC0 1.0",
-    licenseUrl: CC0,
-    source: "https://commons.wikimedia.org/wiki/File:Aahus_port_container_terminal.JPG",
-  },
   {
     image: "basmati-rice",
     subject: "Basmati rice",

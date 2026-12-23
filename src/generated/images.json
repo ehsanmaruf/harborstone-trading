@@ -54,13 +54,13 @@
     "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoQAAsAA4BaJbACdAYsPyuDGM/cAP2Y3Kr0c8GHO8C8JX1vvJ3yaO5P7oMLp0xEReP679SfYG9NkoT8tqB3arQx0cOTtU0lsi20AAAA"
   },
   "hero-container": {
-    "hash": "8b4ac960c6",
-    "width": 1920,
-    "height": 1080,
-    "avif": "/images/hero-container.8b4ac960c6-480.avif 480w, /images/hero-container.8b4ac960c6-768.avif 768w, /images/hero-container.8b4ac960c6-1080.avif 1080w, /images/hero-container.8b4ac960c6-1440.avif 1440w, /images/hero-container.8b4ac960c6-1920.avif 1920w",
-    "webp": "/images/hero-container.8b4ac960c6-480.webp 480w, /images/hero-container.8b4ac960c6-768.webp 768w, /images/hero-container.8b4ac960c6-1080.webp 1080w, /images/hero-container.8b4ac960c6-1440.webp 1440w, /images/hero-container.8b4ac960c6-1920.webp 1920w",
-    "fallback": "/images/hero-container.8b4ac960c6-1080.webp",
-    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAQCdASoQAAkAA4BaJQBWACHwe274AAD+6FH2eU2Y0UMYzX4iv5PLVA60jvY5hj3lZaCj3OG04XuJ4e1sW9pjYvK5/ZVnRWDwAAAA"
+    "hash": "20adf1eeb7",
+    "width": 1536,
+    "height": 1024,
+    "avif": "/images/hero-container.20adf1eeb7-480.avif 480w, /images/hero-container.20adf1eeb7-768.avif 768w, /images/hero-container.20adf1eeb7-1080.avif 1080w, /images/hero-container.20adf1eeb7-1440.avif 1440w, /images/hero-container.20adf1eeb7-1536.avif 1536w",
+    "webp": "/images/hero-container.20adf1eeb7-480.webp 480w, /images/hero-container.20adf1eeb7-768.webp 768w, /images/hero-container.20adf1eeb7-1080.webp 1080w, /images/hero-container.20adf1eeb7-1440.webp 1440w, /images/hero-container.20adf1eeb7-1536.webp 1536w",
+    "fallback": "/images/hero-container.20adf1eeb7-1080.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQAgCdASoQAAsAA4BaJQBOgCKpjWiUxvgAAP7wjxwuaZwUP9TlQSw3OhEJ8gC/qJsiXU7Uk8LG8TpDSzKHAqlVIcHO9qeymZ6a+bjHcW7mGT/T2PyuAuju1YWHAAAA"
   },
   "jute-products": {
     "hash": "61e3d8c644",

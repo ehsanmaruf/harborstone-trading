@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Image credits",
-  description: `Sources and licences for the photographs used on the ${site.name} website.`,
+  description: `Sources and licences for the product photographs used on the ${site.name} website.`,
   alternates: { canonical: "/credits/" },
   robots: { index: false, follow: true },
 };
@@ -17,7 +17,7 @@ export default function CreditsPage() {
     <>
       <PageIntro eyebrow="Credits" title="Image credits">
         <p>
-          The photographs on this site come from Wikimedia Commons and are free to use under the licences below. We
+          The product photographs on this site come from Wikimedia Commons and are free to use under the licences below. We
           cropped and resized them to fit the layout.
         </p>
       </PageIntro>

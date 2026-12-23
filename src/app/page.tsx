@@ -58,15 +58,15 @@ export default function HomePage() {
             </span>
           ))}
         </h1>
-        <div className="mt-8 md:mt-10" data-parallax="0.04">
+        <div className="-mx-5 mt-4 md:mx-[4%] md:mt-2" data-parallax="0.06">
           <div className="media-in" style={delay(350)}>
-            <div className="overflow-hidden rounded-3xl [transform:translateZ(0)]">
+            <div className="float">
               <Picture
                 name="hero-container"
-                alt="Stacked shipping containers and a reach stacker at a port container terminal"
+                alt="A Harbourstone-branded shipping container suspended from cables, its open doors spilling fresh vegetables"
                 sizes="(min-width: 1440px) 1200px, (min-width: 768px) 92vw, 130vw"
                 priority
-                imgClassName="aspect-[4/3] h-auto w-full object-cover md:aspect-[21/9]"
+                imgClassName="h-auto w-full object-cover max-md:aspect-[4/3] max-md:object-[30%_50%]"
               />
             </div>
           </div>
