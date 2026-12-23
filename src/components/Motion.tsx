@@ -16,7 +16,7 @@ import { useEffect, useRef } from "react";
  *     data-stagger       on a list: its children reveal one after another
  *     data-no-animate    on an element: skip it and everything inside
  * - Parallax: data-parallax="0.12" moves an element with scroll.
- * - Header: hides on scroll down, returns on scroll up; scroll progress bar.
+ * - Header: shadow once scrolled; scroll progress bar.
  *
  * Everything is skipped when the user prefers reduced motion.
  */
@@ -71,14 +71,40 @@ export function Motion() {
   useEffect(() => {
     if (reducedMotion()) return;
 
+    // A fully clipped element never registers as intersecting (and its lazy
+    // image never loads), so clip reveals watch the parent instead.
+    const watched = new Map<Element, HTMLElement[]>();
+    const watch = (el: HTMLElement) => {
+      const target = el.dataset.reveal === "clip" && el.parentElement ? el.parentElement : el;
+      const list = watched.get(target);
+      if (list) list.push(el);
+      else {
+        watched.set(target, [el]);
+        io.observe(target);
+      }
+      // The browser also skips lazy-loading clipped images, so start them early ourselves.
+      if (el.tagName === "PICTURE") preload.observe(el.parentElement ?? el);
+    };
+    const preload = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          preload.unobserve(e.target);
+          e.target.querySelectorAll("img").forEach((img) => (img.loading = "eager"));
+        }
+      },
+      { rootMargin: "1000px 0px" },
+    );
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
           if (!e.isIntersecting) continue;
-          const el = e.target as HTMLElement;
-          el.classList.add("is-in");
-          io.unobserve(el);
-          settle(el);
+          io.unobserve(e.target);
+          for (const el of watched.get(e.target) ?? []) {
+            el.classList.add("is-in");
+            settle(el);
+          }
+          watched.delete(e.target);
         }
       },
       { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
@@ -119,7 +145,7 @@ export function Motion() {
         if (initial && el.getBoundingClientRect().top < vh) {
           el.classList.add("is-in");
           settle(el);
-        } else io.observe(el);
+        } else watch(el);
       }
     };
     scanRef.current = scan;
@@ -140,6 +166,8 @@ export function Motion() {
 
     return () => {
       io.disconnect();
+      preload.disconnect();
+      watched.clear();
       mo.disconnect();
       timers.forEach((t) => clearTimeout(t));
     };

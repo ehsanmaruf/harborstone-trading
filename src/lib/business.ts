@@ -2,6 +2,22 @@
 export const mission =
   "To nourish homes, businesses and markets with quality agricultural products: sourced responsibly, made market-ready with care, and delivered as promised.";
 
+/** The three promises inside the mission statement, shown on the home page. */
+export const missionPillars = [
+  {
+    title: "Sourced responsibly",
+    body: "Trusted growers and suppliers, checked against the specification you agree with us.",
+  },
+  {
+    title: "Made market-ready",
+    body: "Cleaned, graded, packed and labelled for the shelf, the kitchen or the container.",
+  },
+  {
+    title: "Delivered as promised",
+    body: "Clear terms in writing, agreed lead times and one contact from enquiry to delivery.",
+  },
+];
+
 export const vision =
   "To be Bangladesh’s most trusted bridge between the people who grow food and the markets that need it, at home and around the world.";
 

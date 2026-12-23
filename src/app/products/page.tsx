@@ -45,7 +45,8 @@ export default function ProductsPage() {
                 name="basmati-rice"
                 alt="Close-up of long, slender grains of uncooked basmati rice"
                 sizes="(min-width: 1440px) 620px, (min-width: 768px) 46vw, 100vw"
-                imgClassName="aspect-[4/3] h-auto w-full rounded-3xl object-cover"
+                className="block md:h-full"
+                imgClassName="aspect-[4/3] h-auto w-full rounded-3xl object-cover md:aspect-auto md:h-full md:min-h-[26rem]"
               />
             </div>
             <div className="md:col-span-6 md:pl-[10%]">

@@ -59,14 +59,16 @@ export default function ExportPage() {
                     name="food-powders"
                     alt="Steel spice tin holding turmeric, chilli, coriander and other ground spices"
                     sizes="(min-width: 1440px) 620px, (min-width: 768px) 46vw, 100vw"
-                    imgClassName="aspect-[4/3] h-auto w-full rounded-3xl object-cover"
+                    className="block md:h-full"
+                    imgClassName="aspect-[4/3] h-auto w-full rounded-3xl object-cover md:aspect-auto md:h-full md:min-h-[26rem]"
                   />
                 ) : (
                   <Picture
                     name="jute-products"
                     alt="Bundles of jute sticks stacked to dry along a village path in Bangladesh"
                     sizes="(min-width: 1440px) 620px, (min-width: 768px) 46vw, 100vw"
-                    imgClassName="aspect-[4/3] h-auto w-full rounded-3xl object-cover"
+                    className="block md:h-full"
+                    imgClassName="aspect-[4/3] h-auto w-full rounded-3xl object-cover md:aspect-auto md:h-full md:min-h-[26rem]"
                   />
                 )}
               </div>

@@ -1,11 +1,11 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import { ButtonLink, TextLink } from "@/components/ButtonLink";
+import { ButtonLink } from "@/components/ButtonLink";
 import { Marquee } from "@/components/Marquee";
 import { Picture } from "@/components/Picture";
 import { AudienceCards, CtaBand, Eyebrow, NumberedList, ProductCard, ServiceGrid } from "@/components/Sections";
 import { TradeGlobe } from "@/components/TradeGlobe";
-import { mission } from "@/lib/business";
+import { mission, missionPillars, vision } from "@/lib/business";
 import { categories } from "@/lib/products";
 import { quoteHref } from "@/lib/site";
 
@@ -103,17 +103,57 @@ export default function HomePage() {
 
       {/* Mission */}
       <section className="container-page pt-16 md:pt-24" aria-labelledby="mission-title">
-        <div className="grid gap-8 md:grid-cols-12 md:gap-6">
-          <div className="md:col-span-3">
-            <Eyebrow>Our mission</Eyebrow>
+        <div
+          data-animate="scale"
+          className="on-dark relative isolate overflow-hidden rounded-3xl bg-forest px-6 py-12 text-ivory sm:px-10 md:px-14 md:py-16 lg:px-16 lg:py-20"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-32 -top-40 -z-10 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(215,234,148,0.16),transparent_65%)]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-48 -left-24 -z-10 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(215,234,148,0.08),transparent_65%)]"
+          />
+
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-7">
+              <p className="inline-flex items-center gap-2 rounded-full border border-lime/30 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-lime">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-lime" />
+                Our mission
+              </p>
+              <h2 id="mission-title" className="mt-7 text-[clamp(2rem,1.4rem+2.4vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.02em]">
+                Quality food,
+                <br />
+                <span className="text-lime">from source to market.</span>
+              </h2>
+            </div>
+            <p className="text-lead leading-relaxed text-ivory/75 lg:col-span-5 lg:col-start-8 lg:self-end">{mission}</p>
           </div>
-          <div className="md:col-span-9">
-            <h2 id="mission-title" className="text-[clamp(1.75rem,1.2rem+2.2vw,3.25rem)] font-medium leading-[1.15] tracking-[-0.015em]">
-              {mission}
-            </h2>
-            <TextLink href="/about/" className="mt-8">
-              Our mission, vision and values
-            </TextLink>
+
+          <ol className="mt-12 grid gap-4 md:mt-16 md:grid-cols-3 md:gap-5" data-stagger>
+            {missionPillars.map((p, i) => (
+              <li
+                key={p.title}
+                className="group rounded-2xl border border-ivory/10 bg-ivory/[0.04] p-6 transition-[background-color,border-color,transform] duration-500 ease-out-expo hover:-translate-y-1 hover:border-lime/40 hover:bg-ivory/[0.07] md:p-7"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-lime text-sm font-bold text-forest">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-6 text-[1.375rem] font-medium leading-tight">{p.title}</h3>
+                <p className="mt-3 text-[0.9375rem] leading-relaxed text-ivory/70">{p.body}</p>
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-12 flex flex-col gap-6 border-t border-ivory/15 pt-8 md:mt-16 md:flex-row md:items-center md:justify-between md:gap-10">
+            <p className="max-w-2xl text-[0.9375rem] leading-relaxed text-ivory/70">
+              <span className="font-bold text-ivory">Our vision: </span>
+              {vision}
+            </p>
+            <ButtonLink href="/about/" variant="inverse" size="sm" className="shrink-0">
+              Mission, vision and values
+            </ButtonLink>
           </div>
         </div>
       </section>
