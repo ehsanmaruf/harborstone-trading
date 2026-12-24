@@ -67,7 +67,7 @@ export const services = [
     index: "03",
     title: "Supply",
     short: "Reliable supply, from cartons to commodities.",
-    body: "We supply retailers, wholesalers, restaurants and corporate buyers in planned volumes, and trade agri-commodities (grains, pulses, oilseeds, sugar, edible nuts, feed and cotton) in bulk for mills and processors.",
+    body: "We supply retailers, wholesalers, restaurants and corporate buyers in planned volumes, and trade agri-commodities (grains, pulses, sugar and edible nuts) in bulk for mills and processors.",
     points: ["Retail and wholesale supply", "Corporate and bulk orders", "Agri-commodities for mills and processors"],
     href: "/corporate/",
     action: "Get a corporate quote",
@@ -169,5 +169,68 @@ export const exportRange = [
       { label: "Quality", value: "Specification and lab tests agreed per order" },
       { label: "Samples", value: "Available on request" },
     ],
+  },
+] as const;
+
+/**
+ * Hero flip cards: the five things we do, front (photo) and back (detail).
+ * `video` is optional: drop a short, muted .mp4 in public/video/ and set it
+ * here to play it on the front instead of the photo.
+ */
+export const heroServices = [
+  {
+    id: "retail",
+    title: "Retail",
+    tag: "Everyday staples",
+    body: "Our own range of rice, pulses, sugar and spices, packed for homes and sold through partner shops.",
+    href: "/retailers/",
+    action: "Stock our range",
+    image: "service-retail",
+    alt: "Shop shelves stocked with jars of spices, pulses and dried goods",
+    video: null as string | null,
+  },
+  {
+    id: "packaging",
+    title: "Custom branding & packaging",
+    tag: "Your brand, our care",
+    body: "Sorting, grading, packing and labelling, including private label and custom-branded packs for your business.",
+    href: "/corporate/",
+    action: "Ask about packaging",
+    image: "service-packaging",
+    alt: "Cardboard cartons packed with fresh produce, ready for dispatch",
+    video: null as string | null,
+  },
+  {
+    id: "sourcing",
+    title: "Product sourcing & supply",
+    tag: "From the field",
+    body: "Planned supply for shops, wholesalers and companies, and agri-commodities in bulk for mills and processors.",
+    href: "/corporate/",
+    action: "Get a corporate quote",
+    image: "service-sourcing",
+    alt: "Warehouse aisles of stocked shelves with supply-chain icons",
+    video: null as string | null,
+  },
+  {
+    id: "export",
+    title: "International export",
+    tag: "Bangladesh to the world",
+    body: "Jute products and food powders from Bangladesh, packed to your specification and shipped on agreed terms.",
+    href: "/export/",
+    action: "Request an export quote",
+    image: "hero-container",
+    alt: "A Harbourstone-branded shipping container suspended from cables, its open doors spilling fresh vegetables",
+    video: null as string | null,
+  },
+  {
+    id: "documents",
+    title: "Documentation support",
+    tag: "Paperwork, handled",
+    body: "Invoices, packing lists and the certificates each order needs, such as certificate of origin or phytosanitary, prepared with you.",
+    href: "/#export-steps",
+    action: "See how export works",
+    image: "service-documents",
+    alt: "A hand signing trade documents with a pen",
+    video: null as string | null,
   },
 ] as const;

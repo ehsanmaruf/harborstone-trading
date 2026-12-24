@@ -10,7 +10,7 @@ import { ProductFilter, ProductFilterFallback } from "./ProductFilter";
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "Rice, pulses, sugar, food powders, grains, oilseeds, edible nuts, feed and fertilisers, cotton and jute products. Explore the range and request a quote.",
+    "Rice, pulses, sugar, food powders, grains, edible nuts, fresh vegetables and jute products. Explore the range and request a quote.",
   alternates: { canonical: "/products/" },
   openGraph: { url: "/products/" },
 };

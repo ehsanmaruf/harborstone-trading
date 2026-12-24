@@ -1,9 +1,10 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ButtonLink";
+import { HeroCards } from "@/components/HeroCards";
+import { HowItWorks } from "@/components/HowItWorks";
 import { Marquee } from "@/components/Marquee";
-import { Picture } from "@/components/Picture";
-import { AudienceCards, CtaBand, Eyebrow, NumberedList, ProductCard, ServiceGrid } from "@/components/Sections";
+import { AudienceCards, CtaBand, Eyebrow, ProductCard } from "@/components/Sections";
 import { TradeGlobe } from "@/components/TradeGlobe";
 import { mission, missionPillars, vision } from "@/lib/business";
 import { categories } from "@/lib/products";
@@ -13,13 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const workflow = [
-  { title: "Share the brief", body: "Product, quantity, destination and timing." },
-  { title: "Review the details", body: "Confirm specifications, pricing and samples." },
-  { title: "Agree the delivery", body: "Align on packing, documents and delivery terms." },
-];
-
-const featuredIds = ["rice", "pulses", "powders", "jute"];
+const featuredIds = ["rice", "pulses", "powders", "sugar", "nuts", "jute"];
 const featured = categories.filter((c) => featuredIds.includes(c.id));
 
 const headline = [
@@ -33,73 +28,79 @@ export default function HomePage() {
   return (
     <>
       {/* Hero: CSS-only entrance, so it plays immediately and without JavaScript */}
-      <section className="container-page pt-8 md:pt-10" data-no-animate>
-        <div className="fade-up flex items-start justify-between gap-6" style={delay(0)}>
-          <Eyebrow>
-            <span className="md:hidden">Retail · Supply · Export</span>
-            <span className="hidden md:inline">Retail · Market-ready · Supply · Export</span>
-          </Eyebrow>
-          <Eyebrow className="hidden items-center gap-2 text-muted md:flex">
-            <span className="pulse-dot relative inline-block h-1.5 w-1.5 rounded-full bg-forest" aria-hidden="true" />
-            From Bangladesh
-          </Eyebrow>
-        </div>
-        <h1 className="relative z-10 mt-6 text-display font-medium tracking-[-0.025em] md:mt-8 md:px-[4%]">
-          {headline.map((line, li) => (
-            <span key={li} className="hero-line">
-              {line.map((word, wi) => (
-                <span key={word}>
-                  <span className="hero-word" style={delay(120 + (li * 2 + wi) * 85)}>
-                    {word}
-                  </span>
-                  {wi < line.length - 1 ? " " : null}
+      <section className="container-page relative pt-8 md:pt-10 lg:pt-14" data-no-animate aria-labelledby="hero-title">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-0 -z-10 h-[38rem] w-[38rem] max-w-full rounded-full bg-[radial-gradient(circle,rgba(215,234,148,0.55),transparent_62%)] blur-2xl"
+        />
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-5">
+            <div className="fade-up" style={delay(0)}>
+              <p className="inline-flex items-center gap-2 rounded-full border border-forest/15 bg-white/70 px-3.5 py-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.14em] backdrop-blur">
+                <span className="pulse-dot relative inline-block h-1.5 w-1.5 rounded-full bg-forest" aria-hidden="true" />
+                Agricultural trading from Bangladesh
+              </p>
+            </div>
+            <h1 id="hero-title" className="relative z-10 mt-6 text-[clamp(2.75rem,1.6rem+4.4vw,5.25rem)] font-medium leading-[1.02] tracking-[-0.03em] md:mt-8">
+              {headline.map((line, li) => (
+                <span key={li} className="hero-line">
+                  {line.map((word, wi) => (
+                    <span key={word}>
+                      <span className={`hero-word ${li === 1 ? "text-[#3f7a4f]" : ""}`} style={delay(120 + (li * 2 + wi) * 85)}>
+                        {word}
+                      </span>
+                      {wi < line.length - 1 ? " " : null}
+                    </span>
+                  ))}
                 </span>
               ))}
-            </span>
-          ))}
-        </h1>
-        <div className="-mx-5 mt-4 md:mx-[4%] md:mt-2" data-parallax="0.06">
-          <div className="media-in" style={delay(350)}>
-            <div className="float">
-              <Picture
-                name="hero-container"
-                alt="A Harbourstone-branded shipping container suspended from cables, its open doors spilling fresh vegetables"
-                sizes="(min-width: 1440px) 1200px, (min-width: 768px) 92vw, 130vw"
-                priority
-                imgClassName="h-auto w-full object-cover max-md:aspect-[4/3] max-md:object-[30%_50%]"
-              />
+            </h1>
+            <p className="fade-up mt-6 max-w-lg text-lead text-muted md:mt-8" style={delay(520)}>
+              Rice, pulses, spices, jute products and more: sold in retail, packed under your brand, supplied in bulk and
+              exported with the paperwork handled.
+            </p>
+            <div className="fade-up mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap md:mt-10" style={delay(640)}>
+              <ButtonLink href="/products/" className="whitespace-nowrap">
+                Explore products
+              </ButtonLink>
+              <ButtonLink href={quoteHref} variant="secondary" className="whitespace-nowrap">
+                Request a quote
+              </ButtonLink>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Intro + actions */}
-      <section className="container-page">
-        <div className="flex flex-col gap-8 py-8 md:flex-row md:items-center md:justify-between md:py-10">
-          <p className="fade-up max-w-xl text-lead text-muted" style={delay(700)}>
-            We sell food products in retail, make products market-ready, supply shops and companies, and export jute
-            products and food powders to importers.
-          </p>
-          <div className="fade-up flex flex-col gap-4 sm:flex-row" style={delay(820)}>
-            <ButtonLink href="/services/">
-              What we do
-            </ButtonLink>
-            <ButtonLink href={quoteHref} variant="secondary">
-              Request a quote
-            </ButtonLink>
+          <div className="lg:col-span-7">
+            <HeroCards />
+            <p className="fade-up mt-4 text-center text-xs text-muted lg:mt-6" style={delay(1300)}>
+              <span className="[@media(hover:hover)]:hidden">Tap a card to turn it over.</span>
+              <span className="hidden [@media(hover:hover)]:inline">Hover over a card to see what we do.</span>
+            </p>
           </div>
         </div>
       </section>
 
-      {/* What we do */}
-      <section className="container-page pt-8 md:pt-12" aria-labelledby="services-title">
-        <h2 id="services-title" className="sr-only">
-          What we do
-        </h2>
-        <ServiceGrid />
-      </section>
+      <Marquee className="mt-14 md:mt-20" />
 
-      <Marquee className="mt-16 md:mt-24" />
+      {/* Collection */}
+      <section className="container-page pt-16 md:pt-24" aria-labelledby="collection-title">
+        <Eyebrow>Our products</Eyebrow>
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <h2 id="collection-title" className="mt-6 text-h2 font-medium tracking-[-0.015em]">
+            From the kitchen <br className="md:hidden" />
+            to the container.
+          </h2>
+          <ButtonLink href="/products/" variant="secondary" className="w-full shrink-0 sm:w-auto">
+            {`View all ${categories.length} categories`}
+          </ButtonLink>
+        </div>
+        <p className="mt-6 max-w-2xl text-lead text-muted">
+          Check the specification, ask for a price, or send a full request for quotation straight to our WhatsApp.
+        </p>
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-stagger>
+          {featured.map((c) => (
+            <ProductCard key={c.id} category={c} />
+          ))}
+        </div>
+      </section>
 
       {/* Mission */}
       <section className="container-page pt-16 md:pt-24" aria-labelledby="mission-title">
@@ -158,6 +159,25 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* How it works */}
+      <section id="how-it-works" className="container-page pt-16 md:pt-24" aria-labelledby="how-title">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <Eyebrow>How it works</Eyebrow>
+            <h2 id="how-title" className="mt-6 text-h2 font-medium tracking-[-0.015em]">
+              From the field <br className="md:hidden" />
+              to your door.
+            </h2>
+          </div>
+          <p className="max-w-md text-[0.9375rem] text-muted md:text-right">
+            Pick a journey to see each step, from the first conversation to delivery.
+          </p>
+        </div>
+        <div className="mt-10 md:mt-12">
+          <HowItWorks />
+        </div>
+      </section>
+
       {/* Paths */}
       <section className="container-page py-16 md:py-24" aria-labelledby="paths-title">
         <Eyebrow>Work with us</Eyebrow>
@@ -203,43 +223,6 @@ export default function HomePage() {
             <TradeGlobe className="mx-auto max-w-[680px]" />
             <p className="mt-2 text-center text-xs text-ivory/50">Drag to turn the globe. Routes show major import markets.</p>
           </div>
-        </div>
-      </section>
-
-      {/* Collection */}
-      <section className="container-page py-16 md:py-24" aria-labelledby="collection-title">
-        <Eyebrow>The product collection</Eyebrow>
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <h2 id="collection-title" className="mt-6 text-h2 font-medium tracking-[-0.015em]">
-            From the kitchen <br className="md:hidden" />
-            to the container.
-          </h2>
-          <ButtonLink href="/products/" variant="secondary" className="w-full shrink-0 sm:w-auto">
-            {`View all ${categories.length} categories`}
-          </ButtonLink>
-        </div>
-        <div className="mt-10 grid gap-12 md:grid-cols-2 md:gap-6 lg:grid-cols-4" data-stagger>
-          {featured.map((c) => (
-            <ProductCard key={c.id} category={c} />
-          ))}
-        </div>
-      </section>
-
-      {/* Process */}
-      <section className="container-page" aria-labelledby="process-title">
-        <div className="grid gap-10 border-t border-line pt-16 md:grid-cols-12 md:gap-6 md:pt-20">
-          <div className="md:col-span-6">
-            <Eyebrow>
-              <span className="md:hidden">How we work</span>
-              <span className="hidden md:inline">A clear path to your next order</span>
-            </Eyebrow>
-            <h2 id="process-title" className="mt-6 text-h2 font-medium tracking-[-0.015em]">
-              Built around
-              <br />
-              your requirements.
-            </h2>
-          </div>
-          <NumberedList items={workflow} className="md:col-span-5 md:col-start-8 md:-mt-6" />
         </div>
       </section>
 

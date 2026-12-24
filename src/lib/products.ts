@@ -27,6 +27,8 @@ type CategoryDef = {
   image: ImageName | null;
   alt: string;
   tone: Tone;
+  /** Spec-sheet rows. Only what the business already states; the rest is confirmed per quotation. */
+  spec: ReadonlyArray<{ label: string; value: string }>;
 };
 
 export const categories = [
@@ -41,6 +43,12 @@ export const categories = [
     image: "basmati-rice",
     alt: "Close-up of long, slender grains of uncooked basmati rice",
     tone: "grain",
+    spec: [
+      { label: "Variety", value: "1121 basmati, aromatic, miniket or as requested" },
+      { label: "Processing", value: "Steam / white sella / golden sella / parboiled" },
+      { label: "Packing", value: "Retail packs, food service or bulk" },
+      { label: "Origin", value: "Bangladesh, India or Pakistan: tell us your preference" },
+    ],
   },
   {
     id: "pulses",
@@ -53,6 +61,12 @@ export const categories = [
     image: "other-agriculture",
     alt: "Open sacks of lentils, pulses and grains at a market stall",
     tone: "sand",
+    spec: [
+      { label: "Form", value: "Whole or split, cleaned and sorted" },
+      { label: "Grade", value: "Agreed against your specification" },
+      { label: "Packing", value: "Retail packs, food service or bulk bags" },
+      { label: "Origin", value: "Confirmed in your quotation" },
+    ],
   },
   {
     id: "powders",
@@ -65,6 +79,12 @@ export const categories = [
     image: "food-powders",
     alt: "Steel spice tin holding turmeric, chilli, coriander and other ground spices",
     tone: "spice",
+    spec: [
+      { label: "Form", value: "Ground single spices and blends" },
+      { label: "Packing", value: "Bulk bags, retail packs or private label" },
+      { label: "Quality", value: "Specification and lab tests agreed per order" },
+      { label: "Samples", value: "Available on request" },
+    ],
   },
   {
     id: "sugar",
@@ -77,6 +97,12 @@ export const categories = [
     image: "sugar",
     alt: "Clay bowl filled with white granulated sugar",
     tone: "cotton",
+    spec: [
+      { label: "Type", value: "White refined or raw sugar" },
+      { label: "Packing", value: "Retail packs, 50 kg bags or bulk" },
+      { label: "Grade", value: "Agreed against your specification" },
+      { label: "Origin", value: "Confirmed in your quotation" },
+    ],
   },
   {
     id: "vegetables",
@@ -89,6 +115,12 @@ export const categories = [
     image: "vegetables",
     alt: "Market stall with fresh peppers, tomatoes, cucumbers and melons",
     tone: "lime",
+    spec: [
+      { label: "Range", value: "Potatoes, onions and seasonal vegetables" },
+      { label: "Grading", value: "Graded and packed to order" },
+      { label: "Availability", value: "Seasonal: confirmed per enquiry" },
+      { label: "Origin", value: "Confirmed in your quotation" },
+    ],
   },
   {
     id: "grains",
@@ -101,18 +133,12 @@ export const categories = [
     image: "grains",
     alt: "Dried maize kernels spread on hessian cloth",
     tone: "grain",
-  },
-  {
-    id: "oilseeds",
-    formLabel: "Oilseeds",
-    kicker: "Seeds",
-    title: "Oilseeds",
-    summary: "Seeds for crushing, food processing and bakery.",
-    items: ["Soybeans", "Mustard seeds", "Sesame seeds", "Sunflower seeds", "Canola and rapeseed", "Flax and linseed", "Niger seeds"],
-    groups: ["commodities"],
-    image: "oilseeds",
-    alt: "Wooden bowl and spoon filled with sesame seeds",
-    tone: "seed",
+    spec: [
+      { label: "Range", value: "Milling wheat, maize, barley, sorghum, millet" },
+      { label: "Use", value: "Milling, processing and feed" },
+      { label: "Packing", value: "Bags or bulk, per order" },
+      { label: "Origin", value: "Confirmed in your quotation" },
+    ],
   },
   {
     id: "nuts",
@@ -125,30 +151,12 @@ export const categories = [
     image: "edible-nuts",
     alt: "Glass bowl of mixed nuts including cashews, almonds and peanuts",
     tone: "sand",
-  },
-  {
-    id: "feed",
-    formLabel: "Feed and fertilisers",
-    kicker: "Agri-inputs",
-    title: "Feed and fertilisers",
-    summary: "Feed ingredients for poultry, fish and livestock, and urea.",
-    items: ["Soybean meal", "Rapeseed and canola meal", "Feed maize", "Feed wheat", "Rice bran", "Urea"],
-    groups: ["commodities"],
-    image: "feed-fertilisers",
-    alt: "Hands holding a scoop of animal feed pellets from a sack",
-    tone: "forest",
-  },
-  {
-    id: "cotton",
-    formLabel: "Cotton",
-    kicker: "Fibre",
-    title: "Cotton",
-    summary: "Raw cotton for spinning mills, of consistent quality.",
-    items: ["Raw cotton (lint)", "Grades and staple length to specification"],
-    groups: ["commodities"],
-    image: "cotton",
-    alt: "Open cotton boll on the plant, ready for picking",
-    tone: "cotton",
+    spec: [
+      { label: "Form", value: "Raw cashew nuts, cashew kernels, peanuts" },
+      { label: "Grade", value: "Agreed against your specification" },
+      { label: "Packing", value: "Confirmed per order" },
+      { label: "Origin", value: "Confirmed in your quotation" },
+    ],
   },
   {
     id: "jute",
@@ -161,6 +169,12 @@ export const categories = [
     image: "jute-products",
     alt: "Bundles of jute sticks stacked to dry along a village path in Bangladesh",
     tone: "jute",
+    spec: [
+      { label: "Customisation", value: "Size, print, logo, handles, lining" },
+      { label: "Packing", value: "Bales or cartons, per order" },
+      { label: "MOQ", value: "Confirmed per product and finish" },
+      { label: "Origin", value: "Bangladesh" },
+    ],
   },
   {
     id: "other",
@@ -173,6 +187,10 @@ export const categories = [
     image: null,
     alt: "",
     tone: "lime",
+    spec: [
+      { label: "Range", value: "Send us your product list" },
+      { label: "Availability", value: "Confirmed per enquiry" },
+    ],
   },
 ] as const satisfies ReadonlyArray<CategoryDef>;
 
@@ -195,9 +213,4 @@ export function isGroupId(value: string | null | undefined): value is GroupId {
   return productGroups.some((g) => g.id === value);
 }
 
-export const riceSpec = [
-  { label: "Variety", value: "1121 basmati, aromatic, miniket or as requested" },
-  { label: "Processing", value: "Steam / white sella / golden sella / parboiled" },
-  { label: "Packing", value: "Retail packs, food service or bulk" },
-  { label: "Origin", value: "Bangladesh, India or Pakistan: tell us your preference" },
-] as const;
+export const riceSpec = categories[0].spec;

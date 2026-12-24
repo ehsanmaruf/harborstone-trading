@@ -1,6 +1,6 @@
 /**
- * Sources and licences for the photos in assets/source. The product photos are
- * from Wikimedia Commons, cropped and resized for the site. When you replace a
+ * Sources and licences for the photos in assets/source. The product photos
+ * are from Wikimedia Commons (the hero service photos were supplied by Harbourstone), cropped and resized for the site. When you replace a
  * photo, update its entry here so the /credits/ page stays accurate.
  */
 export type Credit = {
@@ -65,36 +65,12 @@ export const credits: Credit[] = [
       "https://commons.wikimedia.org/wiki/File:2013_Harvest_Festival_and_Farmer%27s_Market_Outdoors_Season_Closure_(20131122-NRCS-LSC-0091).jpg",
   },
   {
-    image: "oilseeds",
-    subject: "Toasted sesame seeds",
-    author: "dabok2014",
-    license: "CC0 1.0",
-    licenseUrl: CC0,
-    source: "https://commons.wikimedia.org/wiki/File:Toasted_sesame_seeds_1.jpg",
-  },
-  {
     image: "edible-nuts",
     subject: "Mixed nuts",
     author: "Alabama Extension",
     license: "CC0 1.0",
     licenseUrl: CC0,
     source: "https://commons.wikimedia.org/wiki/File:Mixed_Nuts_(Alabama_Extension).jpg",
-  },
-  {
-    image: "feed-fertilisers",
-    subject: "Animal feed from bush biomass",
-    author: "GIZ Bush Control and Biomass Utilisation Project",
-    license: "CC BY-SA 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-    source: "https://commons.wikimedia.org/wiki/File:Animal_feed_from_bush_biomass.jpg",
-  },
-  {
-    image: "cotton",
-    subject: "Open cotton boll",
-    author: "Alabama Extension",
-    license: "CC0 1.0",
-    licenseUrl: CC0,
-    source: "https://commons.wikimedia.org/wiki/File:COTTON_open_boll_(48947824348).jpg",
   },
   {
     image: "jute-products",

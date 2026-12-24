@@ -524,6 +524,11 @@ export function EnquiryForm({ formId }: { formId: FormId }) {
   return <EnquiryFormInner key={JSON.stringify(initial)} form={form} initial={initial} />;
 }
 
+/** Form with selections passed in directly (used by the RFQ dialog). */
+export function EnquiryFormPrefilled({ formId, initial }: { formId: FormId; initial: Record<string, string[]> }) {
+  return <EnquiryFormInner form={forms[formId]} initial={initial} />;
+}
+
 /** Prerendered state used as the Suspense fallback. */
 export function EnquiryFormFallback({ formId }: { formId: FormId }) {
   return <EnquiryFormInner form={forms[formId]} initial={{}} />;

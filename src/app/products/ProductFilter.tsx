@@ -44,9 +44,9 @@ function FilterView({ active, onSelect }: { active: Filter; onSelect?: (f: Filte
         {current.summary} <span className="sr-only">Showing {visible.length} categories.</span>
       </p>
 
-      <div key={active} className="mt-10 grid gap-x-6 gap-y-14 md:mt-12 md:grid-cols-2 lg:grid-cols-3" data-stagger>
+      <div key={active} className="mt-10 grid gap-6 md:mt-12 md:grid-cols-2 lg:grid-cols-3" data-stagger>
         {visible.map((c) => (
-          <ProductCard key={c.id} category={c} showItems href={`/quote/?category=${c.id}`} action="Request a quote" />
+          <ProductCard key={c.id} category={c} showItems />
         ))}
       </div>
     </section>

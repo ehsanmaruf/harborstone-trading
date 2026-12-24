@@ -300,7 +300,585 @@ html[data-scrolled] #site-header {
   border-radius: 2px;
 }
 
+/* ==========================================================================
+ * Hero service cards (src/components/HeroCards.tsx)
+ * Each card has its own silhouette, enters in turn and turns over in 3D.
+ * ========================================================================== */
+.svc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.svc {
+  position: relative;
+  height: 15.5rem;
+  border-radius: 1.5rem;
+  animation: svc-in 1.15s var(--ease-out-expo) both;
+  animation-delay: calc(420ms + var(--i, 0) * 140ms);
+}
+.svc--export {
+  grid-column: 1 / -1;
+  order: -1;
+  height: 13rem;
+  border-radius: 1.5rem 4.5rem 1.5rem 1.5rem;
+}
+.svc--retail {
+  border-radius: 5.25rem 5.25rem 1.25rem 1.25rem;
+}
+.svc--packaging {
+  border-radius: 3.5rem 1.25rem 3.5rem 1.25rem;
+}
+.svc--sourcing {
+  border-radius: 1.25rem 1.25rem 4.5rem 4.5rem;
+}
+.svc-num {
+  display: none;
+}
+.svc--documents {
+  border-radius: 2.25rem 2.25rem 2.25rem 0.5rem;
+}
+
+@media (width >= 48rem) {
+  .svc-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: repeat(8, minmax(0, 1fr));
+    gap: 0.875rem;
+    height: clamp(32rem, 30rem + 8vw, 40rem);
+  }
+  .svc {
+    height: auto;
+  }
+  .svc--export {
+    grid-column: 3 / 7;
+    grid-row: 1 / 5;
+    height: auto;
+    border-radius: 1.75rem 7rem 1.75rem 1.75rem;
+  }
+  .svc--retail {
+    grid-column: 1 / 3;
+    grid-row: 1 / 6;
+    margin-top: 1.5rem;
+    border-radius: 8rem 8rem 1.5rem 1.5rem;
+  }
+  .svc-num {
+    display: block;
+  }
+  .svc--packaging {
+    grid-column: 1 / 3;
+    grid-row: 6 / 9;
+    margin-top: 1.5rem;
+    margin-bottom: -1.5rem;
+    border-radius: 4.5rem 1.5rem 4.5rem 1.5rem;
+  }
+  .svc--sourcing {
+    grid-column: 3 / 5;
+    grid-row: 5 / 9;
+    border-radius: 1.5rem 1.5rem 8rem 8rem;
+  }
+  .svc--documents {
+    grid-column: 5 / 7;
+    grid-row: 5 / 9;
+    margin-top: 2rem;
+    margin-bottom: -1rem;
+    border-radius: 3rem 3rem 3rem 0.75rem;
+  }
+}
+
+.svc-float,
+.svc-inner,
+.svc-face {
+  border-radius: inherit;
+}
+.svc-float {
+  height: 100%;
+  perspective: 1400px;
+  animation: svc-float 9s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -1.8s);
+}
+.svc-inner {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.95s cubic-bezier(0.22, 0.9, 0.24, 1);
+}
+.svc-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow:
+    0 1px 1px rgba(13, 42, 33, 0.08),
+    0 24px 48px -26px rgba(13, 42, 33, 0.55);
+}
+/* Glossy edge: a thin gradient ring drawn over each face */
+.svc-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.08) 38%, rgba(255, 255, 255, 0.04) 62%, rgba(215, 234, 148, 0.75));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.svc-front {
+  background: #e7dcc5;
+}
+.svc-media {
+  position: absolute;
+  inset: 0;
+  display: block;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+.svc-media img,
+video.svc-media {
+  animation: svc-kenburns 18s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i, 0) * -3s);
+}
+.svc-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13, 42, 33, 0.82), rgba(13, 42, 33, 0.25) 48%, rgba(13, 42, 33, 0) 70%);
+}
+.svc-sheen {
+  position: absolute;
+  inset: -10%;
+  z-index: 4;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.32) 48%, transparent 60%);
+  transform: translateX(-130%);
+  animation: svc-sheen 1.8s var(--ease-out-expo) both;
+  animation-delay: calc(1150ms + var(--i, 0) * 140ms);
+  pointer-events: none;
+}
+.svc-label {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem 1.1rem 1.1rem;
+  color: var(--color-ivory);
+}
+.svc-tag {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-lime);
+}
+.svc-title {
+  font-size: clamp(1.0625rem, 0.95rem + 0.45vw, 1.375rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.svc-turn {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  height: 2rem;
+  width: 2rem;
+  border-radius: 9999px;
+  color: var(--color-ivory);
+  background: rgba(245, 243, 234, 0.16);
+  border: 1px solid rgba(245, 243, 234, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.svc--retail .svc-turn {
+  right: calc(50% - 1rem);
+  top: 1rem;
+}
+.svc--export .svc-turn {
+  right: auto;
+  left: 0.85rem;
+}
+.svc--sourcing .svc-label {
+  inset: 0 0 auto 0;
+  padding-top: 1.1rem;
+  padding-right: 3.2rem;
+}
+.svc--sourcing .svc-shade {
+  background: linear-gradient(to bottom, rgba(13, 42, 33, 0.82), rgba(13, 42, 33, 0.25) 48%, rgba(13, 42, 33, 0) 70%);
+}
+
+.svc-back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 1.15rem 1.15rem 1.2rem;
+  color: var(--color-ivory);
+  background:
+    radial-gradient(120% 80% at 15% 0%, rgba(215, 234, 148, 0.28), transparent 55%),
+    linear-gradient(160deg, #21503f 0%, #173e32 45%, #0e2a21 100%);
+  pointer-events: none;
+}
+.svc--sourcing .svc-back {
+  justify-content: flex-start;
+  padding-top: 1.4rem;
+}
+.svc--export .svc-back {
+  padding-right: 3rem;
+}
+.svc-back .svc-num {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--color-lime);
+}
+.svc-back-title {
+  font-size: clamp(1.0625rem, 0.95rem + 0.45vw, 1.375rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.svc-body {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: rgba(245, 243, 234, 0.78);
+}
+.svc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  align-self: flex-start;
+  margin-top: 0.25rem;
+  border-radius: 9999px;
+  background: var(--color-lime);
+  color: var(--color-forest);
+  padding: 0.45rem 0.8rem;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  font-weight: 700;
+  transition: background-color 0.3s ease;
+}
+.svc-link:hover {
+  background: #e3f1a9;
+}
+
+/* Turned over: hover (pointer devices), keyboard focus inside, or a tap */
+.svc:focus-within .svc-inner,
+.svc[data-flipped] .svc-inner {
+  transform: rotateY(180deg);
+}
+.svc:focus-within .svc-back,
+.svc[data-flipped] .svc-back {
+  pointer-events: auto;
+}
+.svc:focus-within .svc-front,
+.svc[data-flipped] .svc-front {
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .svc:hover .svc-inner {
+    transform: rotateY(180deg) translateZ(0);
+  }
+  .svc:hover .svc-back {
+    pointer-events: auto;
+  }
+  .svc:hover .svc-front {
+    pointer-events: none;
+  }
+  .svc:hover .svc-float {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes svc-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 56px, 0) rotateX(-16deg) scale(0.9);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes svc-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -9px, 0);
+  }
+}
+@keyframes svc-kenburns {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.12) translate3d(-1.5%, -1%, 0);
+  }
+}
+@keyframes svc-sheen {
+  to {
+    transform: translateX(130%);
+  }
+}
+
+/* ==========================================================================
+ * Product dialogs (src/components/ProductActions.tsx)
+ * ========================================================================== */
+.product-dialog[open] {
+  animation: dialog-in 0.5s var(--ease-out-expo) both;
+}
+.product-dialog[open]::backdrop {
+  animation: backdrop-in 0.4s ease both;
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Printing a spec sheet prints only the open dialog */
+@media print {
+  html:has(.product-dialog[open]) body * {
+    visibility: hidden;
+  }
+  html:has(.product-dialog[open]) .product-dialog[open],
+  html:has(.product-dialog[open]) .product-dialog[open] * {
+    visibility: visible;
+  }
+  .product-dialog[open] {
+    position: absolute;
+    inset: 0;
+    max-height: none;
+    width: 100%;
+    box-shadow: none;
+    overflow: visible;
+  }
+}
+
+/* ==========================================================================
+ * How it works timeline (src/components/HowItWorks.tsx)
+ * ========================================================================== */
+.hiw {
+  --hiw-p: 0;
+  --hiw-node: 2.75rem;
+  position: relative;
+}
+/* Timeline cards slide in from the sides; never let that widen the page. */
+body {
+  overflow-x: clip;
+}
+.hiw-line {
+  position: absolute;
+  top: 1rem;
+  bottom: 1rem;
+  left: calc(var(--hiw-node) / 2 - 1px);
+  width: 2px;
+  border-radius: 2px;
+  background: var(--color-line);
+}
+.hiw-line-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform-origin: 50% 0;
+  transform: scaleY(var(--hiw-p));
+  background: linear-gradient(to bottom, #d7ea94, #8fb35a 45%, #173e32);
+  box-shadow: 0 0 14px rgba(190, 220, 110, 0.85);
+}
+.hiw-list {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+}
+.hiw-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--hiw-node) minmax(0, 1fr);
+  column-gap: 1rem;
+  align-items: start;
+}
+.hiw-node {
+  position: relative;
+  z-index: 1;
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  place-items: center;
+  height: var(--hiw-node);
+  width: var(--hiw-node);
+  border-radius: 9999px;
+  border: 1px solid var(--color-line);
+  background: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-muted);
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease,
+    border-color 0.5s ease,
+    box-shadow 0.6s var(--ease-out-expo),
+    transform 0.6s var(--ease-out-expo);
+}
+.hiw-step[data-on] .hiw-node {
+  border-color: var(--color-forest);
+  background: var(--color-forest);
+  color: var(--color-lime);
+  transform: scale(1.06);
+  box-shadow:
+    0 0 0 5px rgba(215, 234, 148, 0.55),
+    0 0 26px rgba(190, 220, 110, 0.75);
+}
+.hiw-arrow {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--hiw-node) + 0.5rem);
+  left: calc(var(--hiw-node) / 2 - 0.4rem);
+  height: 0.8rem;
+  width: 0.8rem;
+  border-radius: 9999px;
+  background: var(--color-ivory);
+  color: var(--color-muted);
+  transition: color 0.5s ease;
+}
+.hiw-step[data-on] .hiw-arrow {
+  color: var(--color-forest);
+}
+.hiw-card {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  border: 1px solid transparent;
+  border-radius: 1.5rem;
+  padding: 1.25rem 1.35rem 1.35rem;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(140deg, rgba(23, 62, 50, 0.2), rgba(23, 62, 50, 0.06) 45%, rgba(190, 220, 110, 0.9)) border-box;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 22px 44px -34px rgba(23, 62, 50, 0.55);
+  /* Off to the side until it scrolls into view (data-in), then it slides into place. */
+  --hiw-from: 2.5rem;
+  opacity: 0;
+  translate: var(--hiw-from) 0;
+  transition:
+    opacity 0.6s ease,
+    translate 0.9s var(--ease-out-expo),
+    transform 0.5s var(--ease-out-expo),
+    box-shadow 0.5s var(--ease-out-expo);
+}
+.hiw-step[data-in] .hiw-card {
+  opacity: 1;
+  translate: 0 0;
+}
+.hiw-card::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--hiw-node) / 2 - 1px);
+  left: -1rem;
+  width: 1rem;
+  height: 2px;
+  background: var(--color-line);
+  transition: background-color 0.5s ease;
+}
+.hiw-step[data-on] .hiw-card::before {
+  background: #a9c25e;
+}
+.hiw-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 30px 56px -30px rgba(23, 62, 50, 0.55),
+    0 0 0 4px rgba(215, 234, 148, 0.35);
+}
+.hiw-phase {
+  display: inline-flex;
+  margin-bottom: 0.85rem;
+  border-radius: 9999px;
+  background: var(--color-lime);
+  padding: 0.3rem 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@media (width >= 48rem) {
+  .hiw {
+    --hiw-col: 5rem;
+  }
+  .hiw-line {
+    left: calc(50% - 1px);
+  }
+  .hiw-list {
+    gap: 1.5rem;
+  }
+  .hiw-step {
+    grid-template-columns: minmax(0, 1fr) var(--hiw-col) minmax(0, 1fr);
+    column-gap: 0;
+  }
+  .hiw-node {
+    grid-column: 2;
+    justify-self: center;
+  }
+  .hiw-arrow {
+    left: calc(50% - 0.4rem);
+  }
+  .hiw-step--left .hiw-card {
+    grid-column: 1;
+    --hiw-from: -3.5rem;
+  }
+  .hiw-step--right .hiw-card {
+    grid-column: 3;
+    --hiw-from: 3.5rem;
+  }
+  .hiw-card {
+    padding: 1.5rem 1.65rem 1.6rem;
+  }
+  .hiw-step--left .hiw-card::before {
+    left: auto;
+    right: calc((var(--hiw-col) - var(--hiw-node)) / -2);
+    width: calc((var(--hiw-col) - var(--hiw-node)) / 2);
+  }
+  .hiw-step--right .hiw-card::before {
+    left: calc((var(--hiw-col) - var(--hiw-node)) / -2);
+    width: calc((var(--hiw-col) - var(--hiw-node)) / 2);
+  }
+}
+@media (width >= 64rem) {
+  /* Zig-zag: opposite-side cards overlap vertically for a tighter flow */
+  .hiw-list {
+    gap: 0;
+  }
+  .hiw-step + .hiw-step {
+    margin-top: -2.25rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .hiw-card {
+    opacity: 1;
+    translate: none;
+  }
   [data-reveal],
   [data-reveal] img {
     opacity: 1 !important;
@@ -312,7 +890,16 @@ html[data-scrolled] #site-header {
   .media-in,
   .float,
   .page-enter,
-  .marquee-track {
+  .marquee-track,
+  .svc,
+  .svc-float,
+  .svc-sheen,
+  .svc-media img,
+  video.svc-media,
+  .product-dialog[open] {
     animation: none !important;
+  }
+  .svc-sheen {
+    display: none;
   }
 }

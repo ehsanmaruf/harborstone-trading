@@ -41,7 +41,7 @@ export type FormDef = {
   successBody: string;
 };
 
-export type FormId = "general" | "corporate" | "retailer" | "export";
+export type FormId = "general" | "corporate" | "retailer" | "export" | "rfq";
 
 const opts = (...labels: string[]): Option[] => labels.map((label) => ({ value: label, label }));
 
@@ -358,6 +358,40 @@ export const forms: Record<FormId, FormDef> = {
       { name: "timing", label: "Shipment timing", kind: "text", placeholder: "Month or date range" },
       { name: "targetPrice", label: "Target price (optional)", kind: "text", placeholder: "Price, currency and unit" },
       details("Specifications, sizes, GSM, colours, printing, mesh size, moisture, pack sizes…", "Specifications and notes"),
+    ],
+  },
+
+  rfq: {
+    id: "rfq",
+    title: "Request for quotation (RFQ)",
+    subjectField: "product",
+    legend: "Request for quotation",
+    submitLabel: "Send RFQ",
+    consentLabel: "You may contact me about this request.",
+    successTitle: "Your request has been sent.",
+    successBody: "We’ll review the product, quantity and packaging and reply with a quotation or questions.",
+    fields: [
+      fullName,
+      { name: "company", label: "Company", kind: "text", required: true, autoComplete: "organization", placeholder: "Company name", requiredMessage: "Enter your company name." },
+      email(true, "Email"),
+      { ...phone(true, "Include the country code."), label: "WhatsApp / phone" },
+      { name: "country", label: "Country", kind: "text", required: true, autoComplete: "country-name", placeholder: "e.g. Bangladesh, UAE, Germany", requiredMessage: "Enter your country." },
+      {
+        name: "product",
+        label: "Product",
+        kind: "select",
+        required: true,
+        options: formCategories,
+        requiredMessage: "Select a product.",
+      },
+      { name: "quantity", label: "Quantity", kind: "text", required: true, placeholder: "e.g. 5 MT, 1 × 20ft container, 2,000 packs", requiredMessage: "Enter the quantity you need." },
+      {
+        name: "packaging",
+        label: "Preferred packaging",
+        kind: "select",
+        options: opts("Bulk", "Retail packs", "Private label (your brand)", "Custom branded packaging", "To discuss"),
+      },
+      details("Variety or grade, pack sizes, destination port, timing, target price…", "Message"),
     ],
   },
 };

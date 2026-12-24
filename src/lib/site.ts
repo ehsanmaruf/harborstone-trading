@@ -3,16 +3,16 @@ export const site = {
   shortName: "Harbourstone",
   tagline: "Good products. Clear conversations.",
   description:
-    "Harbourstone Trading sells food staples in retail, makes products market-ready, supplies retailers, corporates and processors with rice, pulses, grains, oilseeds, sugar and more, and exports jute products and food powders from Bangladesh.",
+    "Harbourstone Trading sells food staples in retail, makes products market-ready, supplies retailers, corporates and processors with rice, pulses, grains, sugar, edible nuts and more, and exports jute products and food powders from Bangladesh.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.harbourstonetrading.com",
   locale: "en_GB",
-  // TODO before launch: add the business email and location.
+  // TODO before launch: add the business email.
   contact: {
     email: null as string | null,
     phone: "+880 1410-005269" as string | null,
     /** International format, digits only, for wa.me links. */
     whatsapp: "8801410005269",
-    location: null as string | null,
+    location: "South Kuril, Dhaka 1229, Bangladesh" as string | null,
   },
 } as const;
 
@@ -48,7 +48,9 @@ export function contactItems() {
     {
       label: "Location",
       value: site.contact.location ?? "[Add business location]",
-      href: undefined,
+      href: site.contact.location
+        ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.contact.location)}`
+        : undefined,
     },
   ];
 }

@@ -6,13 +6,13 @@ const items = [
   "Milling wheat",
   "Chickpeas",
   "Sugar",
-  "Soybeans",
+  "Grains",
   "Cashew",
   "Hessian cloth",
-  "Mustard seeds",
-  "Cotton",
+  "Coriander powder",
+  "Jute rope",
   "Chilli powder",
-  "Soybean meal",
+  "Aromatic rice",
 ];
 
 function Row({ hidden = false }: { hidden?: boolean }) {

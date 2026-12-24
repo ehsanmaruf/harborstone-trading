@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Image credits",
-  description: `Sources and licences for the product photographs used on the ${site.name} website.`,
+  description: `Sources and licences for the photographs used on the ${site.name} website.`,
   alternates: { canonical: "/credits/" },
   robots: { index: false, follow: true },
 };

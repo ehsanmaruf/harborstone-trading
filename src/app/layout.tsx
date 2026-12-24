@@ -41,6 +41,13 @@ const organizationJsonLd = {
   url: site.url,
   logo: `${site.url}/logo-mark-forest.svg`,
   description: site.description,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "South Kuril",
+    addressLocality: "Dhaka",
+    postalCode: "1229",
+    addressCountry: "BD",
+  },
   contactPoint: {
     "@type": "ContactPoint",
     telephone: `+${site.contact.whatsapp}`,

@@ -3,6 +3,7 @@ import { audiences, services } from "@/lib/business";
 import { categoryIndex, type Category, type Tone } from "@/lib/products";
 import { ButtonLink, TextLink } from "./ButtonLink";
 import { Picture } from "./Picture";
+import { ProductActions } from "./ProductActions";
 
 export function Eyebrow({ children, className = "text-muted" }: { children: ReactNode; className?: string }) {
   return <p className={`eyebrow ${className}`}>{children}</p>;
@@ -146,52 +147,60 @@ export function ProductCard({
   category,
   headingLevel: H = "h3",
   showItems = false,
-  href,
-  action,
+  specRows = 3,
 }: {
   category: Category;
   headingLevel?: "h2" | "h3";
   /** List every product in the category (products page). */
   showItems?: boolean;
-  href?: string;
-  action?: string;
+  /** How many spec rows to show on the card; the spec sheet has them all. */
+  specRows?: number;
 }) {
   const index = categoryIndex(category.id);
   return (
-    <article id={showItems ? category.id : undefined} className="group flex flex-col">
-      <div className="overflow-hidden rounded-2xl bg-[#efece2] [transform:translateZ(0)]">
+    <article
+      id={showItems ? category.id : undefined}
+      className="product-card group relative flex flex-col rounded-[1.75rem] border border-line bg-white p-2.5 transition-[transform,box-shadow,border-color] duration-500 ease-out-expo hover:-translate-y-1.5 hover:border-forest/25 hover:shadow-[0_32px_60px_-34px_rgba(23,62,50,0.55)]"
+    >
+      <div className="relative overflow-hidden rounded-[1.25rem] bg-[#efece2] [transform:translateZ(0)]">
         {category.image ? (
           <Picture
             name={category.image}
             alt={category.alt}
-            sizes="(min-width: 1440px) 422px, (min-width: 768px) 31vw, 100vw"
-            imgClassName="aspect-[3/2] h-auto w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
+            sizes="(min-width: 1440px) 422px, (min-width: 1024px) 31vw, (min-width: 768px) 47vw, 100vw"
+            imgClassName="aspect-[3/2] h-auto w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.05]"
           />
         ) : (
           <CategoryVisual tone={category.tone} label={category.title} index={index} />
         )}
+        <span className="absolute left-3 top-3 rounded-full bg-ivory/90 px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.12em] backdrop-blur">
+          {category.kicker}
+        </span>
       </div>
-      <p className="eyebrow mt-6 text-muted">
-        {index} / {category.kicker}
-      </p>
-      <H className="mt-3 text-[1.625rem] leading-tight">{category.title}</H>
-      <p className="mt-2 text-[0.9375rem] text-muted">{category.summary}</p>
-      {showItems ? (
-        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={`${category.title} products`}>
-          {category.items.map((item) => (
-            <li key={item} className="rounded-full border border-line bg-white px-3 py-1 text-[0.8125rem]">
-              {item}
-            </li>
+      <div className="flex flex-1 flex-col px-3.5 pb-3.5 pt-5 sm:px-4">
+        <H className="text-[1.5rem] leading-tight">{category.title}</H>
+        <p className="mt-2 text-[0.9375rem] text-muted">{category.summary}</p>
+        {showItems ? (
+          <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={`${category.title} products`}>
+            {category.items.map((item) => (
+              <li key={item} className="rounded-full border border-line bg-ivory/60 px-3 py-1 text-[0.8125rem]">
+                {item}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        <dl className="mt-5 divide-y divide-line border-y border-line text-[0.8125rem]" data-no-animate>
+          {category.spec.slice(0, specRows).map((row) => (
+            <div key={row.label} className="grid grid-cols-[6.5rem_1fr] gap-3 py-2.5">
+              <dt className="font-bold uppercase tracking-[0.1em] text-muted text-[0.6875rem] leading-5">{row.label}</dt>
+              <dd className="leading-5">{row.value}</dd>
+            </div>
           ))}
-        </ul>
-      ) : null}
-      <TextLink
-        href={href ?? `/products/#${category.id}`}
-        className="mt-auto self-start pt-5"
-        aria-label={`${action ?? "Explore"}: ${category.title}`}
-      >
-        {action ?? "Explore"}
-      </TextLink>
+        </dl>
+        <div className="mt-auto pt-5">
+          <ProductActions id={category.id} />
+        </div>
+      </div>
     </article>
   );
 }
