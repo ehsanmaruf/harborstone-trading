@@ -15,6 +15,9 @@ export default function QuotePage() {
     <>
       <PageIntro
         eyebrow="Start an enquiry"
+        image="service-documents"
+        alt="A hand signing trade documents with a pen"
+        focus="30% 50%"
         title={
           <>
             How can we <br className="hidden sm:block" />
@@ -25,7 +28,7 @@ export default function QuotePage() {
         <p className="max-w-xl">Choose the form that fits your business. Each one asks only for what we need to reply properly.</p>
       </PageIntro>
 
-      <section className="container-page pb-16 md:pb-24" aria-label="Choose an enquiry type">
+      <section className="container-page pb-16 pt-14 md:pb-24 md:pt-20" aria-label="Choose an enquiry type">
         <AudienceCards />
       </section>
 

@@ -40,10 +40,10 @@ export type GlobeOptions = {
 };
 
 const COLORS = {
-  dot: new Color("#f4f2ee"),
-  ocean: new Color("#1c1916"),
-  lime: new Color("#ffc58c"),
-  route: new Color("#ffc58c"),
+  dot: new Color("#f5f3ea"),
+  ocean: new Color("#11352a"),
+  lime: new Color("#d7ea94"),
+  route: new Color("#d7ea94"),
 };
 
 const DEG = Math.PI / 180;

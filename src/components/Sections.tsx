@@ -2,14 +2,53 @@ import type { CSSProperties, ReactNode } from "react";
 import { audiences, services } from "@/lib/business";
 import { categoryIndex, type Category, type Tone } from "@/lib/products";
 import { ButtonLink, TextLink } from "./ButtonLink";
-import { Picture } from "./Picture";
+import { Device, IntroMark } from "./Device";
+import { Picture, type ImageName } from "./Picture";
 import { ProductActions } from "./ProductActions";
 
 export function Eyebrow({ children, className = "text-muted" }: { children: ReactNode; className?: string }) {
   return <p className={`eyebrow ${className}`}>{children}</p>;
 }
 
-export function PageIntro({ eyebrow, title, children }: { eyebrow: string; title: ReactNode; children?: ReactNode }) {
+type IntroProps = {
+  eyebrow: string;
+  title: ReactNode;
+  children?: ReactNode;
+  /** With a photo the page opens on the sand ground, like the home page. */
+  image?: ImageName;
+  alt?: string;
+  /** Which part of the photo to keep, as object-position. */
+  focus?: string;
+};
+
+export function PageIntro({ eyebrow, title, children, image, alt = "", focus }: IntroProps) {
+  if (image) {
+    return (
+      <section className="intro-sand" data-hero="sand" data-no-animate>
+        <div className="container-page relative grid items-center gap-x-6 gap-y-14 pb-24 pt-10 lg:min-h-[min(44rem,calc(100svh-88px))] lg:grid-cols-12 lg:pb-16 lg:pt-6">
+          <div className="relative z-10 lg:col-span-7">
+            <p className="fade-up eyebrow text-body">{eyebrow}</p>
+            <h1 className="fade-up mt-5 text-h1" style={{ "--d": "90ms" } as CSSProperties}>
+              {title}
+            </h1>
+            {children ? (
+              <div className="fade-up mt-6 max-w-xl text-lead text-body md:mt-8" style={{ "--d": "200ms" } as CSSProperties}>
+                {children}
+              </div>
+            ) : null}
+          </div>
+          <div className="media-in relative flex justify-center lg:col-span-5" style={{ "--d": "250ms" } as CSSProperties}>
+            <IntroMark />
+            <Device className="device--intro">
+              <div className="shot" data-on="">
+                <Picture name={image} alt={alt} priority sizes="(min-width: 768px) 560px, 90vw" imgClassName="h-full w-full object-cover" focus={focus} />
+              </div>
+            </Device>
+          </div>
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="container-page pb-14 pt-14 md:pb-20 md:pt-24" data-no-animate>
       <div className="fade-up">
@@ -39,14 +78,14 @@ export function CtaBand({
   href: string;
 }) {
   return (
-    <section className="on-dark grain bg-night text-on-night">
+    <section className="bg-lime text-forest">
       <div className="container-page flex flex-col gap-10 py-[clamp(5rem,9vw,8rem)] md:flex-row md:items-end md:justify-between">
         <div>
-          {eyebrow ? <Eyebrow className="text-on-night-muted">{eyebrow}</Eyebrow> : null}
+          {eyebrow ? <Eyebrow className="text-body">{eyebrow}</Eyebrow> : null}
           <h2 className={`${eyebrow ? "mt-4" : ""} text-display`}>{title}</h2>
         </div>
         <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-          <ButtonLink href={href} variant="inverse" className="w-full sm:w-auto">
+          <ButtonLink href={href} className="w-full sm:w-auto">
             {action}
           </ButtonLink>
         </div>
@@ -80,14 +119,14 @@ export function NumberedList({
 }
 
 const tones: Record<Tone, string> = {
-  jute: "bg-[radial-gradient(80%_80%_at_50%_30%,#d8d3ca_0%,#c6c0b6_72%)] text-forest",
-  spice: "on-dark bg-[radial-gradient(80%_80%_at_50%_30%,#2e2925_0%,#161412_72%)] text-on-night",
-  grain: "bg-[radial-gradient(80%_80%_at_50%_30%,#ece8e1_0%,#dcd7ce_72%)] text-forest",
-  seed: "on-dark bg-[radial-gradient(80%_80%_at_50%_30%,#24525e_0%,#173c46_72%)] text-on-night",
-  sand: "bg-[radial-gradient(80%_80%_at_50%_30%,#f2f1ee_0%,#e3e1dd_72%)] text-forest",
-  cotton: "bg-[radial-gradient(80%_80%_at_50%_30%,#ffffff_0%,#efede9_72%)] text-forest",
-  lime: "bg-[radial-gradient(80%_80%_at_50%_30%,#ece6db_0%,#d9d2c5_72%)] text-forest",
-  forest: "on-dark bg-[radial-gradient(80%_80%_at_50%_30%,#2e2925_0%,#121010_72%)] text-on-night",
+  jute: "bg-[#c8a46a] text-forest [background-image:repeating-linear-gradient(0deg,rgba(23,62,50,0.16)_0_2px,transparent_2px_7px),repeating-linear-gradient(90deg,rgba(255,250,235,0.22)_0_3px,transparent_3px_8px)]",
+  spice: "bg-[#c8742c] text-ivory [background-image:radial-gradient(rgba(255,226,160,0.35)_1.2px,transparent_1.6px)] [background-size:12px_12px]",
+  grain: "bg-[#e4d39f] text-forest [background-image:repeating-linear-gradient(115deg,rgba(23,62,50,0.09)_0_1px,transparent_1px_11px)]",
+  seed: "bg-[#3d4a2c] text-ivory [background-image:radial-gradient(rgba(245,243,234,0.28)_1.4px,transparent_1.8px)] [background-size:10px_14px]",
+  sand: "bg-[#e7dcc5] text-forest [background-image:radial-gradient(rgba(23,62,50,0.12)_1.5px,transparent_2px)] [background-size:16px_16px]",
+  cotton: "bg-white text-forest [background-image:radial-gradient(rgba(23,62,50,0.08)_2px,transparent_2.5px)] [background-size:18px_18px]",
+  lime: "bg-lime text-forest [background-image:radial-gradient(rgba(23,62,50,0.10)_1.2px,transparent_1.6px)] [background-size:14px_14px]",
+  forest: "on-dark bg-forest text-ivory [background-image:radial-gradient(rgba(215,234,148,0.22)_1.2px,transparent_1.6px)] [background-size:14px_14px]",
 };
 
 /**
@@ -98,7 +137,7 @@ export function CategoryVisual({ tone, label, index, className = "aspect-[3/2]" 
   return (
     <div aria-hidden="true" className={`relative flex w-full flex-col justify-between p-6 transition-transform duration-700 ease-out-expo group-hover:scale-[1.03] ${className} ${tones[tone]}`}>
       {index ? <span className="eyebrow opacity-70">{index}</span> : <span />}
-      <span className="self-start text-[clamp(1.75rem,1.2rem+1.6vw,3rem)] font-medium leading-none tracking-[-0.045em]">{label}</span>
+      <span className="self-start text-[clamp(1.75rem,1.2rem+1.6vw,3rem)] font-medium leading-none tracking-[-0.02em]">{label}</span>
     </div>
   );
 }
@@ -108,6 +147,14 @@ export function ServiceGrid({ headingLevel: H = "h3" }: { headingLevel?: "h2" | 
     <ol className="grid border-t border-line sm:grid-cols-2 lg:grid-cols-4" data-stagger>
       {services.map((s) => (
         <li key={s.id} className="group relative flex flex-col border-b before:absolute before:inset-x-0 before:-top-px before:h-px before:origin-left before:scale-x-0 before:bg-forest before:transition-transform before:duration-700 before:ease-arc hover:before:scale-x-100 border-line py-8 sm:px-6 sm:max-lg:odd:pl-0 lg:border-b-0 lg:border-r lg:last:border-r-0 lg:first:pl-0">
+          <span className="mb-6 block overflow-hidden rounded-[6px] bg-stone" data-no-animate>
+            <Picture
+              name={s.image}
+              alt={s.alt}
+              sizes="(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 100vw"
+              imgClassName="h-52 w-full object-cover transition-transform duration-1000 ease-arc group-hover:scale-[1.04]"
+            />
+          </span>
           <span className="eyebrow text-muted" aria-hidden="true">
             {s.index}
           </span>

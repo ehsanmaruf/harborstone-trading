@@ -50,7 +50,7 @@ export function ProductActions({ id }: { id: CategoryId }) {
       <div className="grid grid-cols-[1fr_auto_auto] gap-2">
         <Link
           href={`/quote/?category=${category.id}`}
-          className={`${pill} bg-forest text-on-night shadow-[0_10px_24px_-14px_rgba(18,16,16,0.7)] hover:bg-night-2`}
+          className={`${pill} bg-forest text-on-night shadow-[0_10px_24px_-14px_rgba(15,44,35,0.7)] hover:bg-night-2`}
           aria-label={`Get a quote for ${category.title}`}
         >
           Quote
@@ -92,7 +92,7 @@ export function ProductActions({ id }: { id: CategoryId }) {
             const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
             if (e.target === e.currentTarget && outside) close();
           }}
-          className="product-dialog m-auto max-h-[min(92dvh,56rem)] w-[min(100%-1.5rem,46rem)] scroll-pt-32 overflow-y-auto overscroll-contain rounded-[10px] bg-paper p-0 text-forest shadow-[0_40px_120px_-30px_rgba(18,16,16,0.6)] backdrop:bg-forest/55 backdrop:backdrop-blur-sm max-sm:mb-0 max-sm:w-full max-sm:rounded-b-none"
+          className="product-dialog m-auto max-h-[min(92dvh,56rem)] w-[min(100%-1.5rem,46rem)] scroll-pt-32 overflow-y-auto overscroll-contain rounded-[10px] bg-paper p-0 text-forest shadow-[0_40px_120px_-30px_rgba(15,44,35,0.6)] backdrop:bg-forest/55 backdrop:backdrop-blur-sm max-sm:mb-0 max-sm:w-full max-sm:rounded-b-none"
         >
           <DialogHeader titleId={titleId} onClose={close} kicker={panel === "spec" ? "Spec sheet" : "Request for quotation"}>
             {category.title}
@@ -111,10 +111,10 @@ function DialogHeader({ titleId, kicker, onClose, children }: { titleId: string;
     <div className="on-dark sticky top-0 z-10 flex items-start justify-between gap-4 overflow-hidden bg-forest px-5 py-5 text-on-night sm:px-8 sm:py-6">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-16 -top-24 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(255,197,140,0.22),transparent_65%)]"
+        className="pointer-events-none absolute -right-16 -top-24 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(215,234,148,0.22),transparent_65%)]"
       />
       <div className="relative">
-        <p className="eyebrow text-on-night-muted">{kicker}</p>
+        <p className="eyebrow text-lime">{kicker}</p>
         <h2 id={titleId} className="mt-2 text-[1.75rem] font-medium leading-tight tracking-[-0.01em]">
           {children}
         </h2>

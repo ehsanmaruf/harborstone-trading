@@ -20,6 +20,8 @@ export default function ProductsPage() {
     <>
       <PageIntro
         eyebrow="Our products"
+        image="food-powders"
+        alt="Steel spice tin holding turmeric, chilli, coriander and other ground spices"
         title={
           <>
             From the shelf <br className="hidden sm:block" />

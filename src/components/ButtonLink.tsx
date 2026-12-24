@@ -34,7 +34,7 @@ const variants = {
   },
   /** Light pill on dark grounds */
   inverse: {
-    base: "bg-on-night text-forest hover:text-on-night hover:border-on-night/45 [--arc-fill:var(--color-forest)]",
+    base: "bg-lime text-forest hover:text-on-night hover:border-on-night/45 [--arc-fill:var(--color-forest)]",
   },
   /** Outlined pill on dark grounds */
   ghost: {
@@ -46,12 +46,12 @@ export type ButtonVariant = keyof typeof variants;
 export type ButtonSize = "md" | "sm";
 
 const sizes = {
-  md: "min-h-14 gap-4 px-8 text-[1.0625rem]",
-  sm: "min-h-11 gap-3 px-6 text-[0.9375rem]",
+  md: "min-h-14 gap-4 px-8 text-[0.9375rem]",
+  sm: "min-h-11 gap-3 px-6 text-sm",
 } as const;
 
 export const buttonClass = (variant: ButtonVariant = "primary", extra = "", size: ButtonSize = "md") =>
-  `btn-arc group inline-flex items-center justify-center whitespace-nowrap rounded-full font-medium leading-none tracking-[-0.005em] active:scale-[0.98] disabled:cursor-progress disabled:opacity-70 ${sizes[size]} ${variants[variant].base} ${extra}`;
+  `btn-arc group inline-flex items-center justify-center whitespace-nowrap rounded-full font-bold leading-none tracking-[-0.005em] active:scale-[0.98] disabled:cursor-progress disabled:opacity-70 ${sizes[size]} ${variants[variant].base} ${extra}`;
 
 /** The icon at the end of a button: an arrow by default, nudging right on hover. */
 export function ButtonChip({ children }: { variant?: ButtonVariant; size?: ButtonSize; children?: ReactNode }) {
@@ -95,7 +95,7 @@ export function TextLink({ children, className = "", ...rest }: Omit<ComponentPr
   return (
     <Link
       {...rest}
-      className={`group u-line inline-flex items-center gap-1.5 text-[0.9375rem] font-medium ${className}`}
+      className={`group u-line inline-flex items-center gap-1.5 text-sm font-bold ${className}`}
     >
       {children}
       <ArrowIcon className="h-3.5 w-3.5 transition-transform duration-400 ease-arc group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

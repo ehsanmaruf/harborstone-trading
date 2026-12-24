@@ -74,7 +74,7 @@ export function MobileMenu() {
       >
         <div className="flex h-full flex-col overflow-y-auto px-6 pb-8 pt-4 md:px-8">
           <div className="flex items-center justify-between">
-            <h2 id={titleId} className="eyebrow text-on-night-muted">
+            <h2 id={titleId} className="eyebrow text-lime">
               Menu
             </h2>
             <button type="button" onClick={close} className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-btn" autoFocus>
@@ -94,7 +94,7 @@ export function MobileMenu() {
                       href={item.href}
                       onClick={close}
                       aria-current={active ? "page" : undefined}
-                      className="group flex items-center gap-3 py-1 text-[clamp(1.75rem,2.286vw+1.19rem,3.25rem)] font-medium leading-[1.2] tracking-[-0.04em]"
+                      className="group flex items-center gap-3 py-1 text-[clamp(1.75rem,2.286vw+1.19rem,3.25rem)] font-medium leading-[1.2] tracking-[-0.02em]"
                     >
                       <span className={active ? "underline decoration-1 underline-offset-8" : ""}>{item.label}</span>
                       <ArrowIcon className="h-5 w-5 text-on-night-muted opacity-0 transition-opacity group-hover:opacity-100" />

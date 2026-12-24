@@ -11,6 +11,8 @@ type PictureProps = {
   priority?: boolean;
   className?: string;
   imgClassName?: string;
+  /** object-position: which part of a cropped photo to keep */
+  focus?: string;
 };
 
 /**
@@ -18,7 +20,7 @@ type PictureProps = {
  * (see scripts/optimize-images.mjs). Width/height prevent layout shift and a
  * tiny blurred preview is painted until the real image arrives.
  */
-export function Picture({ name, alt, sizes, priority = false, className, imgClassName }: PictureProps) {
+export function Picture({ name, alt, sizes, priority = false, className, imgClassName, focus }: PictureProps) {
   const img = images[name];
   return (
     <picture className={className}>
@@ -33,7 +35,7 @@ export function Picture({ name, alt, sizes, priority = false, className, imgClas
         fetchPriority={priority ? "high" : "auto"}
         decoding={priority ? "sync" : "async"}
         className={imgClassName}
-        style={{ backgroundImage: `url(${img.blurDataURL})`, backgroundSize: "cover" }}
+        style={{ backgroundImage: `url(${img.blurDataURL})`, backgroundSize: "cover", objectPosition: focus }}
       />
     </picture>
   );

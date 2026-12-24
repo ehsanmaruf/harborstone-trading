@@ -29,6 +29,9 @@ export default function RetailersPage() {
     <>
       <PageIntro
         eyebrow="For retailers"
+        image="service-retail"
+        alt="Shop shelves stocked with jars of spices, pulses and dried goods"
+        focus="30% 50%"
         title={
           <>
             Stock our products <br className="hidden md:block" />
@@ -42,7 +45,7 @@ export default function RetailersPage() {
         </ButtonLink>
       </PageIntro>
 
-      <section className="container-page pb-16 md:pb-20" aria-labelledby="benefits-title">
+      <section className="container-page pb-16 pt-14 md:pb-20 md:pt-20" aria-labelledby="benefits-title">
         <h2 id="benefits-title" className="sr-only">
           Why stock Harbourstone
         </h2>

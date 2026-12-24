@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ButtonLink";
+import { Picture } from "@/components/Picture";
 import { AudienceCards, Eyebrow, PageIntro } from "@/components/Sections";
 import { services } from "@/lib/business";
 
@@ -16,6 +17,8 @@ export default function ServicesPage() {
     <>
       <PageIntro
         eyebrow="What we do"
+        image="other-agriculture"
+        alt="Open sacks of lentils, pulses and grains at a market stall"
         title={
           <>
             Retail. Market-ready. <br className="hidden md:block" />
@@ -28,7 +31,7 @@ export default function ServicesPage() {
 
       {services.map((s, i) => (
         <section key={s.id} id={s.id} className="container-page" aria-labelledby={`${s.id}-title`}>
-          <div className={`grid gap-8 border-t border-line py-14 md:grid-cols-12 md:gap-6 md:py-16 ${i === services.length - 1 ? "border-b" : ""}`}>
+          <div className={`grid gap-8 ${i ? "border-t border-line" : ""} py-14 md:grid-cols-12 md:gap-6 md:py-16 ${i === services.length - 1 ? "border-b" : ""}`}>
             <div className="md:col-span-5">
               <Eyebrow>{s.index}</Eyebrow>
               <h2 id={`${s.id}-title`} className="mt-5 text-h2 font-medium tracking-[-0.015em]">
@@ -37,6 +40,13 @@ export default function ServicesPage() {
               <p className="mt-3 text-lead text-muted">{s.short}</p>
             </div>
             <div className="md:col-span-6 md:col-start-7">
+              <Picture
+                name={s.image}
+                alt={s.alt}
+                sizes="(min-width: 1440px) 700px, (min-width: 768px) 48vw, 100vw"
+                className="mb-8 block"
+                imgClassName="aspect-[16/10.5] h-auto w-full rounded-[6px] object-cover"
+              />
               <p className="text-[1.0625rem] leading-relaxed">{s.body}</p>
               <ul className="mt-6 border-t border-line" data-stagger>
                 {s.points.map((p) => (

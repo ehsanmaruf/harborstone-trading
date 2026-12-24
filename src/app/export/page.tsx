@@ -25,15 +25,16 @@ const steps = [
 export default function ExportPage() {
   return (
     <>
-      <section className="container-page grid items-center gap-6 pb-12 pt-10 md:grid-cols-12 md:pb-16 md:pt-14" data-no-animate>
+      <section className="intro-sand" data-hero="sand" data-no-animate>
+        <div className="container-page grid items-center gap-6 pb-12 pt-10 md:grid-cols-12 md:pb-16 md:pt-14">
         <div className="md:col-span-6">
           <div className="fade-up">
-            <Eyebrow>Export / For importers</Eyebrow>
+            <Eyebrow className="text-body">Export / For importers</Eyebrow>
           </div>
           <h1 className="fade-up mt-6 text-h1 font-medium tracking-[-0.02em] md:mt-8" style={{ "--d": "90ms" } as CSSProperties}>
             Jute and food powders, shipped from Bangladesh.
           </h1>
-          <div className="fade-up mt-6 max-w-xl text-lead text-muted md:mt-10" style={{ "--d": "200ms" } as CSSProperties}>
+          <div className="fade-up mt-6 max-w-xl text-lead text-body md:mt-10" style={{ "--d": "200ms" } as CSSProperties}>
             <p>We supply importers, distributors and private-label brands. Tell us the product, quantity and destination port, and we’ll send a quotation.</p>
             <ButtonLink href="#rfq" className="mt-8 w-full sm:w-auto">
               Request a quotation
@@ -42,13 +43,14 @@ export default function ExportPage() {
         </div>
         <div className="media-in md:col-span-6" style={{ "--d": "250ms" } as CSSProperties}>
           <TradeGlobe glow={0.5} />
-          <p className="mt-3 text-center text-xs text-muted">Drag to turn the globe. Routes show major import markets.</p>
+          <p className="mt-3 text-center text-xs text-body">Drag to turn the globe. Routes show major import markets.</p>
+        </div>
         </div>
       </section>
 
       {exportRange.map((r, i) => (
         <section key={r.id} id={r.id} className="container-page pb-16 md:pb-20" aria-labelledby={`${r.id}-title`}>
-          <div className="border-t border-line pt-14 md:pt-16">
+          <div className={`pt-14 md:pt-16 ${i ? "border-t border-line" : ""}`}>
             <Eyebrow>
               {r.index} / {r.kicker}
             </Eyebrow>

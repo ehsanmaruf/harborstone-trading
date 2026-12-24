@@ -17,6 +17,9 @@ export default function AboutPage() {
     <>
       <PageIntro
         eyebrow="About Harbourstone"
+        image="hero-container"
+        alt="Harbourstone-branded shipping container filled with fresh vegetables"
+        focus="88% 50%"
         title={
           <>
             Good food, sourced <br className="hidden sm:block" />
@@ -32,10 +35,10 @@ export default function AboutPage() {
       </PageIntro>
 
       {/* Mission and vision */}
-      <section className="container-page" aria-label="Mission and vision">
+      <section className="container-page pt-14 md:pt-20" aria-label="Mission and vision">
         <div className="grid gap-6 md:grid-cols-2">
           <article className="on-dark flex flex-col justify-between gap-12 rounded-[6px] bg-forest p-8 text-on-night md:p-12" data-animate="up">
-            <Eyebrow className="text-on-night-muted">Our mission</Eyebrow>
+            <Eyebrow className="text-lime">Our mission</Eyebrow>
             <h2 className="text-[clamp(1.5rem,1.15rem+1.4vw,2.25rem)] font-medium leading-[1.25] tracking-[-0.01em]">{mission}</h2>
           </article>
           <article className="flex flex-col justify-between gap-12 rounded-[6px] bg-stone p-8 md:p-12" data-animate="up">
@@ -79,7 +82,7 @@ export default function AboutPage() {
           </div>
           <div className="on-dark flex flex-col justify-between gap-12 rounded-[6px] bg-forest p-8 text-on-night md:col-span-5 md:p-10">
             <div>
-              <Eyebrow className="text-on-night-muted">How we work</Eyebrow>
+              <Eyebrow className="text-lime">How we work</Eyebrow>
               <h2 id="approach-title" className="mt-8 text-[1.75rem] leading-[1.6] md:text-[2rem]">
                 Clear briefs.
                 <br />

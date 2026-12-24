@@ -1,15 +1,12 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { ButtonLink } from "@/components/ButtonLink";
+import { Device } from "@/components/Device";
+import { Picture } from "@/components/Picture";
 import { workflows, type Workflow } from "@/lib/workflows";
 
-/**
- * Two journeys (local retail first, then export) as tabs. Each one is a vertical
- * timeline whose line fills as you scroll and whose steps light up as they
- * pass the middle of the screen. The timeline runs its own highlight and opts
- * out of the site-wide reveals, so its cards are never left hidden.
- */
+/** Two journeys (local retail first, then export) as tabs, each read step by step beside a pinned display. */
 export function HowItWorks() {
   const [active, setActive] = useState<Workflow["id"]>("retail");
   const base = useId();
@@ -65,7 +62,7 @@ export function HowItWorks() {
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(w.id)}
               onKeyDown={(e) => onKey(e, i)}
-              className={`flex-1 whitespace-nowrap rounded-full px-4 py-3 text-[0.9375rem] font-medium transition-[background-color,color] duration-300 sm:flex-none sm:px-6 ${
+              className={`flex-1 whitespace-nowrap rounded-full px-3 py-3 text-[0.8125rem] font-medium transition-[background-color,color] duration-300 sm:flex-none sm:px-6 sm:text-[0.9375rem] ${
                 selected ? "bg-forest text-paper" : "text-forest hover:bg-stone"
               }`}
             >
@@ -80,7 +77,7 @@ export function HowItWorks() {
 
       <div id={`${base}-panel`} role="tabpanel" aria-labelledby={`${base}-tab-${active}`} className="mt-8 md:mt-10">
         <p className="max-w-2xl text-lead text-body">{current.intro}</p>
-        <Timeline key={current.id} workflow={current} />
+        <Steps key={current.id} workflow={current} />
         <div className="mt-12 flex flex-col gap-4 sm:flex-row md:mt-16 md:justify-center">
           <ButtonLink href={current.cta.href}>{current.cta.label}</ButtonLink>
           <ButtonLink href="/quote/" variant="secondary">
@@ -92,33 +89,32 @@ export function HowItWorks() {
   );
 }
 
-function Timeline({ workflow }: { workflow: Workflow }) {
-  const listRef = useRef<HTMLDivElement>(null);
+/**
+ * Steps beside a pinned phone whose photo and caption follow the step being
+ * read. On small screens the phone is pinned above the steps instead.
+ */
+function Steps({ workflow }: { workflow: Workflow }) {
+  const listRef = useRef<HTMLOListElement>(null);
+  const [active, setActive] = useState(0);
 
-  // Fill the line, slide cards in as they enter, and light up steps as they cross 60% of the viewport.
   useEffect(() => {
     const list = listRef.current;
     if (!list) return;
+    const items = Array.from(list.children);
     let ticking = false;
     const update = () => {
       ticking = false;
-      const mark = window.innerHeight * 0.6;
-      const rect = list.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (mark - rect.top) / rect.height));
-      list.style.setProperty("--hiw-p", p.toFixed(4));
-      // Cards slide in a little earlier (near the bottom of the screen) than the step lights up.
-      const enter = window.innerHeight * 0.88;
-      for (const node of list.querySelectorAll<HTMLElement>("[data-hiw-step]")) {
-        const top = node.getBoundingClientRect().top;
-        node.toggleAttribute("data-on", top < mark);
-        node.toggleAttribute("data-in", top < enter);
-      }
+      const mark = window.innerHeight * (window.innerWidth < 1024 ? 0.74 : 0.55);
+      let at = 0;
+      items.forEach((el, i) => {
+        if (el.getBoundingClientRect().top < mark) at = i;
+      });
+      setActive(at);
     };
     const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
     };
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -129,42 +125,51 @@ function Timeline({ workflow }: { workflow: Workflow }) {
     };
   }, []);
 
+  const step = workflow.steps[active]!;
+  const photos = [...new Set(workflow.steps.map((s) => s.image))];
+
   return (
-    <div ref={listRef} className="hiw mt-10 md:mt-14" data-no-animate>
-      <span className="hiw-line" aria-hidden="true">
-        <span className="hiw-line-fill" />
-      </span>
-      <ol className="hiw-list">
-      {workflow.steps.map((step, i) => (
-        <li key={step.title} className={`hiw-step ${i % 2 ? "hiw-step--right" : "hiw-step--left"}`} data-hiw-step>
-          <span className="hiw-node" aria-hidden="true">
-            {String(i + 1).padStart(2, "0")}
-          </span>
-          <div className="hiw-card">
-            {step.phase ? <p className="hiw-phase">{step.phase}</p> : null}
-            <h3 className="text-[1.375rem] leading-snug tracking-[-0.03em] md:text-[1.625rem]">
+    <div className="mt-4 flex flex-col lg:mt-14 lg:grid lg:grid-cols-12 lg:gap-x-6" data-no-animate>
+      <ol ref={listRef} className="lg:col-span-7">
+        {workflow.steps.map((s, i) => (
+          <li key={s.title} className="how-step" data-on={i === active || undefined}>
+            <p className="flex gap-3 text-[0.9375rem] text-muted">
+              <span className="tabular-nums" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              {s.phase}
+            </p>
+            <h3 className="mt-3 text-[clamp(1.875rem,1.2rem+2.4vw,3.5rem)] leading-none tracking-[-0.02em]">
               <span className="sr-only">Step {i + 1}: </span>
-              {step.title}
+              {s.title}
             </h3>
-            <p className="mt-2 text-[0.9375rem] leading-relaxed text-body">{step.body}</p>
-            {step.chips ? (
-              <ul className="mt-4 flex flex-wrap gap-1.5">
-                {step.chips.map((c) => (
-                  <li key={c} className="rounded-full border border-line px-2.5 py-1 text-[0.8125rem]">
+            <p className="mt-4 max-w-[46ch] text-lead text-body">{s.body}</p>
+            {s.chips ? (
+              <ul className="mt-5 flex flex-wrap gap-1.5">
+                {s.chips.map((c) => (
+                  <li key={c} className="rounded-full border border-stone-line px-3 py-1 text-[0.8125rem]">
                     {c}
                   </li>
                 ))}
               </ul>
             ) : null}
-          </div>
-          {i < workflow.steps.length - 1 ? (
-            <svg className="hiw-arrow" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
-              <path d="m2.5 4.5 3.5 3.5 3.5-3.5" />
-            </svg>
-          ) : null}
-        </li>
-      ))}
+          </li>
+        ))}
       </ol>
+      <div className="how-side order-first lg:order-none lg:col-span-4 lg:col-start-9" aria-hidden="true">
+        <div className="how-pin" style={{ "--tilt": `${active % 2 ? 4 : -4}deg` } as CSSProperties}>
+          <Device
+            counter={`${active + 1} / ${workflow.steps.length}`}
+            panel={<p className="text-[0.8125rem] font-medium leading-tight tracking-[-0.02em] lg:text-[1.0625rem]">{step.title}</p>}
+          >
+            {photos.map((name) => (
+              <div key={name} className="shot" data-on={step.image === name || undefined}>
+                <Picture name={name} alt="" sizes="560px" imgClassName="h-full w-full object-cover" focus={name === "hero-container" ? "88% 50%" : undefined} />
+              </div>
+            ))}
+          </Device>
+        </div>
+      </div>
     </div>
   );
 }

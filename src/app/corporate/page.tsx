@@ -29,6 +29,8 @@ export default function CorporatePage() {
     <>
       <PageIntro
         eyebrow="Corporate orders"
+        image="service-packaging"
+        alt="Cardboard cartons packed with fresh produce, ready for dispatch"
         title={
           <>
             Bulk and branded orders <br className="hidden md:block" />
@@ -42,7 +44,7 @@ export default function CorporatePage() {
         </ButtonLink>
       </PageIntro>
 
-      <section className="container-page pb-16 md:pb-20" aria-labelledby="offers-title">
+      <section className="container-page pb-16 pt-14 md:pb-20 md:pt-20" aria-labelledby="offers-title">
         <h2 id="offers-title" className="sr-only">
           What we supply to companies
         </h2>

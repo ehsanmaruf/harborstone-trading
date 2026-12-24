@@ -1,3 +1,5 @@
+import type { ImageName } from "@/components/Picture";
+
 /** Purpose statements, shown on the home and About pages. */
 export const mission =
   "To nourish homes, businesses and markets with quality agricultural products: sourced responsibly, made market-ready with care, and delivered as promised.";
@@ -44,6 +46,8 @@ export const values = [
 export const services = [
   {
     id: "retail",
+    image: "service-retail",
+    alt: "Shop shelves stocked with jars of spices, pulses and dried goods",
     index: "01",
     title: "Retail",
     short: "Everyday food products, packed for homes.",
@@ -54,6 +58,8 @@ export const services = [
   },
   {
     id: "market-ready",
+    image: "service-packaging",
+    alt: "Cardboard cartons packed with fresh produce, ready for dispatch",
     index: "02",
     title: "Market-ready",
     short: "From raw product to shelf-ready.",
@@ -64,6 +70,8 @@ export const services = [
   },
   {
     id: "supply",
+    image: "other-agriculture",
+    alt: "Open sacks of lentils, pulses and grains at a market stall",
     index: "03",
     title: "Supply",
     short: "Reliable supply, from cartons to commodities.",
@@ -74,6 +82,8 @@ export const services = [
   },
   {
     id: "export",
+    image: "hero-container",
+    alt: "A Harbourstone shipping container lifted by crane, filled with fresh vegetables",
     index: "04",
     title: "Export",
     short: "Jute products and food powders for importers.",
@@ -173,13 +183,43 @@ export const exportRange = [
 ] as const;
 
 /**
- * Hero flip cards: the five things we do, front (photo) and back (detail).
- * `video` is optional: drop a short, muted .mp4 in public/video/ and set it
- * here to play it on the front instead of the photo.
+ * The home stage (ServiceStage): five things we do. `name` is the large word
+ * behind the display, `images` its photos (one or two), and bg/fg/accent its
+ * colours; `tone` tells the header whether that ground is dark or light.
  */
-export const heroServices = [
+type StageService = {
+  id: string;
+  name: string;
+  title: string;
+  tag: string;
+  body: string;
+  href: string;
+  action: string;
+  images: readonly [Shot, ...Shot[]];
+  tone: "dark" | "light";
+  bg: string;
+  fg: string;
+  accent: string;
+  /** Used by HeroCards. */
+  image: ImageName;
+  alt: string;
+  video: string | null;
+};
+/** `focus` is an object-position: which part to keep when the photo is cropped. */
+type Shot = { name: ImageName; alt: string; focus?: string };
+
+export const heroServices: readonly StageService[] = [
   {
     id: "retail",
+    name: "Retail",
+    images: [
+      { name: "service-retail", alt: "Shop shelves stocked with jars of spices, pulses and dried goods" },
+      { name: "basmati-rice", alt: "Close-up of long, slender grains of uncooked basmati rice" },
+    ],
+    tone: "light",
+    bg: "#d7ea94",
+    fg: "#173e32",
+    accent: "#173e32",
     title: "Retail",
     tag: "Everyday staples",
     body: "Our own range of rice, pulses, sugar and spices, packed for homes and sold through partner shops.",
@@ -187,10 +227,19 @@ export const heroServices = [
     action: "Stock our range",
     image: "service-retail",
     alt: "Shop shelves stocked with jars of spices, pulses and dried goods",
-    video: null as string | null,
+    video: null,
   },
   {
     id: "packaging",
+    name: "Packaging",
+    images: [
+      { name: "service-packaging", alt: "Cardboard cartons packed with fresh produce, ready for dispatch", focus: "50% 58%" },
+      { name: "food-powders", alt: "Steel spice tin holding turmeric, chilli, coriander and other ground spices" },
+    ],
+    tone: "dark",
+    bg: "#173e32",
+    fg: "#f5f3ea",
+    accent: "#d7ea94",
     title: "Custom branding & packaging",
     tag: "Your brand, our care",
     body: "Sorting, grading, packing and labelling, including private label and custom-branded packs for your business.",
@@ -198,10 +247,19 @@ export const heroServices = [
     action: "Ask about packaging",
     image: "service-packaging",
     alt: "Cardboard cartons packed with fresh produce, ready for dispatch",
-    video: null as string | null,
+    video: null,
   },
   {
     id: "sourcing",
+    name: "Sourcing",
+    images: [
+      { name: "other-agriculture", alt: "Open sacks of lentils, pulses and grains at a market stall" },
+      { name: "service-sourcing", alt: "Warehouse aisles of stocked shelves with supply-chain icons" },
+    ],
+    tone: "light",
+    bg: "#f5f3ea",
+    fg: "#173e32",
+    accent: "#173e32",
     title: "Product sourcing & supply",
     tag: "From the field",
     body: "Planned supply for shops, wholesalers and companies, and agri-commodities in bulk for mills and processors.",
@@ -209,10 +267,19 @@ export const heroServices = [
     action: "Get a corporate quote",
     image: "service-sourcing",
     alt: "Warehouse aisles of stocked shelves with supply-chain icons",
-    video: null as string | null,
+    video: null,
   },
   {
     id: "export",
+    name: "Export",
+    images: [
+      { name: "hero-container", alt: "A Harbourstone shipping container lifted by crane, filled with fresh vegetables" },
+      { name: "jute-products", alt: "Bundles of jute sticks stacked to dry along a village path in Bangladesh" },
+    ],
+    tone: "dark",
+    bg: "#0f2c23",
+    fg: "#f5f3ea",
+    accent: "#d7ea94",
     title: "International export",
     tag: "Bangladesh to the world",
     body: "Jute products and food powders from Bangladesh, packed to your specification and shipped on agreed terms.",
@@ -220,10 +287,18 @@ export const heroServices = [
     action: "Request an export quote",
     image: "hero-container",
     alt: "A Harbourstone-branded shipping container suspended from cables, its open doors spilling fresh vegetables",
-    video: null as string | null,
+    video: null,
   },
   {
     id: "documents",
+    name: "Documents",
+    images: [
+      { name: "service-documents", alt: "A hand signing trade documents with a pen" },
+    ],
+    tone: "light",
+    bg: "#d7ea94",
+    fg: "#173e32",
+    accent: "#173e32",
     title: "Documentation support",
     tag: "Paperwork, handled",
     body: "Invoices, packing lists and the certificates each order needs, such as certificate of origin or phytosanitary, prepared with you.",
@@ -231,6 +306,6 @@ export const heroServices = [
     action: "See how export works",
     image: "service-documents",
     alt: "A hand signing trade documents with a pen",
-    video: null as string | null,
+    video: null,
   },
-] as const;
+];

@@ -16,7 +16,7 @@ function FilterView({ active, onSelect }: { active: Filter; onSelect?: (f: Filte
   const visible = active === "all" ? categories : categories.filter((c) => (c.groups as readonly GroupId[]).includes(active));
   const current = filters.find((f) => f.id === active)!;
   return (
-    <section className="container-page pb-16 md:pb-20" aria-labelledby="filter-title">
+    <section className="container-page pb-16 pt-14 md:pb-20 md:pt-20" aria-labelledby="filter-title">
       <h2 id="filter-title" className="sr-only">
         Product categories
       </h2>
