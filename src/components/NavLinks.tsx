@@ -12,7 +12,7 @@ export function isActive(pathname: string, href: string) {
 export function NavLinks() {
   const pathname = usePathname();
   return (
-    <ul className="flex items-center gap-7 xl:gap-10">
+    <ul className="flex items-center gap-6 xl:gap-8">
       {nav.map((item) => {
         const active = isActive(pathname, item.href);
         return (
@@ -20,7 +20,7 @@ export function NavLinks() {
             <Link
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={`bg-[linear-gradient(currentColor,currentColor)] bg-no-repeat bg-[position:0_100%] pb-1 text-sm transition-[background-size] duration-500 ease-out-expo hover:bg-[length:100%_1px] ${active ? "bg-[length:100%_1px] font-bold" : "bg-[length:0%_1px]"}`}
+              className={`inline-flex min-h-11 items-center text-[0.9375rem] transition-opacity duration-200 hover:opacity-55 ${active ? "underline decoration-1 underline-offset-[5px]" : ""}`}
             >
               {item.label}
             </Link>

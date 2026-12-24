@@ -121,7 +121,7 @@ function Required() {
 
 function ErrorText({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <p id={id} className="mt-1.5 text-[0.8125rem] font-bold text-error">
+    <p id={id} className="mt-1.5 text-[0.8125rem] font-medium text-error">
       <span className="sr-only">Error: </span>
       {children}
     </p>
@@ -141,7 +141,7 @@ function FieldControl({ form, f, error, initial }: { form: FormDef; f: FieldDef;
     let i = 0;
     return (
       <fieldset className={wide} aria-describedby={describedBy}>
-        <legend className="block text-[0.8125rem] font-bold">
+        <legend className="block text-[0.8125rem] font-medium">
           {f.label}
           {f.required ? <Required /> : null}
         </legend>
@@ -164,7 +164,7 @@ function FieldControl({ form, f, error, initial }: { form: FormDef; f: FieldDef;
                       <label
                         key={o.value}
                         htmlFor={optId}
-                        className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-btn border bg-white px-4 py-2.5 text-[0.9375rem] transition-colors hover:border-forest has-[:checked]:border-forest has-[:checked]:bg-lime/40 ${
+                        className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-btn border bg-white px-4 py-2.5 text-[0.9375rem] transition-colors hover:border-forest has-[:checked]:border-forest has-[:checked]:bg-stone ${
                           error ? "border-error" : "border-line"
                         }`}
                       >
@@ -235,7 +235,7 @@ function FieldControl({ form, f, error, initial }: { form: FormDef; f: FieldDef;
 
   return (
     <div className={wide}>
-      <label htmlFor={id} className="block text-[0.8125rem] font-bold">
+      <label htmlFor={id} className="block text-[0.8125rem] font-medium">
         {f.label}
         {f.required ? <Required /> : null}
       </label>
@@ -351,11 +351,11 @@ function EnquiryFormInner({ form, initial }: { form: FormDef; initial: Record<st
 
   if (status === "success") {
     return (
-      <div ref={successRef} tabIndex={-1} role="status" className="rounded-3xl border border-line bg-white p-8 focus:outline-none md:p-10">
+      <div ref={successRef} tabIndex={-1} role="status" className="rounded-[6px] border border-line bg-white p-8 focus:outline-none md:p-10">
         <p className="eyebrow text-muted">Request received</p>
         <p className="mt-4 text-[1.75rem] leading-tight">{form.successTitle}</p>
         <p className="mt-3 text-muted">{form.successBody}</p>
-        <button type="button" onClick={() => setStatus("idle")} className="mt-8 text-sm font-bold underline underline-offset-4">
+        <button type="button" onClick={() => setStatus("idle")} className="mt-8 text-sm font-medium underline underline-offset-4">
           Send another request
         </button>
       </div>
@@ -370,11 +370,11 @@ function EnquiryFormInner({ form, initial }: { form: FormDef; initial: Record<st
   return (
     <form noValidate onSubmit={onSubmit} onBlur={onBlur} aria-describedby={errorList.length || submitError ? summaryId : undefined}>
       {status === "whatsapp" ? (
-        <div ref={waRef} tabIndex={-1} role="status" className="mb-8 rounded-2xl border-2 border-forest bg-lime/50 p-5 focus:outline-none">
-          <p className="font-bold">Your message is ready in WhatsApp.</p>
+        <div ref={waRef} tabIndex={-1} role="status" className="mb-8 rounded-[6px] border border-forest bg-stone p-5 focus:outline-none">
+          <p className="font-medium">Your message is ready in WhatsApp.</p>
           <p className="mt-2 text-sm">
             Press <strong>send</strong> in WhatsApp to finish. If WhatsApp didn’t open,{" "}
-            <a href={waHref} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-2">
+            <a href={waHref} target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-2">
               open it here
             </a>
             .
@@ -388,9 +388,9 @@ function EnquiryFormInner({ form, initial }: { form: FormDef; initial: Record<st
           id={summaryId}
           tabIndex={-1}
           role="alert"
-          className="mb-8 rounded-2xl border-2 border-error bg-error-bg p-5 focus:outline-none focus-visible:outline-2 focus-visible:outline-forest"
+          className="mb-8 rounded-[6px] border-2 border-error bg-error-bg p-5 focus:outline-none focus-visible:outline-2 focus-visible:outline-forest"
         >
-          <h2 className="font-bold text-error">
+          <h2 className="font-medium text-error">
             {errorList.length > 0
               ? `There ${errorList.length === 1 ? "is a problem" : `are ${errorList.length} problems`} with the form`
               : "Your request was not sent"}
@@ -437,7 +437,7 @@ function EnquiryFormInner({ form, initial }: { form: FormDef; initial: Record<st
 
         <div className="sm:col-span-2">
           {errors.consent ? (
-            <p id={`${consentId}-error`} className="mb-2 text-[0.8125rem] font-bold text-error">
+            <p id={`${consentId}-error`} className="mb-2 text-[0.8125rem] font-medium text-error">
               <span className="sr-only">Error: </span>
               {errors.consent}
             </p>

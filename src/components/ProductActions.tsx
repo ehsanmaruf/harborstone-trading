@@ -10,7 +10,7 @@ import { site } from "@/lib/site";
 type Panel = "spec" | "rfq" | null;
 
 const pill =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-full px-4 text-sm font-bold transition-[background-color,box-shadow,transform,color] duration-300 ease-out active:scale-[0.97]";
+  "inline-flex h-11 items-center justify-center gap-2 rounded-full px-4 text-sm font-medium transition-[background-color,box-shadow,transform,color] duration-300 ease-out active:scale-[0.97]";
 
 function DocIcon() {
   return (
@@ -50,7 +50,7 @@ export function ProductActions({ id }: { id: CategoryId }) {
       <div className="grid grid-cols-[1fr_auto_auto] gap-2">
         <Link
           href={`/quote/?category=${category.id}`}
-          className={`${pill} bg-forest text-ivory shadow-[0_10px_24px_-14px_rgba(23,62,50,0.7)] hover:bg-[#0f2c23]`}
+          className={`${pill} bg-forest text-on-night shadow-[0_10px_24px_-14px_rgba(18,16,16,0.7)] hover:bg-night-2`}
           aria-label={`Get a quote for ${category.title}`}
         >
           Quote
@@ -69,7 +69,7 @@ export function ProductActions({ id }: { id: CategoryId }) {
           type="button"
           onClick={open("rfq")}
           aria-haspopup="dialog"
-          className={`${pill} bg-lime text-forest hover:bg-[#e3f1a9]`}
+          className={`${pill} border border-forest/25 text-forest hover:border-forest`}
           aria-label={`Request for quotation (RFQ): ${category.title}`}
         >
           RFQ
@@ -92,7 +92,7 @@ export function ProductActions({ id }: { id: CategoryId }) {
             const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
             if (e.target === e.currentTarget && outside) close();
           }}
-          className="product-dialog m-auto max-h-[min(92dvh,56rem)] w-[min(100%-1.5rem,46rem)] scroll-pt-32 overflow-y-auto overscroll-contain rounded-[1.75rem] bg-ivory p-0 text-forest shadow-[0_40px_120px_-30px_rgba(13,42,33,0.6)] backdrop:bg-forest/55 backdrop:backdrop-blur-sm max-sm:mb-0 max-sm:w-full max-sm:rounded-b-none"
+          className="product-dialog m-auto max-h-[min(92dvh,56rem)] w-[min(100%-1.5rem,46rem)] scroll-pt-32 overflow-y-auto overscroll-contain rounded-[10px] bg-paper p-0 text-forest shadow-[0_40px_120px_-30px_rgba(18,16,16,0.6)] backdrop:bg-forest/55 backdrop:backdrop-blur-sm max-sm:mb-0 max-sm:w-full max-sm:rounded-b-none"
         >
           <DialogHeader titleId={titleId} onClose={close} kicker={panel === "spec" ? "Spec sheet" : "Request for quotation"}>
             {category.title}
@@ -108,13 +108,13 @@ export function ProductActions({ id }: { id: CategoryId }) {
 
 function DialogHeader({ titleId, kicker, onClose, children }: { titleId: string; kicker: string; onClose: () => void; children: ReactNode }) {
   return (
-    <div className="on-dark sticky top-0 z-10 flex items-start justify-between gap-4 overflow-hidden bg-forest px-5 py-5 text-ivory sm:px-8 sm:py-6">
+    <div className="on-dark sticky top-0 z-10 flex items-start justify-between gap-4 overflow-hidden bg-forest px-5 py-5 text-on-night sm:px-8 sm:py-6">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-16 -top-24 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(215,234,148,0.22),transparent_65%)]"
+        className="pointer-events-none absolute -right-16 -top-24 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(255,197,140,0.22),transparent_65%)]"
       />
       <div className="relative">
-        <p className="eyebrow text-lime">{kicker}</p>
+        <p className="eyebrow text-on-night-muted">{kicker}</p>
         <h2 id={titleId} className="mt-2 text-[1.75rem] font-medium leading-tight tracking-[-0.01em]">
           {children}
         </h2>
@@ -123,7 +123,7 @@ function DialogHeader({ titleId, kicker, onClose, children }: { titleId: string;
         type="button"
         onClick={onClose}
         autoFocus
-        className="relative -mr-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ivory/10 transition-colors hover:bg-ivory/20"
+        className="relative -mr-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-on-night/10 transition-colors hover:bg-on-night/20"
       >
         <span className="sr-only">Close</span>
         <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75">
@@ -140,7 +140,7 @@ function SpecSheet({ id, onRfq }: { id: CategoryId; onRfq: () => void }) {
     <div className="spec-sheet">
       <p className="text-[0.9375rem] leading-relaxed text-muted">{c.summary}</p>
 
-      <dl className="mt-6 overflow-hidden rounded-2xl border border-line bg-white">
+      <dl className="mt-6 overflow-hidden rounded-[6px] border border-line bg-white">
         {c.spec.map((row) => (
           <div key={row.label} className="grid gap-1 border-b border-line px-5 py-3.5 last:border-b-0 sm:grid-cols-[9rem_1fr] sm:gap-4">
             <dt className="eyebrow pt-0.5 text-muted">{row.label}</dt>
@@ -158,13 +158,13 @@ function SpecSheet({ id, onRfq }: { id: CategoryId; onRfq: () => void }) {
         ))}
       </ul>
 
-      <p className="mt-7 rounded-2xl bg-lime/40 px-5 py-4 text-sm leading-relaxed">
+      <p className="mt-7 rounded-[6px] bg-stone px-5 py-4 text-sm leading-relaxed">
         Final grade, packing, origin and any certificates or lab tests are agreed with you and written into your quotation.
         Samples can be arranged on request.
       </p>
 
       <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap print:hidden">
-        <button type="button" onClick={onRfq} className={`${pill} h-12 bg-forest px-6 text-ivory hover:bg-[#0f2c23]`}>
+        <button type="button" onClick={onRfq} className={`${pill} h-12 bg-forest px-6 text-on-night hover:bg-night-2`}>
           Request a quotation
         </button>
         <button

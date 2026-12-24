@@ -34,11 +34,11 @@ export default function AboutPage() {
       {/* Mission and vision */}
       <section className="container-page" aria-label="Mission and vision">
         <div className="grid gap-6 md:grid-cols-2">
-          <article className="on-dark flex flex-col justify-between gap-12 rounded-3xl bg-forest p-8 text-ivory md:p-12" data-animate="up">
-            <Eyebrow className="text-lime">Our mission</Eyebrow>
+          <article className="on-dark flex flex-col justify-between gap-12 rounded-[6px] bg-forest p-8 text-on-night md:p-12" data-animate="up">
+            <Eyebrow className="text-on-night-muted">Our mission</Eyebrow>
             <h2 className="text-[clamp(1.5rem,1.15rem+1.4vw,2.25rem)] font-medium leading-[1.25] tracking-[-0.01em]">{mission}</h2>
           </article>
-          <article className="flex flex-col justify-between gap-12 rounded-3xl bg-lime p-8 md:p-12" data-animate="up">
+          <article className="flex flex-col justify-between gap-12 rounded-[6px] bg-stone p-8 md:p-12" data-animate="up">
             <Eyebrow>Our vision</Eyebrow>
             <h2 className="text-[clamp(1.5rem,1.15rem+1.4vw,2.25rem)] font-medium leading-[1.25] tracking-[-0.01em]">{vision}</h2>
           </article>
@@ -69,7 +69,7 @@ export default function AboutPage() {
       {/* Approach */}
       <section className="container-page pt-20 md:pt-28" aria-labelledby="approach-title">
         <div className="grid gap-6 md:grid-cols-12 md:gap-10">
-          <div className="overflow-hidden rounded-3xl md:col-span-7">
+          <div className="overflow-hidden rounded-[6px] md:col-span-7">
             <Picture
               name="hero-container"
               alt="Harbourstone-branded shipping container suspended in the air with vegetables spilling from its doors"
@@ -77,9 +77,9 @@ export default function AboutPage() {
               imgClassName="h-full w-full object-cover md:aspect-auto aspect-[4/3]"
             />
           </div>
-          <div className="on-dark flex flex-col justify-between gap-12 rounded-3xl bg-forest p-8 text-ivory md:col-span-5 md:p-10">
+          <div className="on-dark flex flex-col justify-between gap-12 rounded-[6px] bg-forest p-8 text-on-night md:col-span-5 md:p-10">
             <div>
-              <Eyebrow className="text-lime">How we work</Eyebrow>
+              <Eyebrow className="text-on-night-muted">How we work</Eyebrow>
               <h2 id="approach-title" className="mt-8 text-[1.75rem] leading-[1.6] md:text-[2rem]">
                 Clear briefs.
                 <br />
@@ -88,7 +88,7 @@ export default function AboutPage() {
                 Reliable delivery.
               </h2>
             </div>
-            <p className="max-w-sm text-lead text-ivory/80">
+            <p className="max-w-sm text-lead text-on-night-muted">
               We agree the product, grade and terms in writing before an order starts, then keep you informed until it
               arrives.
             </p>

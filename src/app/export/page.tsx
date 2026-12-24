@@ -60,7 +60,7 @@ export default function ExportPage() {
                     alt="Steel spice tin holding turmeric, chilli, coriander and other ground spices"
                     sizes="(min-width: 1440px) 620px, (min-width: 768px) 46vw, 100vw"
                     className="block md:h-full"
-                    imgClassName="aspect-[4/3] h-auto w-full rounded-3xl object-cover md:aspect-auto md:h-full md:min-h-[26rem]"
+                    imgClassName="aspect-[4/3] h-auto w-full rounded-[6px] object-cover md:aspect-auto md:h-full md:min-h-[26rem]"
                   />
                 ) : (
                   <Picture
@@ -68,7 +68,7 @@ export default function ExportPage() {
                     alt="Bundles of jute sticks stacked to dry along a village path in Bangladesh"
                     sizes="(min-width: 1440px) 620px, (min-width: 768px) 46vw, 100vw"
                     className="block md:h-full"
-                    imgClassName="aspect-[4/3] h-auto w-full rounded-3xl object-cover md:aspect-auto md:h-full md:min-h-[26rem]"
+                    imgClassName="aspect-[4/3] h-auto w-full rounded-[6px] object-cover md:aspect-auto md:h-full md:min-h-[26rem]"
                   />
                 )}
               </div>

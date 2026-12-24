@@ -9,23 +9,36 @@ export function ArrowIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
+/** Straight arrow used inside buttons; it nudges right on hover. */
+export function ArrowRight({ className = "h-[1.05em] w-[1.05em]" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 12h15M13 6l6 6-6 6" />
+    </svg>
+  );
+}
+
 /**
- * Pill buttons with a round icon chip on the right.
- * base: the pill · chip: the circle behind the icon.
+ * Pill buttons. An arch of colour rises from below on hover (.btn-arc in
+ * globals.css) and the text swaps tone with it.
+ * base: the pill · fill: the colour that rises (--arc-fill).
  */
 const variants = {
+  /** Ink pill on light grounds */
   primary: {
-    base: "bg-forest text-ivory hover:bg-[#0f2c23] shadow-[0_10px_24px_-14px_rgba(23,62,50,0.7)]",
-    chip: "bg-lime text-forest",
+    base: "bg-forest text-paper hover:text-forest hover:border-forest [--arc-fill:var(--color-paper)]",
   },
+  /** Outlined pill on light grounds */
   secondary: {
-    base: "bg-white/60 text-forest ring-1 ring-inset ring-forest/15 hover:bg-white hover:ring-forest/40",
-    chip: "bg-forest text-ivory",
+    base: "bg-transparent text-forest border-forest/25 hover:text-paper hover:border-forest [--arc-fill:var(--color-forest)]",
   },
-  /** Primary button placed on a dark (forest) surface */
+  /** Light pill on dark grounds */
   inverse: {
-    base: "bg-lime text-forest hover:bg-[#e3f1a9] shadow-[0_10px_24px_-14px_rgba(0,0,0,0.6)]",
-    chip: "bg-forest text-lime",
+    base: "bg-on-night text-forest hover:text-on-night hover:border-on-night/45 [--arc-fill:var(--color-forest)]",
+  },
+  /** Outlined pill on dark grounds */
+  ghost: {
+    base: "bg-transparent text-on-night border-on-night/35 hover:text-forest hover:border-on-night [--arc-fill:var(--color-on-night)]",
   },
 } as const;
 
@@ -33,26 +46,18 @@ export type ButtonVariant = keyof typeof variants;
 export type ButtonSize = "md" | "sm";
 
 const sizes = {
-  md: { base: "h-14 gap-5 pl-6 pr-2 text-[0.9375rem]", chip: "h-10 w-10" },
-  sm: { base: "h-12 gap-4 pl-5 pr-1.5 text-sm", chip: "h-9 w-9" },
+  md: "min-h-14 gap-4 px-8 text-[1.0625rem]",
+  sm: "min-h-11 gap-3 px-6 text-[0.9375rem]",
 } as const;
 
 export const buttonClass = (variant: ButtonVariant = "primary", extra = "", size: ButtonSize = "md") =>
-  `group relative inline-flex items-center justify-between rounded-full font-bold transition-[background-color,box-shadow,transform] duration-300 ease-out active:scale-[0.98] disabled:cursor-progress disabled:opacity-70 ${sizes[size].base} ${variants[variant].base} ${extra}`;
+  `btn-arc group inline-flex items-center justify-center whitespace-nowrap rounded-full font-medium leading-none tracking-[-0.005em] active:scale-[0.98] disabled:cursor-progress disabled:opacity-70 ${sizes[size]} ${variants[variant].base} ${extra}`;
 
-/** Round chip with an icon that slides out and back in on hover. */
-export function ButtonChip({ variant = "primary", size = "md", children }: { variant?: ButtonVariant; size?: ButtonSize; children?: ReactNode }) {
+/** The icon at the end of a button: an arrow by default, nudging right on hover. */
+export function ButtonChip({ children }: { variant?: ButtonVariant; size?: ButtonSize; children?: ReactNode }) {
   return (
-    <span
-      aria-hidden="true"
-      className={`relative grid shrink-0 place-items-center overflow-hidden rounded-full transition-transform duration-500 ease-out-expo group-hover:scale-105 ${sizes[size].chip} ${variants[variant].chip}`}
-    >
-      {children ?? (
-        <>
-          <ArrowIcon className="h-4 w-4 transition-transform duration-500 ease-out-expo group-hover:-translate-y-6 group-hover:translate-x-6" />
-          <ArrowIcon className="absolute h-4 w-4 -translate-x-6 translate-y-6 transition-transform duration-500 ease-out-expo group-hover:translate-x-0 group-hover:translate-y-0" />
-        </>
-      )}
+    <span aria-hidden="true" className="arc-icon inline-flex shrink-0 items-center">
+      {children ?? <ArrowRight />}
     </span>
   );
 }
@@ -68,7 +73,7 @@ export function ButtonLink({ variant = "primary", size = "md", className = "", c
   const inner = (
     <>
       <span>{children}</span>
-      <ButtonChip variant={variant} size={size} />
+      <ButtonChip />
     </>
   );
   // In-page anchors stay plain links: the browser (or smooth scroll) handles them, even when only the hash changes.
@@ -90,10 +95,10 @@ export function TextLink({ children, className = "", ...rest }: Omit<ComponentPr
   return (
     <Link
       {...rest}
-      className={`group inline-flex items-center gap-1.5 bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-[position:0_100%] bg-no-repeat pb-0.5 text-sm font-bold transition-[background-size] duration-500 ease-out-expo hover:bg-[length:100%_1px] ${className}`}
+      className={`group u-line inline-flex items-center gap-1.5 text-[0.9375rem] font-medium ${className}`}
     >
       {children}
-      <ArrowIcon className="h-3.5 w-3.5 transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+      <ArrowIcon className="h-3.5 w-3.5 transition-transform duration-400 ease-arc group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
     </Link>
   );
 }

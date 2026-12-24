@@ -1,27 +1,25 @@
 import Link from "next/link";
 import { contactItems, nav, quoteHref, site } from "@/lib/site";
-import { Logo } from "./Logo";
 
 const footerLinks = [...nav, { href: quoteHref, label: "Request a quote" }];
 
 export function SiteFooter() {
   return (
-    <footer className="on-dark bg-forest text-ivory">
-      <div className="container-page pb-24 pt-12 md:pb-8 md:pt-16">
+    <footer className="overflow-hidden bg-stone text-forest">
+      <div className="container-page foot-wrap pt-[clamp(3rem,6vw,6rem)]">
         <div className="grid gap-10 md:grid-cols-12 md:gap-6">
-          <div className="md:col-span-5">
-            <Logo />
-            <p className="mt-6 text-[1.75rem] leading-tight md:text-[1.6rem]">{site.tagline}</p>
-          </div>
-          <dl className="grid gap-8 sm:grid-cols-3 md:col-span-7 md:gap-6">
+          <p className="text-[clamp(1.75rem,2.286vw+1.19rem,3.25rem)] font-medium leading-[1.02] tracking-[-0.04em] [font-stretch:88%] md:col-span-6">
+            {site.tagline}
+          </p>
+          <dl className="grid gap-6 text-[0.9375rem] sm:grid-cols-3 md:col-span-6 md:gap-6">
             {contactItems().map((item) => (
               <div key={item.label}>
-                <dt className="eyebrow text-lime">{item.label}</dt>
-                <dd className="mt-3 text-[0.9375rem]">
+                <dt className="text-muted">{item.label}</dt>
+                <dd className="mt-2">
                   {item.href ? (
                     <a
                       href={item.href}
-                      className="underline-offset-4 hover:underline"
+                      className="u-line"
                       {...(item.href.startsWith("https:") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     >
                       {item.value}
@@ -34,26 +32,29 @@ export function SiteFooter() {
             ))}
           </dl>
         </div>
-        <nav aria-label="Footer" className="mt-12">
-          <ul className="flex flex-wrap gap-x-8 gap-y-3 text-[0.9375rem]">
+        <nav aria-label="Footer" className="mt-12 md:mt-16">
+          <ul className="flex flex-wrap gap-x-8 gap-y-2 text-[0.9375rem]">
             {footerLinks.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="underline-offset-4 hover:underline">
+                <Link href={l.href} className="inline-flex min-h-11 items-center transition-opacity duration-200 hover:opacity-55">
                   {l.label}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
-        <div className="mt-10 flex flex-col gap-3 border-t border-ivory/15 pt-6 text-xs text-ivory/80 sm:flex-row sm:items-center sm:justify-between">
+        <p aria-hidden="true" className="foot-word mt-8 md:mt-12">
+          harbourstone
+        </p>
+        <div className="mt-6 flex flex-col gap-3 border-t border-stone-line pb-24 pt-5 text-[0.8125rem] text-muted sm:flex-row sm:items-center sm:justify-between md:pb-6">
           <p>
             © {new Date().getFullYear()} {site.name}
           </p>
-          <div className="flex gap-6">
-            <Link href="/privacy/" className="underline-offset-4 hover:underline">
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <Link href="/privacy/" className="hover:text-forest">
               Privacy
             </Link>
-            <Link href="/credits/" className="underline-offset-4 hover:underline">
+            <Link href="/credits/" className="hover:text-forest">
               Image credits
             </Link>
             <span>Retail · Market-ready · Supply · Export</span>

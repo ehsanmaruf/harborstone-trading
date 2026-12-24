@@ -46,7 +46,7 @@ export function HowItWorks() {
       <div
         role="tablist"
         aria-label="Choose a journey"
-        className="inline-flex w-full max-w-xl rounded-full border border-line bg-white p-1.5 shadow-[0_10px_30px_-22px_rgba(23,62,50,0.6)] sm:w-auto"
+        className="inline-flex w-full max-w-xl rounded-full border border-line bg-paper p-1 sm:w-auto"
         data-no-animate
       >
         {workflows.map((w, i) => {
@@ -65,12 +65,12 @@ export function HowItWorks() {
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(w.id)}
               onKeyDown={(e) => onKey(e, i)}
-              className={`flex-1 whitespace-nowrap rounded-full px-4 py-3 text-sm font-bold transition-[background-color,color,box-shadow] duration-300 sm:flex-none sm:px-6 ${
-                selected ? "bg-forest text-ivory shadow-[0_8px_20px_-10px_rgba(23,62,50,0.8)]" : "text-forest hover:bg-ivory"
+              className={`flex-1 whitespace-nowrap rounded-full px-4 py-3 text-[0.9375rem] font-medium transition-[background-color,color] duration-300 sm:flex-none sm:px-6 ${
+                selected ? "bg-forest text-paper" : "text-forest hover:bg-stone"
               }`}
             >
               {w.label}
-              <span className={`ml-2 hidden rounded-full px-2 py-0.5 text-[0.6875rem] sm:inline ${selected ? "bg-lime text-forest" : "bg-ivory text-muted"}`}>
+              <span className={`ml-2 hidden rounded-full px-2 py-0.5 text-[0.6875rem] sm:inline ${selected ? "text-on-night-muted" : "text-muted"}`}>
                 {w.steps.length} steps
               </span>
             </button>
@@ -79,7 +79,7 @@ export function HowItWorks() {
       </div>
 
       <div id={`${base}-panel`} role="tabpanel" aria-labelledby={`${base}-tab-${active}`} className="mt-8 md:mt-10">
-        <p className="max-w-2xl text-lead text-muted">{current.intro}</p>
+        <p className="max-w-2xl text-lead text-body">{current.intro}</p>
         <Timeline key={current.id} workflow={current} />
         <div className="mt-12 flex flex-col gap-4 sm:flex-row md:mt-16 md:justify-center">
           <ButtonLink href={current.cta.href}>{current.cta.label}</ButtonLink>
@@ -142,15 +142,15 @@ function Timeline({ workflow }: { workflow: Workflow }) {
           </span>
           <div className="hiw-card">
             {step.phase ? <p className="hiw-phase">{step.phase}</p> : null}
-            <h3 className="text-[1.25rem] font-medium leading-snug tracking-[-0.005em] md:text-[1.375rem]">
+            <h3 className="text-[1.375rem] leading-snug tracking-[-0.03em] md:text-[1.625rem]">
               <span className="sr-only">Step {i + 1}: </span>
               {step.title}
             </h3>
-            <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{step.body}</p>
+            <p className="mt-2 text-[0.9375rem] leading-relaxed text-body">{step.body}</p>
             {step.chips ? (
               <ul className="mt-4 flex flex-wrap gap-1.5">
                 {step.chips.map((c) => (
-                  <li key={c} className="rounded-full border border-forest/10 bg-ivory px-2.5 py-1 text-[0.75rem] font-bold">
+                  <li key={c} className="rounded-full border border-line px-2.5 py-1 text-[0.8125rem]">
                     {c}
                   </li>
                 ))}

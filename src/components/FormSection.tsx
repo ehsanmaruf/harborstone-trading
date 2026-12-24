@@ -29,23 +29,23 @@ export function FormSection({
   return (
     <section id={id} className="container-page pb-16 md:pb-24">
       <div className="grid gap-10 md:grid-cols-12 md:gap-6">
-        <aside className="on-dark self-start rounded-3xl bg-forest p-8 text-ivory md:col-span-5 md:p-9 lg:col-span-4" aria-labelledby={`${formId}-guide-title`}>
-          <Eyebrow className="text-lime">
+        <aside className="on-dark self-start rounded-[6px] bg-forest p-8 text-on-night md:col-span-5 md:p-9 lg:col-span-4" aria-labelledby={`${formId}-guide-title`}>
+          <Eyebrow className="text-on-night-muted">
             <span id={`${formId}-guide-title`}>{guideTitle}</span>
           </Eyebrow>
           <ol className="mt-7 space-y-5 text-[1.125rem] leading-snug">
             {checklist.map((item, i) => (
               <li key={item} className="flex gap-3">
-                <span className="text-lime" aria-hidden="true">
+                <span className="text-on-night-muted" aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span>{item}</span>
               </li>
             ))}
           </ol>
-          {note ? <p className="mt-10 text-[1.0625rem] leading-relaxed text-ivory/80">{note}</p> : null}
+          {note ? <p className="mt-10 text-[1.0625rem] leading-relaxed text-on-night-muted">{note}</p> : null}
 
-          <div className="mt-10 border-t border-ivory/15 pt-8">
+          <div className="mt-10 border-t border-on-night/15 pt-8">
             <p className="text-[1.0625rem]">Prefer to talk?</p>
             <a
               href={whatsappLink(whatsappText)}

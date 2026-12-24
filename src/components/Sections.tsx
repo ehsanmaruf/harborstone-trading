@@ -11,15 +11,15 @@ export function Eyebrow({ children, className = "text-muted" }: { children: Reac
 
 export function PageIntro({ eyebrow, title, children }: { eyebrow: string; title: ReactNode; children?: ReactNode }) {
   return (
-    <section className="container-page pb-12 pt-10 md:pb-16 md:pt-14" data-no-animate>
+    <section className="container-page pb-14 pt-14 md:pb-20 md:pt-24" data-no-animate>
       <div className="fade-up">
         <Eyebrow>{eyebrow}</Eyebrow>
       </div>
-      <h1 className="fade-up mt-6 max-w-5xl text-h1 font-medium tracking-[-0.02em] md:mt-8" style={{ "--d": "90ms" } as CSSProperties}>
+      <h1 className="fade-up mt-5 max-w-6xl text-h1 md:mt-6" style={{ "--d": "90ms" } as CSSProperties}>
         {title}
       </h1>
       {children ? (
-        <div className="fade-up mt-6 max-w-3xl text-lead text-muted md:mt-10" style={{ "--d": "200ms" } as CSSProperties}>
+        <div className="fade-up mt-6 max-w-3xl text-lead text-body md:mt-10" style={{ "--d": "200ms" } as CSSProperties}>
           {children}
         </div>
       ) : null}
@@ -39,15 +39,17 @@ export function CtaBand({
   href: string;
 }) {
   return (
-    <section className="container-page py-12 md:py-20">
-      <div data-animate="scale" className="flex flex-col gap-8 rounded-3xl bg-lime px-6 py-10 md:flex-row md:items-center md:justify-between md:px-10 md:py-14">
+    <section className="on-dark grain bg-night text-on-night">
+      <div className="container-page flex flex-col gap-10 py-[clamp(5rem,9vw,8rem)] md:flex-row md:items-end md:justify-between">
         <div>
-          {eyebrow ? <Eyebrow className="text-muted">{eyebrow}</Eyebrow> : null}
-          <h2 className={`${eyebrow ? "mt-4" : ""} text-h2 font-medium tracking-[-0.015em]`}>{title}</h2>
+          {eyebrow ? <Eyebrow className="text-on-night-muted">{eyebrow}</Eyebrow> : null}
+          <h2 className={`${eyebrow ? "mt-4" : ""} text-display`}>{title}</h2>
         </div>
-        <ButtonLink href={href} className="w-full shrink-0 md:w-auto">
-          {action}
-        </ButtonLink>
+        <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+          <ButtonLink href={href} variant="inverse" className="w-full sm:w-auto">
+            {action}
+          </ButtonLink>
+        </div>
       </div>
     </section>
   );
@@ -63,13 +65,13 @@ export function NumberedList({
   return (
     <ol className={className} data-stagger>
       {items.map((item, i) => (
-        <li key={item.title} className="flex gap-6 border-b border-line py-6">
-          <span className="eyebrow mt-2 text-muted" aria-hidden="true">
+        <li key={item.title} className="grid grid-cols-[2.5rem_1fr] gap-4 border-b border-line py-7 first:border-t">
+          <span className="eyebrow mt-1.5 text-muted tabular-nums" aria-hidden="true">
             {String(i + 1).padStart(2, "0")}
           </span>
           <div>
             <h3 className="text-h3">{item.title}</h3>
-            <p className="mt-2 text-sm text-muted">{item.body}</p>
+            <p className="mt-2 max-w-[52ch] text-body">{item.body}</p>
           </div>
         </li>
       ))}
@@ -78,14 +80,14 @@ export function NumberedList({
 }
 
 const tones: Record<Tone, string> = {
-  jute: "bg-[#c8a46a] text-forest [background-image:repeating-linear-gradient(0deg,rgba(23,62,50,0.16)_0_2px,transparent_2px_7px),repeating-linear-gradient(90deg,rgba(255,250,235,0.22)_0_3px,transparent_3px_8px)]",
-  spice: "bg-[#c8742c] text-ivory [background-image:radial-gradient(rgba(255,226,160,0.35)_1.2px,transparent_1.6px)] [background-size:12px_12px]",
-  grain: "bg-[#e4d39f] text-forest [background-image:repeating-linear-gradient(115deg,rgba(23,62,50,0.09)_0_1px,transparent_1px_11px)]",
-  seed: "bg-[#3d4a2c] text-ivory [background-image:radial-gradient(rgba(245,243,234,0.28)_1.4px,transparent_1.8px)] [background-size:10px_14px]",
-  sand: "bg-[#e7dcc5] text-forest [background-image:radial-gradient(rgba(23,62,50,0.12)_1.5px,transparent_2px)] [background-size:16px_16px]",
-  cotton: "bg-white text-forest [background-image:radial-gradient(rgba(23,62,50,0.08)_2px,transparent_2.5px)] [background-size:18px_18px]",
-  lime: "bg-lime text-forest [background-image:radial-gradient(rgba(23,62,50,0.10)_1.2px,transparent_1.6px)] [background-size:14px_14px]",
-  forest: "on-dark bg-forest text-ivory [background-image:radial-gradient(rgba(215,234,148,0.22)_1.2px,transparent_1.6px)] [background-size:14px_14px]",
+  jute: "bg-[radial-gradient(80%_80%_at_50%_30%,#d8d3ca_0%,#c6c0b6_72%)] text-forest",
+  spice: "on-dark bg-[radial-gradient(80%_80%_at_50%_30%,#2e2925_0%,#161412_72%)] text-on-night",
+  grain: "bg-[radial-gradient(80%_80%_at_50%_30%,#ece8e1_0%,#dcd7ce_72%)] text-forest",
+  seed: "on-dark bg-[radial-gradient(80%_80%_at_50%_30%,#24525e_0%,#173c46_72%)] text-on-night",
+  sand: "bg-[radial-gradient(80%_80%_at_50%_30%,#f2f1ee_0%,#e3e1dd_72%)] text-forest",
+  cotton: "bg-[radial-gradient(80%_80%_at_50%_30%,#ffffff_0%,#efede9_72%)] text-forest",
+  lime: "bg-[radial-gradient(80%_80%_at_50%_30%,#ece6db_0%,#d9d2c5_72%)] text-forest",
+  forest: "on-dark bg-[radial-gradient(80%_80%_at_50%_30%,#2e2925_0%,#121010_72%)] text-on-night",
 };
 
 /**
@@ -96,7 +98,7 @@ export function CategoryVisual({ tone, label, index, className = "aspect-[3/2]" 
   return (
     <div aria-hidden="true" className={`relative flex w-full flex-col justify-between p-6 transition-transform duration-700 ease-out-expo group-hover:scale-[1.03] ${className} ${tones[tone]}`}>
       {index ? <span className="eyebrow opacity-70">{index}</span> : <span />}
-      <span className={`self-start text-[clamp(1.5rem,1.2rem+1vw,2.25rem)] leading-none tracking-[-0.015em] ${tone === "jute" ? "bg-ivory px-3 py-2" : ""}`}>{label}</span>
+      <span className="self-start text-[clamp(1.75rem,1.2rem+1.6vw,3rem)] font-medium leading-none tracking-[-0.045em]">{label}</span>
     </div>
   );
 }
@@ -105,12 +107,12 @@ export function ServiceGrid({ headingLevel: H = "h3" }: { headingLevel?: "h2" | 
   return (
     <ol className="grid border-t border-line sm:grid-cols-2 lg:grid-cols-4" data-stagger>
       {services.map((s) => (
-        <li key={s.id} className="group relative flex flex-col border-b before:absolute before:inset-x-0 before:-top-px before:h-[2px] before:origin-left before:scale-x-0 before:bg-forest before:transition-transform before:duration-700 before:ease-out-expo hover:before:scale-x-100 border-line py-8 sm:px-6 sm:max-lg:odd:pl-0 lg:border-b-0 lg:border-r lg:last:border-r-0 lg:first:pl-0">
+        <li key={s.id} className="group relative flex flex-col border-b before:absolute before:inset-x-0 before:-top-px before:h-px before:origin-left before:scale-x-0 before:bg-forest before:transition-transform before:duration-700 before:ease-arc hover:before:scale-x-100 border-line py-8 sm:px-6 sm:max-lg:odd:pl-0 lg:border-b-0 lg:border-r lg:last:border-r-0 lg:first:pl-0">
           <span className="eyebrow text-muted" aria-hidden="true">
             {s.index}
           </span>
-          <H className="mt-5 text-[1.75rem] leading-tight transition-transform duration-500 ease-out-expo group-hover:translate-x-1">{s.title}</H>
-          <p className="mt-3 text-[0.9375rem] text-muted">{s.short}</p>
+          <H className="mt-5 text-h3 transition-transform duration-500 ease-arc group-hover:translate-x-1">{s.title}</H>
+          <p className="mt-3 text-body">{s.short}</p>
           <TextLink href={`/services/#${s.id}`} className="mt-auto pt-6" aria-label={`More about ${s.title}`}>
             Learn more
           </TextLink>
@@ -123,17 +125,14 @@ export function ServiceGrid({ headingLevel: H = "h3" }: { headingLevel?: "h2" | 
 export function AudienceCards({ exclude }: { exclude?: (typeof audiences)[number]["id"] }) {
   const list = audiences.filter((a) => a.id !== exclude);
   return (
-    <ul className={`grid gap-6 ${list.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`} data-stagger>
-      {list.map((a, i) => (
-        <li
-          key={a.id}
-          className={`flex flex-col rounded-3xl p-8 transition-[transform,box-shadow] duration-700 ease-out-expo hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-28px_rgba(23,62,50,0.45)] md:p-9 ${i === 0 ? "on-dark bg-forest text-ivory" : "border border-line bg-white"}`}
-        >
-          <Eyebrow className={i === 0 ? "text-lime" : "text-muted"}>{a.eyebrow}</Eyebrow>
-          <h3 className="mt-6 text-[1.875rem] leading-tight">{a.title}</h3>
-          <p className={`mt-4 text-[0.9375rem] leading-relaxed ${i === 0 ? "text-ivory/80" : "text-muted"}`}>{a.body}</p>
-          <div className="mt-auto pt-10">
-            <ButtonLink href={a.href} variant={i === 0 ? "inverse" : "primary"} className="w-full">
+    <ul className={`grid gap-x-6 gap-y-12 ${list.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`} data-stagger>
+      {list.map((a) => (
+        <li key={a.id} className="rule-row flex flex-col pt-6">
+          <Eyebrow className="text-muted">{a.eyebrow}</Eyebrow>
+          <h3 className="rule-title mt-3 text-h3">{a.title}</h3>
+          <p className="mt-4 max-w-[44ch] text-body">{a.body}</p>
+          <div className="mt-auto pt-8">
+            <ButtonLink href={a.href} variant="secondary" size="sm">
               {a.action}
             </ButtonLink>
           </div>
@@ -160,39 +159,39 @@ export function ProductCard({
   return (
     <article
       id={showItems ? category.id : undefined}
-      className="product-card group relative flex flex-col rounded-[1.75rem] border border-line bg-white p-2.5 transition-[transform,box-shadow,border-color] duration-500 ease-out-expo hover:-translate-y-1.5 hover:border-forest/25 hover:shadow-[0_32px_60px_-34px_rgba(23,62,50,0.55)]"
+      className="product-card group relative flex flex-col"
     >
-      <div className="relative overflow-hidden rounded-[1.25rem] bg-[#efece2] [transform:translateZ(0)]">
+      <div className="relative overflow-hidden rounded-[6px] bg-stone [transform:translateZ(0)]">
         {category.image ? (
           <Picture
             name={category.image}
             alt={category.alt}
             sizes="(min-width: 1440px) 422px, (min-width: 1024px) 31vw, (min-width: 768px) 47vw, 100vw"
-            imgClassName="aspect-[3/2] h-auto w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.05]"
+            imgClassName="aspect-[16/10.5] h-auto w-full object-cover transition-transform duration-1000 ease-arc group-hover:scale-[1.04]"
           />
         ) : (
-          <CategoryVisual tone={category.tone} label={category.title} index={index} />
+          <CategoryVisual tone={category.tone} label={category.title} index={index} className="aspect-[16/10.5]" />
         )}
-        <span className="absolute left-3 top-3 rounded-full bg-ivory/90 px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.12em] backdrop-blur">
+        <span className="absolute left-3 top-3 rounded-full bg-paper/90 px-3 py-1 text-[0.8125rem] font-medium backdrop-blur">
           {category.kicker}
         </span>
       </div>
-      <div className="flex flex-1 flex-col px-3.5 pb-3.5 pt-5 sm:px-4">
-        <H className="text-[1.5rem] leading-tight">{category.title}</H>
-        <p className="mt-2 text-[0.9375rem] text-muted">{category.summary}</p>
+      <div className="flex flex-1 flex-col pt-5">
+        <H className="text-h3">{category.title}</H>
+        <p className="mt-2 text-body">{category.summary}</p>
         {showItems ? (
           <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={`${category.title} products`}>
             {category.items.map((item) => (
-              <li key={item} className="rounded-full border border-line bg-ivory/60 px-3 py-1 text-[0.8125rem]">
+              <li key={item} className="rounded-full border border-line px-3 py-1 text-[0.8125rem]">
                 {item}
               </li>
             ))}
           </ul>
         ) : null}
-        <dl className="mt-5 divide-y divide-line border-y border-line text-[0.8125rem]" data-no-animate>
+        <dl className="mt-5 divide-y divide-line border-y border-line text-[0.875rem]" data-no-animate>
           {category.spec.slice(0, specRows).map((row) => (
             <div key={row.label} className="grid grid-cols-[6.5rem_1fr] gap-3 py-2.5">
-              <dt className="font-bold uppercase tracking-[0.1em] text-muted text-[0.6875rem] leading-5">{row.label}</dt>
+              <dt className="leading-5 text-muted">{row.label}</dt>
               <dd className="leading-5">{row.value}</dd>
             </div>
           ))}

@@ -30,8 +30,8 @@ function FilterView({ active, onSelect }: { active: Filter; onSelect?: (f: Filte
               aria-pressed={pressed}
               disabled={!onSelect}
               onClick={() => onSelect?.(f.id)}
-              className={`inline-flex h-11 items-center gap-3 rounded-full border px-5 text-sm font-bold transition-colors duration-300 ${
-                pressed ? "border-forest bg-forest text-ivory" : "border-line bg-ivory text-forest hover:border-forest"
+              className={`inline-flex h-11 items-center gap-3 rounded-full border px-5 text-sm font-medium transition-colors duration-300 ${
+                pressed ? "border-forest bg-forest text-on-night" : "border-line bg-paper text-forest hover:border-forest"
               }`}
             >
               {f.label}

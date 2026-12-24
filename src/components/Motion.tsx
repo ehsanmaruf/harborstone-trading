@@ -16,7 +16,7 @@ import { useEffect, useRef } from "react";
  *     data-stagger       on a list: its children reveal one after another
  *     data-no-animate    on an element: skip it and everything inside
  * - Parallax: data-parallax="0.12" moves an element with scroll.
- * - Header: shadow once scrolled; scroll progress bar.
+ * - Header: light once scrolled, hidden while scrolling down; scroll progress bar.
  *
  * Everything is skipped when the user prefers reduced motion.
  */
@@ -184,6 +184,7 @@ export function Motion() {
     const bar = document.getElementById("scroll-progress");
     const motion = !reducedMotion();
     let ticking = false;
+    let lastY = window.scrollY;
 
     const update = () => {
       ticking = false;
@@ -192,6 +193,11 @@ export function Motion() {
       if (bar) bar.style.transform = `scaleX(${Math.min(1, y / max).toFixed(4)})`;
 
       html.toggleAttribute("data-scrolled", y > 24);
+      // Header hides while reading down the page and returns on the way back up.
+      if (Math.abs(y - lastY) > 6) {
+        html.dataset.scrollDir = y > lastY && y > 320 ? "down" : "up";
+        lastY = y;
+      }
 
       if (!motion) return;
       const vh = window.innerHeight;
