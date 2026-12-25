@@ -1,8 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 import { audiences, services } from "@/lib/business";
-import { categoryIndex, type Category, type Tone } from "@/lib/products";
+import type { Category } from "@/lib/products";
 import { ButtonLink, TextLink } from "./ButtonLink";
 import { Device, IntroMark } from "./Device";
+import { LogoMark } from "./Logo";
 import { Picture, type ImageName } from "./Picture";
 import { ProductActions } from "./ProductActions";
 
@@ -118,30 +119,6 @@ export function NumberedList({
   );
 }
 
-const tones: Record<Tone, string> = {
-  jute: "bg-[#c8a46a] text-forest [background-image:repeating-linear-gradient(0deg,rgba(23,62,50,0.16)_0_2px,transparent_2px_7px),repeating-linear-gradient(90deg,rgba(255,250,235,0.22)_0_3px,transparent_3px_8px)]",
-  spice: "bg-[#c8742c] text-ivory [background-image:radial-gradient(rgba(255,226,160,0.35)_1.2px,transparent_1.6px)] [background-size:12px_12px]",
-  grain: "bg-[#e4d39f] text-forest [background-image:repeating-linear-gradient(115deg,rgba(23,62,50,0.09)_0_1px,transparent_1px_11px)]",
-  seed: "bg-[#3d4a2c] text-ivory [background-image:radial-gradient(rgba(245,243,234,0.28)_1.4px,transparent_1.8px)] [background-size:10px_14px]",
-  sand: "bg-[#e7dcc5] text-forest [background-image:radial-gradient(rgba(23,62,50,0.12)_1.5px,transparent_2px)] [background-size:16px_16px]",
-  cotton: "bg-white text-forest [background-image:radial-gradient(rgba(23,62,50,0.08)_2px,transparent_2.5px)] [background-size:18px_18px]",
-  lime: "bg-lime text-forest [background-image:radial-gradient(rgba(23,62,50,0.10)_1.2px,transparent_1.6px)] [background-size:14px_14px]",
-  forest: "on-dark bg-forest text-ivory [background-image:radial-gradient(rgba(215,234,148,0.22)_1.2px,transparent_1.6px)] [background-size:14px_14px]",
-};
-
-/**
- * Image stand-in for categories without photography yet: a tinted, patterned
- * panel with the category name. Decorative; the card heading names it.
- */
-export function CategoryVisual({ tone, label, index, className = "aspect-[3/2]" }: { tone: Tone; label: string; index?: string; className?: string }) {
-  return (
-    <div aria-hidden="true" className={`relative flex w-full flex-col justify-between p-6 transition-transform duration-700 ease-out-expo group-hover:scale-[1.03] ${className} ${tones[tone]}`}>
-      {index ? <span className="eyebrow opacity-70">{index}</span> : <span />}
-      <span className="self-start text-[clamp(1.75rem,1.2rem+1.6vw,3rem)] font-medium leading-none tracking-[-0.02em]">{label}</span>
-    </div>
-  );
-}
-
 export function ServiceGrid({ headingLevel: H = "h3" }: { headingLevel?: "h2" | "h3" }) {
   return (
     <ol className="grid border-t border-line sm:grid-cols-2 lg:grid-cols-4" data-stagger>
@@ -202,48 +179,50 @@ export function ProductCard({
   /** How many spec rows to show on the card; the spec sheet has them all. */
   specRows?: number;
 }) {
-  const index = categoryIndex(category.id);
   return (
-    <article
-      id={showItems ? category.id : undefined}
-      className="product-card group relative flex flex-col"
-    >
-      <div className="relative overflow-hidden rounded-[6px] bg-stone [transform:translateZ(0)]">
+    <article id={showItems ? category.id : undefined} className="product-card group">
+      {/* Photo with the name on it, in the shape of the home page's service cards */}
+      <div className="product-photo">
         {category.image ? (
           <Picture
             name={category.image}
             alt={category.alt}
             sizes="(min-width: 1440px) 422px, (min-width: 1024px) 31vw, (min-width: 768px) 47vw, 100vw"
-            imgClassName="aspect-[16/10.5] h-auto w-full object-cover transition-transform duration-1000 ease-arc group-hover:scale-[1.04]"
+            imgClassName="aspect-[4/3] h-auto w-full object-cover transition-transform duration-1000 ease-arc group-hover:scale-[1.05]"
           />
         ) : (
-          <CategoryVisual tone={category.tone} label={category.title} index={index} className="aspect-[16/10.5]" />
+          <div className="grain relative aspect-[4/3] bg-forest">
+            <LogoMark className="absolute right-[12%] top-[14%] h-[52%] w-auto text-lime/90" />
+          </div>
         )}
-        <span className="absolute left-3 top-3 rounded-full bg-paper/90 px-3 py-1 text-[0.8125rem] font-medium backdrop-blur">
-          {category.kicker}
-        </span>
+        <div className="product-name">
+          <p className="eyebrow text-lime" data-no-animate>
+            {category.kicker}
+          </p>
+          <H className="mt-1.5 text-[clamp(1.625rem,1.3rem+0.8vw,2.125rem)] leading-[1.05]">{category.title}</H>
+        </div>
       </div>
-      <div className="flex flex-1 flex-col pt-5">
-        <H className="text-h3">{category.title}</H>
-        <p className="mt-2 text-body">{category.summary}</p>
+      <div className="flex flex-1 flex-col px-3 pb-3 pt-5 sm:px-4 sm:pb-4">
+        <p className="text-body">{category.summary}</p>
         {showItems ? (
           <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={`${category.title} products`}>
             {category.items.map((item) => (
-              <li key={item} className="rounded-full border border-line px-3 py-1 text-[0.8125rem]">
+              <li key={item} className="rounded-full bg-ivory px-3 py-1 text-[0.8125rem]">
                 {item}
               </li>
             ))}
           </ul>
         ) : null}
-        <dl className="mt-5 divide-y divide-line border-y border-line text-[0.875rem]" data-no-animate>
+        {/* Pushed to the foot, so rows and buttons line up across a row of cards */}
+        <dl className="mt-auto pt-5 text-[0.875rem]" data-no-animate>
           {category.spec.slice(0, specRows).map((row) => (
-            <div key={row.label} className="grid grid-cols-[6.5rem_1fr] gap-3 py-2.5">
+            <div key={row.label} className="grid grid-cols-[6rem_1fr] gap-3 border-t border-line py-2.5">
               <dt className="leading-5 text-muted">{row.label}</dt>
-              <dd className="leading-5">{row.value}</dd>
+              <dd className="font-medium leading-5">{row.value}</dd>
             </div>
           ))}
         </dl>
-        <div className="mt-auto pt-5">
+        <div className="pt-3">
           <ProductActions id={category.id} />
         </div>
       </div>

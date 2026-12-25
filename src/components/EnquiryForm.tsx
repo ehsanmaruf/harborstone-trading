@@ -140,7 +140,7 @@ function FieldControl({ form, f, error, initial }: { form: FormDef; f: FieldDef;
     const groups = [...new Set(f.options!.map((o) => o.group ?? ""))];
     let i = 0;
     return (
-      <fieldset className={wide} aria-describedby={describedBy}>
+      <fieldset className={`min-w-0 ${wide}`} aria-describedby={describedBy}>
         <legend className="block text-[0.8125rem] font-medium">
           {f.label}
           {f.required ? <Required /> : null}
@@ -235,15 +235,18 @@ function FieldControl({ form, f, error, initial }: { form: FormDef; f: FieldDef;
 
   return (
     <div className={wide}>
-      <label htmlFor={id} className="block text-[0.8125rem] font-medium">
-        {f.label}
-        {f.required ? <Required /> : null}
-      </label>
-      {f.hint ? (
-        <p id={hintId} className="mt-1 text-xs text-muted">
-          {f.hint}
-        </p>
-      ) : null}
+      {/* The hint shares the label's line, so fields side by side stay level. */}
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+        <label htmlFor={id} className="text-[0.8125rem] font-medium">
+          {f.label}
+          {f.required ? <Required /> : null}
+        </label>
+        {f.hint ? (
+          <p id={hintId} className="text-xs text-muted">
+            {f.hint}
+          </p>
+        ) : null}
+      </div>
       {error ? <ErrorText id={errorId!}>{error}</ErrorText> : null}
       <div className="mt-2">{control}</div>
     </div>
@@ -422,7 +425,7 @@ function EnquiryFormInner({ form, initial }: { form: FormDef; initial: Record<st
         </div>
       ) : null}
 
-      <fieldset disabled={submitting} className="grid gap-x-6 gap-y-7 sm:grid-cols-2">
+      <fieldset disabled={submitting} className="grid min-w-0 grid-cols-1 gap-x-6 gap-y-7 sm:grid-cols-2">
         <legend className="sr-only">{form.legend}</legend>
 
         {form.fields.map((f) => (

@@ -1,6 +1,10 @@
 import Link from "next/link";
+import { ArrowIcon } from "./ButtonLink";
 import { LogoMark } from "./Logo";
 import { contactItems, nav, quoteHref, site } from "@/lib/site";
+
+/** The developer who built this site. */
+const portfolioUrl = "https://md-maruf-portfolio.vercel.app/";
 
 const footerLinks = [...nav, { href: quoteHref, label: "Request a quote" }];
 
@@ -48,11 +52,12 @@ export function SiteFooter() {
           <LogoMark className="foot-mark" />
           HARBOURSTONE
         </p>
-        <div className="mt-6 flex flex-col gap-3 border-t border-ivory/15 pb-24 pt-5 text-[0.8125rem] text-ivory/80 sm:flex-row sm:items-center sm:justify-between md:pb-6">
-          <p>
-            © {new Date().getFullYear()} {site.name}
-          </p>
+        {/* The right padding keeps the site credit clear of the floating WhatsApp button. */}
+        <div className="mt-6 flex flex-col gap-3 border-t border-ivory/15 pb-24 pt-5 text-[0.8125rem] text-ivory/80 md:pb-6 md:pr-14 lg:flex-row lg:items-center lg:justify-between min-[102.5rem]:pr-0">
           <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <p>
+              © {new Date().getFullYear()} {site.name}
+            </p>
             <Link href="/privacy/" className="hover:text-ivory">
               Privacy
             </Link>
@@ -61,6 +66,14 @@ export function SiteFooter() {
             </Link>
             <span>Retail · Market-ready · Supply · Export</span>
           </div>
+          <a href={portfolioUrl} target="_blank" rel="noopener" className="group inline-flex flex-wrap items-center gap-x-2">
+            <span className="transition-colors duration-200 group-hover:text-ivory">Want to build a cool site like this?</span>
+            <span className="inline-flex items-center gap-1 font-bold text-lime">
+              See my work
+              <ArrowIcon className="h-3 w-3 transition-transform duration-400 ease-arc group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </span>
+            <span className="sr-only">(developer’s portfolio, opens in a new tab)</span>
+          </a>
         </div>
       </div>
     </footer>

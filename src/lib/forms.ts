@@ -366,7 +366,7 @@ export const forms: Record<FormId, FormDef> = {
     title: "Request for quotation (RFQ)",
     subjectField: "product",
     legend: "Request for quotation",
-    submitLabel: "Send RFQ",
+    submitLabel: "Send request",
     consentLabel: "You may contact me about this request.",
     successTitle: "Your request has been sent.",
     successBody: "We’ll review the product, quantity and packaging and reply with a quotation or questions.",

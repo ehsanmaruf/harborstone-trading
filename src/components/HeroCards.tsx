@@ -3,66 +3,78 @@
 import Link from "next/link";
 import { useState, type CSSProperties } from "react";
 import { ArrowIcon } from "@/components/ButtonLink";
-import { Picture, type ImageName } from "@/components/Picture";
+import { Picture } from "@/components/Picture";
 import { heroServices } from "@/lib/business";
 
 /**
- * Hero service cards. Each one has its own silhouette (svc--<id> in
- * globals.css), enters in turn, and turns over in 3D: on hover or keyboard
- * focus where a pointer can hover, and on tap on touch screens. The back is
- * always in the DOM, so screen readers get every card's text without flipping.
+ * The five service cards of the home stage, each with its own silhouette
+ * (svc--<id> in globals.css).
+ *
+ * Opening (`at` is -1): a cluster beside the headline. On large screens a card
+ * turns over on hover, focus or tap; on small ones a tap goes to its service.
+ * Services: the current card moves to the centre and grows, keeping its shape;
+ * the others wait in a rail at the side and jump to their service when clicked.
  */
-export function HeroCards() {
+export function HeroCards({ at, half }: { at: number; half: number }) {
   const [flipped, setFlipped] = useState<string | null>(null);
+  const open = at < 0;
 
   return (
-    <ul className="svc-grid" aria-label="What we do">
+    <ul className="stage-cards" data-open={open || undefined} aria-label="What we do">
       {heroServices.map((s, i) => {
-        const isFlipped = flipped === s.id;
+        const isFlipped = open && flipped === s.id;
+        const current = at === i;
+        const shown = current ? s.images[Math.min(half, s.images.length - 1)]!.name : s.image;
         return (
           <li
             key={s.id}
             className={`svc svc--${s.id}`}
             data-flipped={isFlipped || undefined}
+            data-on={current || undefined}
             style={{ "--i": i } as CSSProperties}
           >
             <div className="svc-float">
               <div className="svc-inner">
-                {/* Front: photo (or video) and title */}
-                <div className="svc-face svc-front" aria-hidden="true">
-                  {s.video ? (
-                    <video className="svc-media" src={s.video} autoPlay muted loop playsInline preload="metadata" />
-                  ) : (
-                    <Picture
-                      name={s.image as ImageName}
-                      alt=""
-                      priority={s.id === "export"}
-                      sizes={s.id === "export" ? "(min-width: 1024px) 34vw, 100vw" : "(min-width: 1024px) 18vw, 50vw"}
-                      className="svc-media"
-                      imgClassName="h-full w-full object-cover"
-                    />
-                  )}
+                {/* Front: photos and title */}
+                <div className="svc-face svc-front">
+                  <div className="svc-media" aria-hidden={!current}>
+                    {s.images.map((img) => (
+                      <div key={img.name} className="shot" data-on={shown === img.name || undefined}>
+                        <Picture
+                          name={img.name}
+                          alt={current && shown === img.name ? img.alt : ""}
+                          priority={img.name === s.image && (s.id === "export" || s.id === "retail")}
+                          sizes="(min-width: 1024px) 640px, 90vw"
+                          focus={img.focus}
+                          imgClassName="h-full w-full object-cover"
+                        />
+                      </div>
+                    ))}
+                  </div>
                   <span className="svc-shade" />
                   <span className="svc-sheen" />
-                  <span className="svc-label">
+                  <span className="svc-label" aria-hidden="true">
                     <span className="svc-tag">{s.tag}</span>
                     <span className="svc-title">{s.title}</span>
                   </span>
-                  <span className="svc-turn">
+                  <span className="svc-turn" aria-hidden="true">
                     <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5">
                       <path d="M2.5 8a5.5 5.5 0 0 1 9.6-3.7M13.5 8a5.5 5.5 0 0 1-9.6 3.7" />
                       <path d="M12.5 1.5v3h-3M3.5 14.5v-3h3" />
                     </svg>
                   </span>
-                  {/* Touch: tap the front to turn the card over */}
+                  {/* Touch, large screens: tap the front to turn the card over */}
                   <button
                     type="button"
                     tabIndex={-1}
-                    className="absolute inset-0 z-10 cursor-pointer"
+                    aria-hidden="true"
+                    className="svc-flip"
                     // No focus on tap: focus would also turn the card (focus-within) and swallow the click.
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => setFlipped(isFlipped ? null : s.id)}
                   />
+                  {/* Rail and small screens: go to the service */}
+                  <a href={`#stage-${s.id}`} className="svc-jump" aria-label={`Go to ${s.title}`} />
                 </div>
 
                 {/* Back: what it is and where to go next */}

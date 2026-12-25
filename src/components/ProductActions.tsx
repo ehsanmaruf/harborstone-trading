@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { ArrowIcon } from "@/components/ButtonLink";
 import { EnquiryFormPrefilled } from "@/components/EnquiryForm";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { categories, type CategoryId } from "@/lib/products";
@@ -22,9 +22,9 @@ function DocIcon() {
 }
 
 /**
- * Quote / Spec sheet / RFQ actions for a product card. Spec sheet and RFQ open
+ * Quote and spec sheet actions for a product card. Both open
  * in a native <dialog> (focus trap, Escape to close, inert background), and
- * the RFQ goes out through the same WhatsApp hand-off as every other form.
+ * the quote request goes out through the same WhatsApp hand-off as every other form.
  */
 export function ProductActions({ id }: { id: CategoryId }) {
   const category = categories.find((c) => c.id === id)!;
@@ -47,32 +47,28 @@ export function ProductActions({ id }: { id: CategoryId }) {
 
   return (
     <>
-      <div className="grid grid-cols-[1fr_auto_auto] gap-2">
-        <Link
-          href={`/quote/?category=${category.id}`}
-          className={`${pill} bg-forest text-on-night shadow-[0_10px_24px_-14px_rgba(15,44,35,0.7)] hover:bg-night-2`}
-          aria-label={`Get a quote for ${category.title}`}
-        >
-          Quote
-        </Link>
-        <button
-          type="button"
-          onClick={open("spec")}
-          aria-haspopup="dialog"
-          className={`${pill} bg-white text-forest ring-1 ring-inset ring-forest/15 hover:ring-forest/50`}
-          aria-label={`Spec sheet: ${category.title}`}
-        >
-          <DocIcon />
-          <span>Spec sheet</span>
-        </button>
+      <div className="grid grid-cols-[1fr_auto] gap-2">
         <button
           type="button"
           onClick={open("rfq")}
           aria-haspopup="dialog"
-          className={`${pill} border border-forest/25 text-forest hover:border-forest`}
-          aria-label={`Request for quotation (RFQ): ${category.title}`}
+          className="btn-arc card-cta"
+          aria-label={`Request a quote: ${category.title}`}
         >
-          RFQ
+          Request a quote
+          <span className="hd-chip" aria-hidden="true">
+            <ArrowIcon />
+          </span>
+        </button>
+        <button
+          type="button"
+          onClick={open("spec")}
+          aria-haspopup="dialog"
+          className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-medium text-forest ring-1 ring-inset ring-forest/20 transition-shadow duration-300 hover:ring-forest"
+          aria-label={`Spec sheet: ${category.title}`}
+        >
+          <DocIcon />
+          <span>Spec sheet</span>
         </button>
       </div>
 
@@ -94,7 +90,7 @@ export function ProductActions({ id }: { id: CategoryId }) {
           }}
           className="product-dialog m-auto max-h-[min(92dvh,56rem)] w-[min(100%-1.5rem,46rem)] scroll-pt-32 overflow-y-auto overscroll-contain rounded-[10px] bg-paper p-0 text-forest shadow-[0_40px_120px_-30px_rgba(15,44,35,0.6)] backdrop:bg-forest/55 backdrop:backdrop-blur-sm max-sm:mb-0 max-sm:w-full max-sm:rounded-b-none"
         >
-          <DialogHeader titleId={titleId} onClose={close} kicker={panel === "spec" ? "Spec sheet" : "Request for quotation"}>
+          <DialogHeader titleId={titleId} onClose={close} kicker={panel === "spec" ? "Spec sheet" : "Request a quote"}>
             {category.title}
           </DialogHeader>
           <div className="px-5 pb-7 pt-5 sm:px-8 sm:pb-9">
@@ -165,7 +161,7 @@ function SpecSheet({ id, onRfq }: { id: CategoryId; onRfq: () => void }) {
 
       <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap print:hidden">
         <button type="button" onClick={onRfq} className={`${pill} h-12 bg-forest px-6 text-on-night hover:bg-night-2`}>
-          Request a quotation
+          Request a quote
         </button>
         <button
           type="button"

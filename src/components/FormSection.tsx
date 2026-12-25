@@ -28,7 +28,7 @@ export function FormSection({
 }) {
   return (
     <section id={id} className="container-page pb-16 md:pb-24">
-      <div className="grid gap-10 md:grid-cols-12 md:gap-6">
+      <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-6">
         <aside className="on-dark self-start rounded-[6px] bg-forest p-8 text-on-night md:col-span-5 md:p-9 lg:col-span-4" aria-labelledby={`${formId}-guide-title`}>
           <Eyebrow className="text-lime">
             <span id={`${formId}-guide-title`}>{guideTitle}</span>

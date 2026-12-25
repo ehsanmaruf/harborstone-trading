@@ -28,7 +28,7 @@
   /* Fluid type scale: mobile → 1440 px desktop */
   --text-display: clamp(3rem, 1.6rem + 5vw, 6rem);
   --text-display--line-height: 1;
-  --text-h1: clamp(2.0625rem, 1.3rem + 3.5vw, 4.5rem);
+  --text-h1: clamp(1.875rem, 1.3rem + 3.5vw, 4.5rem);
   --text-h1--line-height: 1.05;
   --text-h2: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
   --text-h2--line-height: 1.1;
@@ -326,8 +326,9 @@ html[data-stage="dark"] #site-header {
   color: var(--color-on-night);
 }
 html[data-stage="dark"] #site-header .hd-cta {
+  --hd-bg: var(--color-lime);
+  --hd-text: var(--color-forest);
   --hd-fill: var(--color-on-night);
-  --hd-fill-text: var(--color-forest);
 }
 html[data-stage="dark"] #site-header :focus-visible {
   outline-color: var(--color-on-night);
@@ -338,15 +339,49 @@ html[data-stage="dark"] #site-header :focus-visible {
 }
 
 /* Header call to action: outlined pill, an arch of colour rises on hover. */
-.hd-cta {
-  --hd-fill: var(--color-forest);
-  --hd-fill-text: var(--color-paper);
+/* Quote button: a solid pill with a round arrow chip. On hover the arch rises
+ * in --hd-fill and the chip swaps to ink. */
+#site-header .hd-cta {
+  --hd-bg: var(--color-forest);
+  --hd-text: var(--color-ivory);
+  --hd-fill: var(--color-lime);
+  background: var(--hd-bg);
+  color: var(--hd-text);
+  transition:
+    background-color 0.4s ease,
+    color 0.4s var(--ease-arc),
+    transform 0.4s var(--ease-arc);
 }
 #site-header .hd-cta::before {
   background: var(--hd-fill);
 }
-#site-header .hd-cta:hover {
-  color: var(--hd-fill-text);
+#site-header .hd-cta:is(:hover, :focus-visible) {
+  color: var(--color-forest);
+}
+.hd-chip {
+  display: grid;
+  height: 2.25rem;
+  width: 2.25rem;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--color-lime);
+  color: var(--color-forest);
+  transition:
+    background-color 0.4s var(--ease-arc),
+    color 0.4s var(--ease-arc);
+}
+.hd-chip svg {
+  transition: transform 0.4s var(--ease-arc);
+}
+.hd-cta:is(:hover, :focus-visible) .hd-chip,
+.card-cta:is(:hover, :focus-visible) .hd-chip,
+html[data-stage="dark"] .hd-chip {
+  background: var(--color-forest);
+  color: var(--color-lime);
+}
+.hd-cta:is(:hover, :focus-visible) .hd-chip svg,
+.card-cta:is(:hover, :focus-visible) .hd-chip svg {
+  transform: translate(2px, -2px);
 }
 
 /* 3D globe */
@@ -384,83 +419,230 @@ html[data-stage="dark"] #site-header :focus-visible {
  * Hero service cards (src/components/HeroCards.tsx)
  * Each card has its own silhouette, enters in turn and turns over in 3D.
  * ========================================================================== */
-.svc-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
+/* Cluster (--gx, --gy, --gw, --gh): --x/--y/--w/--h are sixths of its width and
+ * eighths of its height, --r the silhouette. Centre stage: --sw/--sh/--sr.
+ * Rail: --rr. */
+.stage-cards {
+  --pad: max(3rem, calc((100% - 90rem) / 2 + 3rem));
+  --gw: min(54vw, 49rem);
+  --gh: 71svh;
+  --gx: calc(100% - var(--pad) - var(--gw));
+  --gy: 14.5svh;
+  --gap: 0.875rem;
+  --cy: 13svh;
+  position: absolute;
+  inset: 0;
 }
 .svc {
-  position: relative;
-  height: 15.5rem;
-  border-radius: 1.5rem;
+  position: absolute;
+  left: calc(var(--gx) + var(--x) / 6 * var(--gw));
+  top: calc(var(--gy) + var(--y) / 8 * var(--gh));
+  width: calc(var(--w) / 6 * var(--gw) - var(--gap));
+  height: calc(var(--h) / 8 * var(--gh) - var(--gap));
+  border-radius: var(--r);
   animation: svc-in 1.15s var(--ease-out-expo) both;
   animation-delay: calc(420ms + var(--i, 0) * 140ms);
-}
-.svc--export {
-  grid-column: 1 / -1;
-  order: -1;
-  height: 13rem;
-  border-radius: 1.5rem 4.5rem 1.5rem 1.5rem;
+  transition:
+    left 0.95s var(--ease-arc),
+    top 0.95s var(--ease-arc),
+    width 0.95s var(--ease-arc),
+    height 0.95s var(--ease-arc),
+    border-radius 0.95s var(--ease-arc),
+    opacity 0.4s ease;
 }
 .svc--retail {
-  border-radius: 5.25rem 5.25rem 1.25rem 1.25rem;
+  --x: 0;
+  --y: 0.35;
+  --w: 2;
+  --h: 4.65;
+  --r: 8rem 8rem 1.5rem 1.5rem;
+  --sw: 42svh;
+  --sh: 53svh;
+  --sr: 21svh 21svh 1.75rem 1.75rem;
+  --rr: 1.75rem 1.75rem 0.5rem 0.5rem;
 }
 .svc--packaging {
-  border-radius: 3.5rem 1.25rem 3.5rem 1.25rem;
+  --x: 0;
+  --y: 5;
+  --w: 2;
+  --h: 3.35;
+  --r: 4.5rem 1.5rem 4.5rem 1.5rem;
+  --sw: 64svh;
+  --sh: 51svh;
+  --sr: 14svh 1.75rem 14svh 1.75rem;
+  --rr: 1.25rem 0.4rem 1.25rem 0.4rem;
 }
 .svc--sourcing {
-  border-radius: 1.25rem 1.25rem 4.5rem 4.5rem;
+  --x: 2;
+  --y: 4;
+  --w: 2;
+  --h: 4;
+  --r: 1.5rem 1.5rem 8rem 8rem;
+  --sw: 46svh;
+  --sh: 53svh;
+  --sr: 1.75rem 1.75rem 23svh 23svh;
+  --rr: 0.5rem 0.5rem 1.75rem 1.75rem;
 }
-.svc-num {
-  display: none;
+.svc--export {
+  --x: 2;
+  --y: 0;
+  --w: 4;
+  --h: 4;
+  --r: 1.75rem 7rem 1.75rem 1.75rem;
+  --sw: 80svh;
+  --sh: 51svh;
+  --sr: 1.75rem 20svh 1.75rem 1.75rem;
+  --rr: 0.5rem 1.75rem 0.5rem 0.5rem;
 }
 .svc--documents {
-  border-radius: 2.25rem 2.25rem 2.25rem 0.5rem;
+  --x: 4;
+  --y: 4.35;
+  --w: 2;
+  --h: 3.65;
+  --r: 3rem 3rem 3rem 0.75rem;
+  --sw: 66svh;
+  --sh: 51svh;
+  --sr: 10svh 10svh 10svh 1.25rem;
+  --rr: 1rem 1rem 1rem 0.3rem;
+}
+/* Rail: the services waiting their turn */
+.stage-cards:not([data-open]) .svc {
+  z-index: 1;
+  left: calc(100% - var(--pad) - 3.5rem);
+  top: calc(16svh + var(--i) * 4.25rem);
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--rr);
+}
+.stage-cards:not([data-open]) .svc[data-on] {
+  z-index: 2;
+  left: calc(50% - min(var(--sw), 62vw) / 2);
+  top: var(--cy);
+  width: min(var(--sw), 62vw);
+  height: var(--sh);
+  border-radius: var(--sr);
+}
+.svc-label,
+.svc-shade,
+.svc-turn {
+  transition: opacity 0.35s ease;
+}
+.stage-cards:not([data-open]) :is(.svc-label, .svc-shade, .svc-turn) {
+  opacity: 0;
+}
+.stage-cards:not([data-open]) .svc:not([data-on]) .svc-float {
+  animation: none;
+}
+.svc-flip,
+.svc-jump {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  cursor: pointer;
+}
+.svc-jump {
+  display: none;
+}
+.stage-cards:not([data-open]) .svc:not([data-on]) .svc-jump {
+  display: block;
+  border-radius: inherit;
+}
+.stage-cards:not([data-open]) .svc-flip {
+  display: none;
+}
+/* Only the opening, on large screens, has a back to turn to. */
+.stage-cards:not([data-open]) .svc .svc-inner {
+  transform: none;
+}
+.stage-cards:not([data-open]) .svc .svc-back {
+  visibility: hidden;
+}
+.stage-cards:not([data-open]) .svc .svc-front {
+  pointer-events: auto;
+}
+.stage-cards:not([data-open]) .svc:not([data-on]):hover {
+  translate: -0.35rem 0;
 }
 
-@media (width >= 48rem) {
-  .svc-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    grid-template-rows: repeat(8, minmax(0, 1fr));
-    gap: 0.875rem;
-    height: clamp(32rem, 30rem + 8vw, 40rem);
+@media (width < 80rem) {
+  .stage-cards {
+    --pad: 2rem;
   }
-  .svc {
-    height: auto;
-  }
-  .svc--export {
-    grid-column: 3 / 7;
-    grid-row: 1 / 5;
-    height: auto;
-    border-radius: 1.75rem 7rem 1.75rem 1.75rem;
+}
+@media (width < 64rem) {
+  .stage-cards {
+    --pad: max(1.5rem, calc((100% - 40rem) / 2));
+    --gw: calc(100% - 2 * var(--pad) + var(--gap));
+    --gx: var(--pad);
+    --gy: 5.75rem;
+    --gh: 42svh;
+    --gap: 0.5rem;
+    --cy: 24svh;
+    --k: 0.68;
   }
   .svc--retail {
-    grid-column: 1 / 3;
-    grid-row: 1 / 6;
-    margin-top: 1.5rem;
-    border-radius: 8rem 8rem 1.5rem 1.5rem;
-  }
-  .svc-num {
-    display: block;
+    --r: 5rem 5rem 1rem 1rem;
   }
   .svc--packaging {
-    grid-column: 1 / 3;
-    grid-row: 6 / 9;
-    margin-top: 1.5rem;
-    margin-bottom: -1.5rem;
-    border-radius: 4.5rem 1.5rem 4.5rem 1.5rem;
+    --r: 2.5rem 0.9rem 2.5rem 0.9rem;
   }
   .svc--sourcing {
-    grid-column: 3 / 5;
-    grid-row: 5 / 9;
-    border-radius: 1.5rem 1.5rem 8rem 8rem;
+    --r: 1rem 1rem 5rem 5rem;
+  }
+  .svc--export {
+    --r: 1rem 4rem 1rem 1rem;
   }
   .svc--documents {
-    grid-column: 5 / 7;
-    grid-row: 5 / 9;
-    margin-top: 2rem;
-    margin-bottom: -1rem;
-    border-radius: 3rem 3rem 3rem 0.75rem;
+    --r: 1.75rem 1.75rem 1.75rem 0.5rem;
+  }
+  .stage-cards .svc--export {
+    --sh: 39svh;
+  }
+  .stage-cards .svc-label {
+    gap: 0;
+    padding: 0.7rem;
+  }
+  .stage-cards :is(.svc-tag, .svc-turn, .svc-flip) {
+    display: none;
+  }
+  .stage-cards .svc-title {
+    font-size: clamp(0.75rem, 3.2vw, 1.125rem);
+    font-weight: 700;
+  }
+  .stage-cards .svc.svc .svc-inner {
+    transform: none;
+  }
+  .stage-cards .svc.svc .svc-back {
+    visibility: hidden;
+  }
+  .stage-cards .svc.svc .svc-front {
+    pointer-events: auto;
+  }
+  .svc-jump {
+    display: block;
+    border-radius: inherit;
+  }
+  .stage-cards:not([data-open]) .svc {
+    left: calc(50% - 1.75rem);
+    top: calc(var(--cy) + 12svh);
+    opacity: 0;
+    visibility: hidden;
+  }
+  .stage-cards:not([data-open]) .svc[data-on] {
+    left: calc(50% - min(var(--sw) * var(--k), 84vw) / 2);
+    top: var(--cy);
+    width: min(var(--sw) * var(--k), 84vw);
+    height: calc(var(--sh) * var(--k));
+    opacity: 1;
+    visibility: visible;
+  }
+}
+@media (width < 64rem) and (height < 45rem) {
+  .stage-cards {
+    --gy: 5rem;
+    --gh: 38svh;
+    --cy: 20svh;
+    --k: 0.62;
   }
 }
 
@@ -517,6 +699,7 @@ html[data-stage="dark"] #site-header :focus-visible {
   height: 100%;
   width: 100%;
   object-fit: cover;
+  isolation: isolate;
 }
 .svc-media img,
 video.svc-media {
@@ -712,6 +895,90 @@ video.svc-media {
 }
 
 /* ==========================================================================
+ * Product cards (ProductCard in Sections.tsx)
+ * ========================================================================== */
+.product-card {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-line);
+  border-radius: 1.5rem 5rem 1.5rem 1.5rem;
+  background: var(--color-paper);
+  padding: 0.5rem;
+  box-shadow: 0 1px 2px rgba(15, 44, 35, 0.04);
+  transition:
+    translate 0.6s var(--ease-arc),
+    box-shadow 0.6s var(--ease-arc),
+    border-color 0.4s ease;
+}
+@media (hover: hover) {
+  .product-card:hover {
+    translate: 0 -0.375rem;
+    border-color: rgba(23, 62, 50, 0.25);
+    box-shadow: 0 34px 60px -34px rgba(15, 44, 35, 0.5);
+  }
+}
+.product-photo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1.05rem 4.5rem 1.05rem 1.05rem;
+  background: var(--color-forest);
+  /* Own layer, so the rounded corners hold while the photo zooms. */
+  transform: translateZ(0);
+}
+.product-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to top, rgba(13, 42, 33, 0.88), rgba(13, 42, 33, 0.5) 28%, rgba(13, 42, 33, 0) 62%);
+  pointer-events: none;
+}
+.product-name {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  padding: 1.1rem 1.15rem 1.15rem;
+  color: var(--color-ivory);
+}
+.card-cta {
+  --arc-fill: var(--color-lime);
+  display: inline-flex;
+  height: 3rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-radius: 999px;
+  background: var(--color-forest);
+  padding: 0 0.3rem 0 1.25rem;
+  color: var(--color-ivory);
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.card-cta:is(:hover, :focus-visible) {
+  border-color: var(--color-forest);
+  color: var(--color-forest);
+}
+/* Narrow cards: the two buttons need the arrow's room. */
+@container (width < 22rem) {
+  .card-cta {
+    justify-content: center;
+    padding-inline: 1rem;
+  }
+  .card-cta .hd-chip {
+    display: none;
+  }
+}
+@container (width < 20rem) {
+  .card-cta + button svg {
+    display: none;
+  }
+}
+
+/* ==========================================================================
  * Product dialogs (src/components/ProductActions.tsx)
  * ========================================================================== */
 .product-dialog[open] {
@@ -756,6 +1023,7 @@ video.svc-media {
 }
 
 /* Large words slide sideways behind the display; never let that widen the page. */
+html,
 body {
   overflow-x: clip;
 }
@@ -896,19 +1164,9 @@ html:not(.js-fill) .accent-line::after {
   transition: transform 0.7s var(--ease-arc);
 }
 @media (hover: hover) {
-  .rule-row:hover .rule-title,
-  .quiet-row:hover .quiet-name {
+  .rule-row:hover .rule-title {
     transform: translateX(0.5rem);
   }
-  .quiet-row:hover .quiet-go {
-    color: var(--color-forest);
-  }
-}
-.quiet-name {
-  transition: transform 0.4s var(--ease-arc);
-}
-.quiet-go {
-  transition: color 0.2s var(--ease-arc);
 }
 
 /* Underlined text link whose line retracts on hover. */
@@ -1043,107 +1301,6 @@ html:not(.js-fill) .accent-line::after {
   display: block;
   height: 100%;
 }
-.swatch {
-  display: block;
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: 999px;
-  border: 2px solid #0f2c23;
-  outline-offset: 2px;
-  box-shadow: 0 0 0 1px rgba(245, 243, 234, 0.25);
-  transition: box-shadow 0.3s ease;
-}
-.swatch picture {
-  display: block;
-  height: 100%;
-}
-.swatch[data-on],
-.swatch:hover {
-  box-shadow: 0 0 0 2px #f5f3ea;
-}
-
-/* Laptop: the home stage's display. Sizes follow its own width (cqi). */
-.laptop {
-  position: relative;
-  width: var(--laptop-w, min(57vw, 76svh, 70rem));
-  container-type: inline-size;
-}
-.laptop-lid {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  border-radius: 2.4cqi 2.4cqi 0.6cqi 0.6cqi;
-  padding: 1.5cqi 1.5cqi 2cqi;
-  background: #0b0f0d;
-  box-shadow:
-    0 0 0 0.25cqi #c3c9c4,
-    0 0 0 0.4cqi #87908a,
-    0 5cqi 9cqi -3cqi rgba(10, 31, 24, 0.55);
-}
-.laptop-lid::before {
-  content: "";
-  position: absolute;
-  top: 0.5cqi;
-  left: 50%;
-  height: 0.5cqi;
-  width: 0.5cqi;
-  border-radius: 50%;
-  background: #2b3a34;
-}
-.laptop-screen {
-  position: relative;
-  display: flex;
-  height: 100%;
-  flex-direction: column;
-  overflow: hidden;
-  border-radius: 1.1cqi 1.1cqi 0.3cqi 0.3cqi;
-  background: #0f2c23;
-  color: #f5f3ea;
-}
-.laptop-screen .device-media {
-  position: relative;
-  inset: auto;
-  flex: 1;
-}
-.laptop-screen .device-bar {
-  padding: 2.2cqi 2.4cqi;
-}
-.laptop-panel {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.6cqi 2.4cqi;
-  line-height: 1.25;
-}
-.laptop-panel .swatch {
-  width: clamp(1.5rem, 5.4cqi, 2.75rem);
-}
-.laptop-base {
-  position: relative;
-  left: -8cqi;
-  width: 116cqi;
-  height: 2.9cqi;
-  border-radius: 0.5cqi 0.5cqi 4cqi 4cqi / 0.5cqi 0.5cqi 2.2cqi 2.2cqi;
-  background: linear-gradient(#e6eae7, #c9cfca 30%, #9aa39d 75%, #6f7a74);
-  box-shadow:
-    inset 2cqi 0 2cqi -1.5cqi rgba(15, 44, 35, 0.35),
-    inset -2cqi 0 2cqi -1.5cqi rgba(15, 44, 35, 0.35),
-    0 3cqi 4cqi -1.4cqi rgba(10, 31, 24, 0.5);
-}
-.laptop-base::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 0;
-  height: 1.1cqi;
-  width: 17cqi;
-  translate: -50% 0;
-  border-radius: 0 0 1.1cqi 1.1cqi;
-  background: linear-gradient(#8d9791, #b9c1bb);
-}
-
 .stage {
   --stage-h: 100svh;
   position: relative;
@@ -1166,7 +1323,7 @@ html:not(.js-fill) .accent-line::after {
     background-color 0.7s ease,
     color 0.5s ease;
 }
-/* The mark stands behind the laptop, then grows from inside its tall half
+/* The mark stands behind the cards, then grows from inside its tall half
  * until its lime covers the stage and becomes the first service's ground. */
 .stage-mark {
   position: absolute;
@@ -1220,24 +1377,6 @@ html:not(.js-fill) .accent-line::after {
 .stage-name > span {
   transform: translate3d(calc((0.5 - var(--local, 0)) * 92vw), 0, 0);
 }
-.stage-device {
-  position: absolute;
-  inset: 14.5svh 0 auto;
-  display: flex;
-  justify-content: center;
-  perspective: 1600px;
-}
-.stage-device .laptop {
-  transform-origin: 50% 0;
-  transform: rotateX(5deg) rotateY(-11deg) rotateZ(1deg);
-  transition: transform 1s var(--ease-arc);
-}
-.stage-pin:not([data-at="-1"]) .laptop {
-  transform: rotateX(3deg) rotateY(-6deg) scale(1.02);
-}
-.stage-pin:is([data-at="1"], [data-at="3"]) .laptop {
-  transform: rotateX(3deg) rotateY(6deg) scale(1.02);
-}
 .stage-copy {
   position: absolute;
   inset: auto 0 clamp(1.5rem, 5svh, 3rem);
@@ -1250,17 +1389,103 @@ html:not(.js-fill) .accent-line::after {
 .stage-copy[data-on] {
   visibility: visible;
 }
-.stage-copy:not(:has(h1)) {
+.stage-copy {
   bottom: clamp(3.75rem, 9svh, 5.5rem);
   opacity: 0;
   translate: 0 1.25rem;
 }
-.stage-copy:not(:has(h1))[data-on] {
+.stage-copy[data-on] {
   opacity: 1;
   translate: 0 0;
   transition:
     opacity 0.5s ease 0.2s,
     translate 0.8s var(--ease-arc) 0.2s;
+}
+/* Opening copy: beside the cards, or below them on small screens */
+.stage-open {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-top: 5.5rem;
+  pointer-events: none;
+  visibility: hidden;
+}
+.stage-open[data-on] {
+  visibility: visible;
+}
+.stage-open-text {
+  max-width: 34vw;
+  pointer-events: auto;
+}
+.stage-open:not([data-on]) .stage-open-text {
+  pointer-events: none;
+}
+.stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(23, 62, 50, 0.15);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  padding: 0.4rem 0.875rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.stage-title {
+  margin-top: clamp(1rem, 3svh, 2rem);
+  font-size: clamp(2.75rem, min(5.3vw, 10svh), 5.25rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+.stage-open .stage-lead {
+  margin-top: clamp(0.9rem, 2.8svh, 1.75rem);
+  max-width: 30rem;
+  opacity: 0.85;
+}
+.stage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: clamp(1.1rem, 3.6svh, 2.25rem);
+}
+.stage-actions > a {
+  white-space: nowrap;
+}
+@media (width < 64rem) {
+  .stage-open {
+    align-items: flex-end;
+    padding-top: 0;
+    padding-bottom: clamp(1.25rem, 3.5svh, 2.5rem);
+  }
+  .stage-open-text {
+    max-width: 40rem;
+    width: 100%;
+    margin-inline: auto;
+  }
+  .stage-pill {
+    display: none;
+  }
+  .stage-title {
+    margin-top: 0;
+    font-size: clamp(1.875rem, min(8.6vw, 5.6svh), 3.5rem);
+  }
+  .stage-actions {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    margin-top: 1.1rem;
+  }
+  .stage-actions > a {
+    flex: 1;
+    justify-content: center;
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
+    font-size: 0.8125rem;
+  }
 }
 .stage-lead {
   margin-top: 0.9rem;
@@ -1297,21 +1522,34 @@ html:not(.js-fill) .accent-line::after {
 .stage-pin:not([data-at="-1"]) .stage-progress {
   opacity: 1;
 }
-/* The mark's chamfered step, then a line to the end of the stage. */
+/* The mark, then a line from its foot to the end of the stage. */
+.stage-h {
+  position: absolute;
+  bottom: 0;
+  left: 1.5rem;
+  height: 1.5rem;
+  width: 1.5rem;
+}
 .stage-track {
   position: absolute;
-  inset: 0 1.5rem;
+  bottom: 0;
+  left: 3.5rem;
+  right: 1.5rem;
+  height: 1.5px;
   opacity: 0.3;
   background: currentColor;
-  clip-path: polygon(0 100%, 0 35%, 0.55rem 0, 1.6rem 0, 1.6rem calc(65% - 1px), 2.1rem calc(100% - 1.5px), 100% calc(100% - 1.5px), 100% 100%, 2rem 100%, calc(1.6rem - 1.5px) 66%, calc(1.6rem - 1.5px) 1.5px, 0.6rem 1.5px, 1.5px 38%, 1.5px 100%);
 }
 .stage-track--on {
   opacity: 1;
   mask: linear-gradient(90deg, #000 calc(var(--total, 0) * 100%), transparent 0);
 }
 @media (width >= 48rem) {
+  .stage-h {
+    left: 2rem;
+  }
   .stage-track {
-    inset-inline: 2rem;
+    left: 4rem;
+    right: 2rem;
   }
 }
 @media (width >= 64rem) {
@@ -1320,21 +1558,18 @@ html:not(.js-fill) .accent-line::after {
   }
 }
 @media (width >= 80rem) {
+  .stage-h {
+    left: 3rem;
+  }
   .stage-track {
-    inset-inline: 3rem;
+    left: 5rem;
+    right: 3rem;
   }
 }
 @media (width < 64rem) {
-  .stage-device {
-    --laptop-w: min(79vw, 60svh);
-    inset-block-start: 26svh;
-  }
   .stage-mark {
     --mark: min(98vw, 78svh);
     top: 5.25rem;
-  }
-  .stage-pin:not([data-at="-1"]) .stage-device .laptop {
-    scale: 1.04;
   }
   .stage-name {
     inset-block-start: 10svh;
@@ -1358,10 +1593,6 @@ html:not(.js-fill) .accent-line::after {
 }
 /* Short phones: a smaller display, so the copy always clears it. */
 @media (width < 64rem) and (height < 45rem) {
-  .stage-device {
-    --laptop-w: min(74vw, 57svh);
-    inset-block-start: 21svh;
-  }
   .stage-name {
     height: 14svh;
     font-size: 5rem;
@@ -1517,12 +1748,6 @@ html[data-stage] .wa-float {
 .need-row:focus-visible {
   padding-left: 0.75rem;
 }
-.quiet-img {
-  transition: transform 1s var(--ease-arc);
-}
-.quiet-row:hover .quiet-img {
-  transform: scale(1.05);
-}
 
 @media (prefers-reduced-motion: reduce) {
   .stage-name > span {
@@ -1534,18 +1759,5 @@ html[data-stage] .wa-float {
   }
   .how-step {
     opacity: 1;
-  }
-}
-
-/* Short laptop screens: smaller headline, so it clears the laptop. */
-@media (width >= 64rem) and (height < 46rem) {
-  .stage-device {
-    --laptop-w: min(57vw, 70svh);
-  }
-  .stage-copy h1 {
-    font-size: 2.5rem;
-  }
-  .stage-lead {
-    font-size: 1rem;
   }
 }

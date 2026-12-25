@@ -34,27 +34,7 @@ export function Device({
   );
 }
 
-/** A laptop carrying the same screen, for the home stage. */
-export function Laptop({ children, panel, counter }: { children: ReactNode; panel: ReactNode; counter: ReactNode }) {
-  return (
-    <div className="laptop">
-      <div className="laptop-lid">
-        <div className="laptop-screen">
-          <div className="device-media">{children}</div>
-          <div className="device-bar" aria-hidden="true">
-            <LogoMark className="h-3.5 w-3.5 shrink-0" />
-            <span className="text-[0.6875rem] font-bold tracking-[0.08em]">HARBOURSTONE</span>
-            <span className="ml-auto whitespace-nowrap text-[0.75rem] tabular-nums opacity-80">{counter}</span>
-          </div>
-          <div className="laptop-panel">{panel}</div>
-        </div>
-      </div>
-      <div className="laptop-base" aria-hidden="true" />
-    </div>
-  );
-}
-
-/** The Harbourstone mark at full height behind the laptop. Scrolling scales it up until it fills the stage. */
+/** The Harbourstone mark at full height behind the cards. Scrolling scales it up until it fills the stage. */
 export function StageMark() {
   return <LogoMark className="stage-mark" />;
 }

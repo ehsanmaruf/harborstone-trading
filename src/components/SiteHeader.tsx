@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { quoteHref } from "@/lib/site";
+import { ArrowIcon } from "./ButtonLink";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 import { NavLinks } from "./NavLinks";
@@ -8,7 +9,7 @@ export function SiteHeader() {
   return (
     <header id="site-header" className="sticky top-0 z-40">
       <div className="container-page">
-        <div className="flex h-[72px] items-center justify-between gap-6 lg:h-[88px]">
+        <div className="flex h-[72px] items-center justify-between gap-2 sm:gap-6 lg:h-[88px]">
           <Logo />
           <nav aria-label="Main" className="hidden lg:block">
             <NavLinks />
@@ -16,9 +17,12 @@ export function SiteHeader() {
           <div className="hidden lg:block">
             <Link
               href={quoteHref}
-              className="btn-arc hd-cta inline-flex min-h-11 items-center rounded-full border-current px-6 text-[0.9375rem] whitespace-nowrap"
+              className="btn-arc hd-cta inline-flex h-12 items-center gap-4 rounded-full pl-5 pr-1.5 text-sm font-bold whitespace-nowrap"
             >
               Request a quote
+              <span className="hd-chip" aria-hidden="true">
+                <ArrowIcon />
+              </span>
             </Link>
           </div>
           <MobileMenu />

@@ -184,7 +184,7 @@ export const exportRange = [
 
 /**
  * The home stage (ServiceStage): five things we do. `name` is the large word
- * behind the display, `images` its photos (one or two), and bg/fg/accent its
+ * behind the card, `images` its photos (one or two), and bg/fg/accent its
  * colours; `tone` tells the header whether that ground is dark or light.
  */
 type StageService = {
@@ -200,10 +200,9 @@ type StageService = {
   bg: string;
   fg: string;
   accent: string;
-  /** Used by HeroCards. */
+  /** The photo on the card in the opening. */
   image: ImageName;
   alt: string;
-  video: string | null;
 };
 /** `focus` is an object-position: which part to keep when the photo is cropped. */
 type Shot = { name: ImageName; alt: string; focus?: string };
@@ -227,7 +226,6 @@ export const heroServices: readonly StageService[] = [
     action: "Stock our range",
     image: "service-retail",
     alt: "Shop shelves stocked with jars of spices, pulses and dried goods",
-    video: null,
   },
   {
     id: "packaging",
@@ -247,7 +245,6 @@ export const heroServices: readonly StageService[] = [
     action: "Ask about packaging",
     image: "service-packaging",
     alt: "Cardboard cartons packed with fresh produce, ready for dispatch",
-    video: null,
   },
   {
     id: "sourcing",
@@ -267,7 +264,6 @@ export const heroServices: readonly StageService[] = [
     action: "Get a corporate quote",
     image: "service-sourcing",
     alt: "Warehouse aisles of stocked shelves with supply-chain icons",
-    video: null,
   },
   {
     id: "export",
@@ -287,7 +283,6 @@ export const heroServices: readonly StageService[] = [
     action: "Request an export quote",
     image: "hero-container",
     alt: "A Harbourstone-branded shipping container suspended from cables, its open doors spilling fresh vegetables",
-    video: null,
   },
   {
     id: "documents",
@@ -306,6 +301,5 @@ export const heroServices: readonly StageService[] = [
     action: "See how export works",
     image: "service-documents",
     alt: "A hand signing trade documents with a pen",
-    video: null,
   },
 ];
